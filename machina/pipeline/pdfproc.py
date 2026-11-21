@@ -14,16 +14,86 @@ def _fit(rect, text, horizontal):
     return max(3.0, min(height * 0.85, length / (0.52 * max(len(text), 1))))
 
 
+def _key(rect):
+    return tuple(round(float(x), 1) for x in rect)
+
+
 def _relink(page, links):
-    """Redaction drops links that overlap redacted text: remove all, re-insert with rewritten targets."""
+    """Make every link target on the page the rewritten one: update in place, re-insert ones redaction removed."""
+    want = {_key(l["from"]): l for l in links if l.get("from") is not None}
     try:
-        for l in page.get_links():
-            page.delete_link(l)
-        for l in links:
-            l = {k: v for k, v in l.items() if k not in ("xref", "id")}
-            page.insert_link(l)
+        existing = page.get_links()
     except Exception:
-        pass
+        existing = []
+    seen = set()
+    for l in existing:
+        k = _key(l["from"])
+        seen.add(k)
+        w = want.get(k)
+        if w and w.get("uri") and l.get("uri") != w["uri"]:
+            try:
+                l["uri"] = w["uri"]
+                page.update_link(l)
+            except Exception:
+                try:
+                    page.delete_link(l)
+                    page.insert_link({kk: vv for kk, vv in w.items() if kk not in ("xref", "id")})
+                except Exception:
+                    pass
+    for k, w in want.items():
+        if k not in seen:
+            try:
+                page.insert_link({kk: vv for kk, vv in w.items() if kk not in ("xref", "id")})
+            except Exception:
+                pass
+
+
+import re as _re
+
+_URI_RX = _re.compile(r"/URI\s*\(((?:\\.|[^\\)])*)\)|/URI\s*<([0-9A-Fa-f\s]*)>")
+
+
+def _rewrite_uris(doc, reg):
+    """Low-level: rewrite every /URI string in every non-stream object (covers inline link annotations)."""
+    hits = 0
+    for xref in range(1, doc.xref_length()):
+        try:
+            if doc.xref_is_stream(xref):
+                continue
+            src = doc.xref_object(xref, compressed=True)
+        except Exception:
+            continue
+        if "/URI" not in src:
+            continue
+
+        def sub(m):
+            nonlocal hits
+            if m.group(1) is not None:
+                raw = m.group(1)
+                txt = _re.sub(r"\\(.)", r"\1", raw)
+                new = reg.replace_text(txt)
+                if new == txt:
+                    return m.group(0)
+                hits += 1
+                esc = new.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+                return "/URI (" + esc + ")"
+            try:
+                txt = bytes.fromhex(_re.sub(r"\s", "", m.group(2))).decode("latin-1")
+            except Exception:
+                return m.group(0)
+            new = reg.replace_text(txt)
+            if new == txt:
+                return m.group(0)
+            hits += 1
+            return "/URI <" + new.encode("latin-1", "replace").hex() + ">"
+
+        new_src = _URI_RX.sub(sub, src)
+        if new_src != src:
+            try:
+                doc.update_object(xref, new_src)
+            except Exception:
+                pass
+    return hits
 
 
 def process_pdf(src, dst, reg):
@@ -55,15 +125,24 @@ def process_pdf(src, dst, reg):
             except Exception:
                 pass
             text = page.get_text()
-            hits = reg.find(text)
+            hits = reg.find(text.replace("\n", " "))          # names broken across lines still match
             if not hits:
                 if any(l.get("uri") for l in links):
                     _relink(page, links)
                 continue
             todo = []
             for found, ident in {(f, id(i)): (f, i) for f, i in hits}.values():
-                for quad in page.search_for(found, quads=True):
-                    todo.append((quad, ident["pseudonym"]))
+                quads = page.search_for(found, quads=True)
+                if quads:
+                    todo += [(q, ident["pseudonym"]) for q in quads]
+                    continue
+                parts = [x for x in found.split(" ") if x]
+                if len(parts) > 1:                             # split over lines: redact each part, write once
+                    first = True
+                    for part in parts:
+                        for q in page.search_for(part, quads=True):
+                            todo.append((q, ident["pseudonym"] if first else ""))
+                            first = False
             if not todo:
                 continue
             for quad, _ in todo:
@@ -73,6 +152,8 @@ def process_pdf(src, dst, reg):
                                   text=pymupdf.PDF_REDACT_TEXT_REMOVE)
             _relink(page, links)
             for quad, pseudo in todo:
+                if not pseudo:
+                    continue
                 horizontal = abs(quad.ul.y - quad.ur.y) < abs(quad.ul.x - quad.ur.x)
                 r = quad.rect
                 fs = _fit(r, pseudo, horizontal)
@@ -115,6 +196,7 @@ def process_pdf(src, dst, reg):
             nn = reg.replace_text(name)
             if nn != name:
                 doc.embfile_upd(i, filename=nn, ufilename=nn); stats["meta_hits"] += 1
+        stats["meta_hits"] += _rewrite_uris(doc, reg)
         doc.save(dst, garbage=3, deflate=True)
     finally:
         doc.close()

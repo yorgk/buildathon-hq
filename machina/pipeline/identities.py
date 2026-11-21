@@ -209,7 +209,10 @@ class Registry:
             start = end - n + 1
             b = text[start - 1] if start > 0 else " "
             a = text[end + 1] if end + 1 < len(text) else " "
-            if not b.isalnum() and not a.isalnum():
+            a2 = text[end + 2] if end + 2 < len(text) else " "
+            left_ok = not b.isalnum() or (b.islower() and text[start].isupper())          # fooBCN3D
+            right_ok = not a.isalnum() or (a.isupper() and a2.islower() and n >= 4)       # BCN3DSigma
+            if left_ok and right_ok:
                 found.append((start, end + 1, ident))
         found.sort(key=lambda t: (t[0], -(t[1] - t[0])))
         out, last = [], -1

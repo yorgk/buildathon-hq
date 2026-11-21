@@ -79,7 +79,9 @@ ENGINEERING = set("""polycarbonate polypropylene polyethylene acrylic acetal del
 aluminum aluminium steel stainless brass bronze copper titanium carbon fiber fibre glass rubber silicone foam wood plywood mdf
 assem assembly assy part parts drawing sheet weldment subassembly hose nozzle bracket plate housing cover lid base frame shaft
 description benennung kontrolliert zeichnungsnummer gezeichnet geprueft geprüft datum wires aproved approved nam bezeichnung
-material werkstoff masse menge stueckliste stückliste""".split())
+material werkstoff masse menge stueckliste stückliste anodized anodised plated galvanized painted powder
+coated polished brushed machined printed pulley solder bore rechteck spannstifte linie ecke kreis bohrung
+schraube mutter gewinde fase radius welle lager zahnrad spring gear bearing""".split())
 
 
 def plausible_person(v, n):
@@ -133,6 +135,11 @@ def main():
         value = value.strip()
         if not good(value):
             return
+        if typ == "org" and re.search(SUFFIX, value, flags=re.I):
+            base = re.sub(SUFFIX, "", value, flags=re.I).strip(" ,.-_")
+            suf = value[len(base):].strip(" ,.-_")
+            variants = list(variants) + [f"{base} {suf}", f"{base}, {suf}", f"{base}, {suf}.", f"{base} {suf}.",
+                                          f"{base} {suf}".upper(), f"{base}, {suf}".upper(), f"{base}, {suf}.".upper()]
         if typ == "org":
             head = re.sub(SUFFIX, "", value, flags=re.I).strip(" ,.-_")
             if head != value and len(head) >= 4 and " " not in head and not common(head) and head.casefold() not in SOFTWARE:
@@ -192,6 +199,33 @@ def main():
         if 1 <= len(toks) <= 6 and len(holder) >= 4 and not all(common(t) for t in toks) and holder[:1].isupper():
             has_legal = re.search(r"(?i)\b(inc|llc|ltd|gmbh|corp|company|university|institute|lab)", holder)
             add("org" if has_legal or len(toks) == 1 else "person", holder, "copyright_holder")
+    pp = os.path.join(os.path.dirname(os.path.abspath(cand_path)), "persons.json")
+    if os.path.exists(pp):
+        import unicodedata
+        def strip_acc(x):
+            return "".join(ch for ch in unicodedata.normalize("NFKD", x) if not unicodedata.combining(ch))
+        for full, n in json.load(open(pp, encoding="utf-8")).items():
+            toks = full.split()
+            first, rest = toks[0], [t for t in toks[1:] if not re.fullmatch(r"[A-ZÀ-Ý]\.", t)]
+            if not rest or zipf_frequency(first.lower(), "en") >= 5.0:
+                continue
+            words = [w for t in rest for w in re.split(r"[-’']", t) if w]
+            if any(w.casefold() in SOFTWARE or w.casefold() in ENGINEERING for w in words + [first]):
+                continue
+            last = words[-1].lower()
+            if first.casefold() in {"fügen", "weisen", "eine", "alle", "the", "general", "free", "line", "side", "key", "da",
+                                    "silver", "bore", "ecke", "linie"}:
+                continue
+            if max(zipf_frequency(last, l) for l in ("de", "es", "fr", "it")) >= 3.3 and n < 10:
+                continue
+            if not (n >= 10 and zipf_frequency(last, "en") < 4.5) and (zipf_frequency(last, "en") >= 3.2 or max(zipf_frequency(last, l) for l in ("de", "es", "fr", "it")) >= 4.5):
+                continue
+            surname = " ".join(rest)
+            variants = {full, strip_acc(full), f"{first[0]}. {surname}", f"{first[0]}.{surname}",
+                        strip_acc(f"{first[0]}. {surname}"), full.upper(), strip_acc(full).upper()}
+            if len(surname) >= 6 and " " not in surname and not common(surname):
+                variants.add(surname)                         # rare surname alone (title blocks: "Pallarés")
+            add("person", full, "pdf_person_name", sorted(variants))
     tb_path = os.path.join(os.path.dirname(os.path.abspath(cand_path)), "titleblock.json")
     if os.path.exists(tb_path):
         tb = json.load(open(tb_path, encoding="utf-8"))
