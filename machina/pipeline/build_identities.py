@@ -25,13 +25,15 @@ raspberry pi thingiverse grabcad onshape3d stl step iges dxf dwg svg xml json ht
 none null unknown untitled default user admin administrator owner operator guest root author name test sample
 drawing part assembly sheet sheet1 model document file project folder copy new version final draft rev release
 """.split()}
+ABBREV = {"PCB", "CAD", "USB", "CNC", "PLA", "ABS", "PETG", "STEP", "IGES", "DXF", "STL", "ISO", "DIN", "ANSI", "ASME",
+          "BOM", "REV", "QTY", "DWG", "PDF", "LED", "MOSFET", "GPIO", "UART", "SPI", "PWM", "DC", "AC", "NTS", "TBD", "ECO"}
 GENERIC_ACCOUNTS = {"administrator", "admin", "user", "owner", "operator", "guest", "root", "author", "unknown",
                     "name", "test", "pc", "default", "windows user", "utilisateur", "benutzer", "usuario", "-", "."}
 FORMAT_DOMAINS = ("w3.org", "adobe.com", "purl.org", "openxmlformats.org", "microsoft.com", "schemas.", "inkscape.org",
                   "sodipodi.sourceforge.net", "creativecommons.org", "xml.org", "freecadweb.org", "freecad.org",
                   "iso.org", "ietf.org", "xmlsoap.org", "opengis.net", "khronos.org", "bambulab.com", "prusa3d.com",
                   "cairographics.org", "ghostscript.com", "apache.org", "w3c.org", "google.com", "example.com")
-ORG_RX = re.compile(r"\b([A-Z][A-Za-z0-9&'’\-]+(?:[ ,]+[A-Z][A-Za-z0-9&'’\-.]+){0,5}[ ,]+(?:Inc|LLC|L\.L\.C|Ltd|Limited|GmbH|AG|S\.?L\.?|S\.?A\.?|SAS|S\.r\.l|B\.V|Co\.,? Ltd|Corporation|Corp|Company|Institute|University|Universit[äa]t|Universidad|Laboratory|Laboratories|Lab))\b\.?")
+ORG_RX = re.compile(r"\b([A-Z][A-Za-z0-9&'’\-]+(?:[ ,]+[A-Z][A-Za-z0-9&'’\-.]+){0,5}[ ,]+(?i:Inc|LLC|L\.L\.C|Ltd|Limited|GmbH|AG|S\.?L\.?|S\.?A\.?|SAS|S\.r\.l|B\.V|Co\.,? Ltd|Corporation|Corp|Company|Institute|University|Universit[äa]t|Universidad|Laboratory|Laboratories|Lab))\b\.?")
 
 
 def good(v, min_len=3):
@@ -49,7 +51,9 @@ from wordfreq import zipf_frequency
 
 def common(tok):
     t = tok.casefold().strip(".,'’-")
-    return max(zipf_frequency(t, l) for l in ("en", "es", "de", "fr", "it", "pt")) >= 3.0
+    if tok.strip(".,'’-").isupper() and len(t) <= 6:          # acronyms: only English decides
+        return zipf_frequency(t, "en") >= 3.0
+    return zipf_frequency(t, "en") >= 3.0 or max(zipf_frequency(t, l) for l in ("es", "de", "fr", "it", "pt")) >= 4.0
 
 
 def scope_for(typ, value):
@@ -58,6 +62,8 @@ def scope_for(typ, value):
     toks = re.findall(r"[^\W\d_]+", v)
     if typ in ("email",):
         return "global"
+    if typ == "code":
+        return "global" if re.fullmatch(r"[A-Z]{3,6}", v) and not common(v) and v not in ABBREV else "field"
     if typ == "domain":
         return "global" if len(v) >= 6 and "." in v else "field"
     if len(v) < 4:
@@ -70,8 +76,11 @@ def scope_for(typ, value):
 
 
 def clean_org(o):
-    o = re.sub(r"^(?:copyright|the|at|by|and|of|for)\s+", "", o.strip(), flags=re.I)
-    return o.strip(" ,.")
+    o = re.sub(r"^(?:copyright|the|at|by|and|of|for)\s+", "", o.strip(), flags=re.I).strip(" ,.")
+    toks = o.split()
+    while len(toks) > 2 and common(toks[0]):          # "IN WRITING BY LIGO LABORATORY" -> "LIGO LABORATORY"
+        toks = toks[1:]
+    return " ".join(toks)
 
 
 def pdf_orgs(path):
@@ -146,10 +155,35 @@ def main():
                 counts[o] = counts.get(o, 0) + 1
     for o, n in counts.items():
         o = clean_org(o)
-        head = re.split(r"[ ,]+(?:Inc|LLC|L\.L\.C|Ltd|Limited|GmbH|AG|S\.?L|S\.?A|SAS|S\.r\.l|B\.V|Co|Corporation|Corp|Company|Institute|University|Universit[äa]t|Universidad|Laboratory|Laboratories|Lab)\b", o)[0]
+        head = re.split(r"(?i)[ ,]+(?:Inc|LLC|L\.L\.C|Ltd|Limited|GmbH|AG|S\.?L|S\.?A|SAS|S\.r\.l|B\.V|Co|Corporation|Corp|Company|Institute|University|Universit[äa]t|Universidad|Laboratory|Laboratories|Lab)\b", o)[0]
         words = re.findall(r"[^\W\d_]+", head)
         if len(o) <= 80 and "," not in head and words and any(not common(w) for w in words):
             add("org", o, "pdf_org_suffix")
+    for v, n in c.get("pdf_text:copyright", {}).items():
+        holder = re.split(r"\s+[—–-]\s+|(?i:\s*licen[cs]|\s*all rights|\s*\(|,\s*\d{4}|\.\s)", v)[0].strip(" ,.:")
+        holder = re.sub(r"(?i)^(by|©|\(c\)|copyright)[:\s]+", "", holder).strip(" ,.:")
+        toks = re.findall(r"[^\W\d_]+", holder)
+        if 1 <= len(toks) <= 6 and len(holder) >= 4 and not all(common(t) for t in toks) and holder[:1].isupper():
+            has_legal = re.search(r"(?i)\b(inc|llc|ltd|gmbh|corp|company|university|institute|lab)", holder)
+            add("org" if has_legal or len(toks) == 1 else "person", holder, "copyright_holder")
+    tb_path = os.path.join(os.path.dirname(os.path.abspath(cand_path)), "titleblock.json")
+    if os.path.exists(tb_path):
+        tb = json.load(open(tb_path, encoding="utf-8"))
+        for v, n in tb.get("person", {}).items():
+            toks = re.findall(r"[^\W\d_]+", v)
+            if n >= 1 and toks and not all(common(t) for t in toks) and len(v) >= 3 and not re.search(r"(?i)\b(kg|mm|rev|no|number|date|sheet)\b", v):
+                add("person", v, "titleblock_person")
+        for v, n in tb.get("project", {}).items():
+            toks = re.findall(r"[^\W\d_]+", v)
+            if toks and not all(common(t) for t in toks) and len(v) >= 3:
+                add("code" if re.fullmatch(r"[A-Z]{2,5}", v) else "project", v, "titleblock_project")
+        for h in tb.get("uri_host", {}):
+            if not any(f in h for f in FORMAT_DOMAINS) and h.count(".") >= 1:
+                add("domain", h, "link_host", [h[4:]] if h.startswith("www.") else [])
+        for e in tb.get("email", {}):
+            e = e.lstrip("/").replace("%40", "@")
+            if "@" in e:
+                add("email", e, "link_email")
     reg.save(out)
     print("identities:", len(reg.items), why)
 

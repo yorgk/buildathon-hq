@@ -8,6 +8,16 @@ identities.json (private, never uploaded) looks like:
 """
 import hashlib, json, re
 
+SURNAMES = """Abel Adler Ames Arden Baird Banks Barlow Baxter Bell Benson Blake Bloom Boyd Brandt Brook Burke Byrne Cade Calder
+Carver Chase Clay Cole Conrad Crane Cross Dale Dalton Dane Darcy Dean Doyle Drake Dunn Eaton Ellis Elton Emery Evans Falk Faye Fenn
+Finch Fisher Flint Ford Foster Frost Gale Garner Gibbs Glenn Grant Gray Greer Hale Hall Halden Hardy Harlow Hayes Hollis Holt Hood
+Hughes Hunt Irwin Ives Jarvis Kane Keane Kemp Kent Kerr Knox Lacey Lane Larkin Lang Law Lowe Lynch Lyon Mace Marsh Mason Meyer Miles
+Moore Morse Nash Neal Noble Nolan North Oakes Owen Page Parr Payne Pike Pratt Price Quinn Rand Reed Reeve Rhodes Riley Rowe Ryan Sage
+Shaw Sloan Stark Stone Swift Tate Thorne Todd Tracy Tuck Vance Vane Wade Walsh Ward Webb Wells West Wilde Wolfe Wren Yates York Ziegler
+Ashford Bellamy Blackwood Carrington Donovan Fairbanks Galloway Hartwell Kensington Lancaster Merriweather Pemberton Remington
+Sutherland Thornbury Whitmore Abernathy Beauchamp Crawford Ellingham Fitzgerald Harrington Montgomery Stanhope Wainwright
+Al Bo Cy Ed Jo Li Ty Ro Bea Cal Dax Eli Fay Gus Hal Ike Jed Kit Lou Max Ned Oli Pam Rex Sal Ted Uma Val Wes Zed""".split()
+
 PREFIX = {
     "person": "Person",
     "org": "Org",
@@ -62,6 +72,30 @@ class Registry:
         raise RuntimeError("no free pseudonym for " + canonical)
 
     @staticmethod
+    def _name_shape(n, canonical):
+        """Same-shape fake name: each letter run replaced by a fake name of the same length and case."""
+        def word(length, seed):
+            pool = [w for w in SURNAMES if len(w) == length]
+            if pool and (seed // 7) % 3 != 0:
+                return pool[seed % len(pool)]
+            cons, vow = "bcdfghklmnprstvz", "aeiou"
+            x = seed * 2654435761 + length
+            out = []
+            for i in range(length):
+                x = (x * 6364136223846793005 + 1442695040888963407) & ((1 << 64) - 1)
+                out.append((cons if i % 2 == 0 else vow)[(x >> 33) % (16 if i % 2 == 0 else 5)])
+            return "".join(out)
+        out, k = [], 0
+        for tok in re.findall(r"[^\W\d_]+|[\W\d_]+", canonical):
+            if re.fullmatch(r"[^\W\d_]+", tok):
+                w = chr(65 + (n >> k) % 26) if len(tok) == 1 else word(len(tok), n // (k + 1) + k * 7919)
+                w = w.upper() if tok.isupper() and len(tok) > 1 else (w.lower() if tok.islower() else w[:1].upper() + w[1:].lower())
+                out.append(w); k += 1
+            else:
+                out.append(tok)
+        return "".join(out)
+
+    @staticmethod
     def _shape(typ, n, L, canonical):
         digits = str(n)
         if typ == "email":
@@ -73,6 +107,8 @@ class Registry:
         if typ == "code":                      # project codes like NNP: same length, letters only, keep case
             letters = "".join(chr(65 + (n // 26 ** i) % 26) for i in range(max(L, 2)))
             return letters.lower() if canonical.islower() else letters
+        if typ == "person" and re.search(r"[^\W\d_]{2,}", canonical) and L <= 40:
+            return Registry._name_shape(n, canonical)
         words = {"person": "Person ", "org": "Org ", "project": "Project ", "user": "user", "host": "HOST-"}
         stem = words.get(typ, "Entity ")
         if L >= len(stem) + 4:                  # e.g. "Diego Saavedra" -> "Person 4123" (never longer)
@@ -115,6 +151,14 @@ class Registry:
     def load(cls, path):
         r = cls()
         for i in json.load(open(path, encoding="utf-8")):
+            key = norm(i["canonical"])
+            if key not in r.by_key and i.get("pseudonym"):
+                ident = {"type": i["type"], "canonical": i["canonical"], "variants": set(), "pseudonym": i["pseudonym"],
+                         "scope": i.get("scope", "global")}
+                r.items.append(ident); r.by_key[key] = ident; r.used.add(i["pseudonym"])
+                for v in i["variants"]:
+                    ident["variants"].add(v); r.by_key.setdefault(norm(v), ident)
+                continue
             ident = r.add(i["type"], i["canonical"], i["variants"], i.get("scope", "global"))
         return r
 

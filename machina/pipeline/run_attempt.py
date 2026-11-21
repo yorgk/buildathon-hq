@@ -115,9 +115,9 @@ def process_file(src, dst, depth=0):
         process_zip(src, dst, depth); return "zip"
     if src.lower().endswith(TAR_EXT):
         process_tar(src, dst, depth); return "tar"
-    data = open(src, "rb").read() if size < 2_000_000_000 else None
-    if data is None:
-        shutil.copyfile(src, dst); return "copy-huge"
+    if size > BIG:
+        return process_big(src, dst)
+    data = open(src, "rb").read()
     if ext in TEXT_EXT:
         out, enc = text_bytes(data)
         if enc:
@@ -125,6 +125,28 @@ def process_file(src, dst, depth=0):
     out, hits = rewrite_bytes(data, PATS, REG)
     open(dst, "wb").write(out)
     return "bytes"
+
+
+BIG = 200_000_000
+WINDOW = 64 << 20
+OVERLAP = 1024
+
+
+def process_big(src, dst):
+    """Huge files: same-length replacement in overlapping 64 MB windows, never the whole file in memory."""
+    from oleproc import rewrite_bytes
+    shutil.copyfile(src, dst)
+    size = os.path.getsize(dst)
+    with open(dst, "r+b") as f:
+        pos = 0
+        while pos < size:
+            f.seek(pos)
+            chunk = f.read(WINDOW + OVERLAP)
+            new, hits = rewrite_bytes(chunk, PATS, REG)
+            if hits:
+                f.seek(pos); f.write(new)
+            pos += WINDOW
+    return "big-stream"
 
 
 def job(args):
