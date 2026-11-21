@@ -174,6 +174,7 @@ def main():
     ap.add_argument("--work", required=True); ap.add_argument("--dest", required=True)
     ap.add_argument("--cache", default=None); ap.add_argument("--batch-gb", type=float, default=10)
     ap.add_argument("--limit", type=int, default=0); ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--only", default="", help="batch indexes to run, e.g. 7-13 (for splitting across machines)")
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
     rows = [l.rstrip("\n").split("\t") for l in open(a.manifest, encoding="utf-8") if not l.startswith("#") and l.strip()]
@@ -194,8 +195,12 @@ def main():
     print(f"{len(rows)} files in {len(batches)} batches", flush=True)
     with mp.Pool(4, initializer=init_worker, initargs=(a.identities,)) as pool:
         init_worker(a.identities)
+        only = set()
+        for part in filter(None, a.only.split(",")):
+            lo, _, hi = part.partition("-")
+            only.update(range(int(lo), int(hi or lo) + 1))
         for bi, batch in enumerate(batches):
-            if str(bi) in done:
+            if str(bi) in done or (only and bi not in only):
                 continue
             t0 = time.time()
             inp = os.path.join(a.work, "in"); out = os.path.join(a.work, "out", "corpus")
