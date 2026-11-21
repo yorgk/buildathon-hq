@@ -102,10 +102,19 @@ def process_bytes(name, data, depth=0):
 
 
 def process_zip(src, dst, depth):
-    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
+    from oleproc import rewrite_bytes
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, allowZip64=True) as zout:
         for info in zin.infolist():
-            data = zin.read(info)
             newname = "/".join(REG.replace_text(s) for s in info.filename.split("/"))
+            if not info.is_dir() and info.file_size > BIG:        # huge member: stream in chunks, never whole
+                zi = zipfile.ZipInfo(newname, date_time=info.date_time)
+                zi.compress_type = zipfile.ZIP_DEFLATED
+                zi.external_attr = info.external_attr
+                with zin.open(info) as fin, zout.open(zi, "w", force_zip64=True) as fout:
+                    while chunk := fin.read(WINDOW):
+                        fout.write(rewrite_bytes(chunk, PATS, REG)[0])
+                continue
+            data = zin.read(info)
             if not info.is_dir():
                 data = process_bytes(info.filename, data, depth)
             zi = zipfile.ZipInfo(newname, date_time=info.date_time)
