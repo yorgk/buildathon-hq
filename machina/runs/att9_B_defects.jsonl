@@ -1,0 +1,25 @@
+{"line": 111128, "path_out": "sources/github/Org 0049__science-jubilee/tool_library/syringe_50cc/cads/50ml_base_plate.SLDPRT", "kind": "empty", "err": null}
+{"line": 111130, "path_out": "sources/github/Org 0049__science-jubilee/tool_library/syringe_50cc/cads/50ml_syringe_outer.SLDPRT", "kind": "empty", "err": null}
+{"line": 111129, "path_out": "sources/github/Org 0049__science-jubilee/tool_library/syringe_50cc/cads/50ml_plunger_actuator.SLDPRT", "kind": "empty", "err": null}
+{"line": 121605, "path_out": "sources/github/Org 7213__open_robot_actuator_hardware__66af1522b4fb/electronics/micro_driver_electronics/production_files/microDriver_v2_assembly.zip", "kind": "fallback-bytes", "err": "FileDataError: Failed to open file '/tmp/mx_486_0_in.pdf' as type pdf."}
+{"line": 128000, "path_out": "sources/github/O9349__OpenATC/hardware/cad/OpenATC-Assembly.f3z", "kind": "fallback-bytes", "err": "NotImplementedError: That compression method is not supported"}
+{"line": 128009, "path_out": "sources/github/O9349__OpenATC/hardware/cad/OpenATC-Top-main-body.f3z", "kind": "fallback-bytes", "err": "NotImplementedError: That compression method is not supported"}
+{"line": 149823, "path_out": null, "kind": "missing-input", "err": null}
+{"line": 130493, "path_out": "sources/github/Org 4886__engineering-design-models/models/CMU/seeker/switch_mech.sat", "kind": "empty", "err": null}
+{"line": 148013, "path_out": "sources/github/Org 4886__engineering-design-models/models/Heriot_Watt/ex16/ex16.features.sat", "kind": "empty", "err": null}
+{"line": 149682, "path_out": "sources/github/Org 4886__engineering-design-models/models/H309/Manfred_Osti/suitcase/tee/tee.prt.hh.f.sat", "kind": "empty", "err": null}
+{"line": 154729, "path_out": "sources/github/Org 4886__engineering-design-models/models/PTC/V18/mfgintro18/housing_mirror.prt.hh.f.sat", "kind": "empty", "err": null}
+{"line": 158354, "path_out": "sources/github/Org 4886__engineering-design-models/models/Parasolid/H309/Pete_Brown/rotor_all/rotor_all.hh.sat", "kind": "empty", "err": null}
+{"line": 158359, "path_out": "sources/github/Org 4886__engineering-design-models/models/Parasolid/H309/Pete_Brown/rotor_all/rotor_all.step.hh.sat", "kind": "empty", "err": null}
+{"line": 163062, "path_out": "sources/github/Org 4886__engineering-design-models/models/new/Models/Autodesk/heatex.wrl", "kind": "empty", "err": null}
+{"line": 163972, "path_out": "sources/github/Org 4886__engineering-design-models/models/new/part01_ex.wrl", "kind": "empty", "err": null}
+{"line": 163976, "path_out": "sources/github/Org 4886__engineering-design-models/models/new/part13_ex.wrl", "kind": "empty", "err": null}
+{"line": 164044, "path_out": "sources/github/Org 4886__engineering-design-models/models/new/simple-bracket_ex.wrl", "kind": "empty", "err": null}
+{"line": 164053, "path_out": "sources/github/Org 4886__engineering-design-models/models/new/socket_ex_w_features.wrl", "kind": "empty", "err": null}
+{"line": 164076, "path_out": "sources/github/Org 4886__engineering-design-models/models/new/team2_ex.wrl", "kind": "empty", "err": null}
+{"line": 187240, "path_out": "sources/web/org9910295.example.com/_img/55533b499f18c90300d4c490_original.zip", "kind": "fallback-bytes", "err": "FileDataError: Failed to open file '/tmp/mx_914_0_in.pdf' as type pdf."}
+{"line": 187506, "path_out": "sources/web/org8170386.example.com/public/aex/HaasF360/C1-CAD_CAM-Blueprints_CAD_CAM_CNC/data/haas-c1-challenge-exercises.zip", "kind": "fallback-bytes", "err": "FileDataError: Failed to open file '/tmp/mx_912_0_in.pdf' as type pdf."}
+{"line": 187507, "path_out": "sources/web/org8170386.example.com/public/aex/HaasF360/C1-CAD_CAM-Blueprints_CAD_CAM_CNC/data/haas-c1-course-challenge.zip", "kind": "fallback-bytes", "err": "FileDataError: Failed to open file '/tmp/mx_912_0_in.pdf' as type pdf."}
+{"line": 187508, "path_out": "sources/web/org8170386.example.com/public/aex/HaasF360/C1-CAD_CAM-Blueprints_CAD_CAM_CNC/data/haas-c1-fusion-files.zip", "kind": "fallback-bytes", "err": "FileDataError: Failed to open file '/tmp/mx_914_0_in.pdf' as type pdf."}
+{"line": 187509, "path_out": "sources/web/org8170386.example.com/public/aex/HaasF360/C1-CAD_CAM-Blueprints_CAD_CAM_CNC/data/haas-c1-practice-exercises.zip", "kind": "fallback-bytes", "err": "FileDataError: Failed to open file '/tmp/mx_912_0_in.pdf' as type pdf."}
+{"line": 188399, "path_out": "sources/web/org3689603.example.com/mb/mp/lehre/cae/creo/tutorials/data/CAD_RK/01_ReKoSim_Hubtisch_Skelett_Creo_3.pdf", "kind": "fallback-bytes", "err": "ValueError: encrypted"}
