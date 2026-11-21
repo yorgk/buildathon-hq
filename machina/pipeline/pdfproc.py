@@ -183,6 +183,23 @@ def _process_page(page, reg, stats):
 
 
 def process_pdf(src, dst, reg):
+    """In-place content-stream rewrite first (keeps text order), then redaction for leftovers + metadata."""
+    import os
+    tmp = dst + ".inplace.pdf"
+    try:
+        from pdfinplace import rewrite_pdf_inplace
+        ip = rewrite_pdf_inplace(src, tmp, reg)
+        st = _process_pdf(tmp, dst, reg)
+        st["inplace"] = ip.get("inplace", 0)
+        return st
+    except Exception:
+        return _process_pdf(src, dst, reg)
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+
+
+def _process_pdf(src, dst, reg):
     stats = {"text_hits": 0, "meta_hits": 0, "pages": 0, "error": None}
     doc = pymupdf.open(src)
     if doc.needs_pass:
