@@ -34,6 +34,16 @@ OLE preview 25/25, OLE integrity 25/25.
 
 ## Sat 12:15 PM RESULT: P1 (attempt 7) = 125, PDF 69/39/0 (same as A6 → renaming irrelevant for PDFs). **P2 (attempt 8) = 337, PDF 200/92/25** → part numbers + project/org names were the missing identities. Full attempt 9 running (commit 7a0351e): here batches 0-4, helper A 5-9, helper B 10-13.
 
+## Sat 4:30 PM — CURRENT (Machina): best 617 (attempts 13 and 14), 12th/119; 12 of 20 used. READ CLAUDE.md "Lessons learned".
+- Proven: P2 identities (+209: part numbers + project names, PDFs only); OLE zlib/odd-UTF-16 fix (+36).
+- Proven NOT to help: more persons (A4), in-place PDF text (A6), no path renaming for PDFs (P1), companies/domains/part
+  families/hidden surfaces (P3), OCR (P4), path-derived codes + drafter initials (A14). Do not retry these.
+- PDF removal stuck at exactly 200/300 → hypothesis: a sub-group checks the FILE/FOLDER NAME for part numbers/project
+  names (never renamed). Attempt 15 (P6, server-side copy of attempt 12 with identities replaced in paths) tests it.
+- If P6 jumps: attempt 16 = attempt 14 + part/project pseudonyms in file names (same-stem models renamed identically).
+  If flat: attempt 16 = no-renaming test of the full corpus (copy with keys mapped back, p2/att13_pathmap.json in the
+  probe container); then SolidWorks 2015+ compressed properties. Keep 2 attempts for Sunday (final ~7-8 AM + spare).
+
 ## Sat 1:45 PM: ATTEMPT 9 = 581 (rank 14/101, best). P3 submitted as attempt 10. Next: OLE saved-account/residue (4/25 each).
 
 ## Sat 12:55 PM: attempt 9 status
