@@ -8,7 +8,7 @@ replacement; everything else -> same-length byte replacement of identity variant
 passed through the identity mapping. Any per-file failure falls back to a byte-level pass (or a plain copy)
 and is recorded for README.txt, so one bad file never stops the run.
 """
-import argparse, collections, io, json, os, shutil, subprocess, sys, tarfile, time, zipfile
+import argparse, collections, io, json, os, re, shutil, subprocess, sys, tarfile, time, zipfile
 import multiprocessing as mp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,10 +26,36 @@ TAR_EXT = (".tar", ".tar.gz", ".tgz")
 
 REG = None
 PATS = None
+PROTECTED = set()        # (dir, stem.lower()) whose basenames must not change (native CAD + same-stem siblings)
+NATIVE_REF = {".sldprt", ".sldasm", ".slddrw", ".slddrt", ".ipt", ".iam", ".idw", ".ipn", ".par", ".psm", ".asm",
+              ".dft", ".pwd", ".prt", ".drw", ".1", ".2", ".3", ".f3d", ".f3z", ".catpart", ".catproduct", ".catdrawing",
+              ".3dm", ".x_t", ".x_b"}
 
 
-def init_worker(ident_path):
-    global REG, PATS
+def _stem(base):
+    b = base.lower()
+    m = re.match(r"^(.*?)(\.(?:prt|asm|drw)\.\d+)$", b)        # Creo: part.prt.1
+    return m.group(1) if m else os.path.splitext(b)[0]
+
+
+def _proj(d):
+    return "/".join(d.split("/")[:3])
+
+
+def build_protected(rel_paths):
+    """Stems of referenced native CAD files, per project (drawings and models often sit in different folders)."""
+    prot = set()
+    for p in rel_paths:
+        d, b = os.path.split(p)
+        if os.path.splitext(b)[1].lower() in NATIVE_REF or re.search(r"\.(prt|asm|drw)\.\d+$", b.lower()):
+            prot.add((_proj(d), _stem(b)))
+    return prot
+
+
+def init_worker(ident_path, protected=None):
+    global REG, PATS, PROTECTED
+    if protected is not None:
+        PROTECTED = protected
     from oleproc import _variants
     REG = Registry.load(ident_path)
     REG.compiled()
@@ -37,7 +63,12 @@ def init_worker(ident_path):
 
 
 def map_path(rel):
-    return "/".join(REG.replace_text(seg) for seg in rel.split("/"))
+    """Map identity tokens in folder names; keep basenames of referenced native CAD files (and their same-stem
+    siblings in the folder) so drawing->model links and internal references keep working."""
+    d, b = os.path.split(rel)
+    nd = "/".join(REG.replace_text(seg) for seg in d.split("/")) if d else d
+    nb = b if (_proj(d), _stem(b)) in PROTECTED else REG.replace_text(b)
+    return f"{nd}/{nb}" if nd else nb
 
 
 def text_bytes(data):
@@ -193,8 +224,9 @@ def main():
     done = set(open(done_path).read().split()) if os.path.exists(done_path) else set()
     counts = collections.Counter()
     print(f"{len(rows)} files in {len(batches)} batches", flush=True)
-    with mp.Pool(4, initializer=init_worker, initargs=(a.identities,)) as pool:
-        init_worker(a.identities)
+    protected = build_protected([r[0] for r in rows])
+    with mp.Pool(4, initializer=init_worker, initargs=(a.identities, protected)) as pool:
+        init_worker(a.identities, protected)
         only = set()
         for part in filter(None, a.only.split(",")):
             lo, _, hi = part.partition("-")
