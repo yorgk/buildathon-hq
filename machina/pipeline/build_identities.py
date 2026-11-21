@@ -75,6 +75,32 @@ def scope_for(typ, value):
     return "field" if (toks and common(toks[0])) or len(v) < 5 else "global"
 
 
+ENGINEERING = set("""polycarbonate polypropylene polyethylene acrylic acetal delrin nylon peek ptfe teflon pvc abs pla petg tpu
+aluminum aluminium steel stainless brass bronze copper titanium carbon fiber fibre glass rubber silicone foam wood plywood mdf
+assem assembly assy part parts drawing sheet weldment subassembly hose nozzle bracket plate housing cover lid base frame shaft
+description benennung kontrolliert zeichnungsnummer gezeichnet geprueft geprüft datum wires aproved approved nam bezeichnung
+material werkstoff masse menge stueckliste stückliste""".split())
+
+
+def plausible_person(v, n):
+    """A title-block value that is really a person (not a label, material or part word)."""
+    v = v.strip()
+    toks = re.findall(r"[^\W\d_]+", v)
+    if not toks or len(v) < 3 or re.search(r"\d", v) or any(t.casefold() in ENGINEERING for t in toks):
+        return False
+    if re.search(r"[a-z][A-Z]", v):                           # CamelCase -> part/file words
+        return False
+    if re.fullmatch(r"[A-Z]\.\s?[A-Za-z][A-Za-z'\-]{2,}", v):   # L. Spruyt, S.Koch, J.MOSKWA
+        return not common(toks[-1])
+    if 2 <= len(toks) <= 4 and all(t[:1].isupper() for t in toks):
+        return not common(toks[-1]) and not all(common(t) for t in toks)
+    if len(toks) == 1 and n >= 3:
+        t = toks[0]
+        rare = max(zipf_frequency(t.lower(), l) for l in ("en", "de", "es", "fr", "it", "pt")) < 2.5
+        return rare and len(t) >= 4 and (t.isupper() or t.islower() or n >= 5)
+    return False
+
+
 def clean_org(o):
     o = re.sub(r"^(?:copyright|the|at|by|and|of|for)\s+", "", o.strip(), flags=re.I).strip(" ,.")
     toks = o.split()
@@ -170,8 +196,7 @@ def main():
     if os.path.exists(tb_path):
         tb = json.load(open(tb_path, encoding="utf-8"))
         for v, n in tb.get("person", {}).items():
-            toks = re.findall(r"[^\W\d_]+", v)
-            if n >= 1 and toks and not all(common(t) for t in toks) and len(v) >= 3 and not re.search(r"(?i)\b(kg|mm|rev|no|number|date|sheet)\b", v):
+            if plausible_person(v, n):
                 add("person", v, "titleblock_person")
         for v, n in tb.get("project", {}).items():
             toks = re.findall(r"[^\W\d_]+", v)
@@ -184,6 +209,12 @@ def main():
             e = e.lstrip("/").replace("%40", "@")
             if "@" in e:
                 add("email", e, "link_email")
+    DEMOTE = {"winder", "user32", "etude", "staff1", "menlo", "admin1", "user1", "user2"}
+    DROP = {"undertakes"}
+    reg.items = [i for i in reg.items if i["canonical"].casefold() not in DROP]
+    for i in reg.items:
+        if i["canonical"].casefold() in DEMOTE:
+            i["scope"] = "field"
     reg.save(out)
     print("identities:", len(reg.items), why)
 
