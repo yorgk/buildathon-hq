@@ -2,7 +2,13 @@
 Full submission history with exact commits, identity files and every category score: **LOG.md**.
 Each submitted attempt's README is saved in `machina/attempts/attempt-N/`.
 
-## Standing
+## Standing — CURRENT (Sat 21 Nov ~11 AM ET; the bullets below this one are Friday-night history)
+- **Machina: 53rd of 90 with 374** (A3). Leader 67 = 852, Hackermen 682, ND 632 (top-3 interview cutoff), 10th ≈ 594.
+- **RWX: 48th of 278 with v5 174.5 s, 0 misses.** Leader Aqua 126.1 s, 3rd 134.3 s, top 10 ≤ ~145 s.
+- Chats: Machina chat session_01GadN8cmbrmAuB33fayruBJ (owns Machina + helpers A/B); RWX chat
+  session_01GadN8bgWFHKMkN7gBd9okL (owns RWX). The old orchestrator and old RWX chat are retired.
+
+## Standing — Friday night (history)
 - **Machina: 4th with 374** (attempt 3; attempt 4 = 373). Board Fri 11:09 PM: 67 **660**, putabuilderon 491, Hidden Test Cases 398, us 374, Eagle Eye 344 (24 teams). **Machina refers the top 3 for interviews.** Attempt 6 submitted ~11:10 PM — read its breakdown first.
 - **RWX: v5 `5a92b470b444008102b6591cc4cdb3e0546ca3b4` = 174.5 s, 0 missed, 6th of 126** — auto-entered as final (best score). v2 must never be the final (2 misses). Only submit a new version if it beats v5 locally with 0 misses on all labeled mutants; then pick it.
 - Chat intel (Fri 11 PM): people are cloning/forking top public repos (RWX, Databricks, Mech); someone is tracking copiers for the mods. Our RWX repo must stay ours (the later duplicate is disqualified; we may be asked to explain the code). Team 67 is likely ChopinBlock314 (fast VM, chose CAD because nobody can copy it).
