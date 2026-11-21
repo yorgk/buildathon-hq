@@ -13,6 +13,8 @@ Machina attempts used: 4 of 20 (1, 3, 4, 6). Attempts 2 and 5 were uploaded part
 | 4 | Fri 10:22 PM | BB-0CAD8E45 | a26c95a | `machina/private/identities_attempt4.json` | +450 people (first-name detector), all-caps, labels, link rewrite, case-change boundaries | 373 |
 | 5 | — | — | 78471d1 | attempt4 ids | abandoned (rename rule changed mid-run); never submit | — |
 | 6 | Fri 11:06 PM | BB-75468087 | 51b8178; batches 3-4 on the main machine also had the zip-streaming fix (included in the attempt's code/) | attempt4 ids | **in-place PDF text**, Inventor Designer/Checked-By, OLE all sections + file-local residue, native-CAD rename protection | 372 |
+| 7 (probe P1) | Sat ~11:50 AM (Yorg) | | c400c31 (A6 PDF code) | attempt4 ids | PDF-only: the 10,342 PDFs processed exactly as A6, at ORIGINAL paths (no renaming). Tests: does path renaming hide files from the grader? | pending |
+| 8 (probe P2) | after P1 | | c400c31 + `machina/probes/` | `machina/private/identities_p2.json` (A4 + 168 curated org/project/person + 2,544 part numbers) | PDF-only: P1 + project/org names + part/drawing numbers (same-shape pseudonyms), no renaming. Locally: new-identity leftovers in affected PDFs 3,412 → 14 | pending |
 
 ### Category breakdowns
 
