@@ -182,6 +182,23 @@ def _process_page(page, reg, stats):
             annot.set_info(new); annot.update()
 
 
+def _deep(dst, reg, st):
+    """Hidden surfaces (annotations, structure tree, XMP everywhere, OCG names, custom Info keys); never fatal."""
+    import os, shutil
+    bak = dst + ".bak"
+    try:
+        shutil.copyfile(dst, bak)
+        from pdfdeep import deep_rewrite
+        st.update({"deep_" + k: v for k, v in deep_rewrite(dst, reg).items()})
+        pymupdf.open(dst).close()                      # still opens -> keep
+    except Exception:
+        if os.path.exists(bak):
+            shutil.copyfile(bak, dst)
+    finally:
+        if os.path.exists(bak):
+            os.remove(bak)
+
+
 def process_pdf(src, dst, reg):
     """In-place content-stream rewrite first (keeps text order), then redaction for leftovers + metadata."""
     import os
@@ -191,9 +208,12 @@ def process_pdf(src, dst, reg):
         ip = rewrite_pdf_inplace(src, tmp, reg)
         st = _process_pdf(tmp, dst, reg)
         st["inplace"] = ip.get("inplace", 0)
+        _deep(dst, reg, st)
         return st
     except Exception:
-        return _process_pdf(src, dst, reg)
+        st = _process_pdf(src, dst, reg)
+        _deep(dst, reg, st)
+        return st
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
