@@ -50,3 +50,27 @@
 - Attempt 1 early: paths + text formats + emails/domains, everything else copied. Reads the category breakdown.
 - Each later attempt fixes the weakest category. Log every category count in `LOG.md`.
 - Last attempt must start uploading by ~7 AM Sunday.
+
+## Scoring categories (from attempt-1 feedback, Fri 7:38 PM): 1,000 checks
+
+| Category | Checks | Probe (2.2k-file subset) |
+|---|---|---|
+| Scoped PDF identifier removal | 300 | 0 |
+| Same-identity consistency across PDFs | 200 | 0 |
+| Drawing/model correspondence | 200 | 3 |
+| Identity non-collision triplets | 100 | 0 |
+| OLE saved-account pseudonymization | 25 | 0 |
+| OLE cross-stream identity residue | 25 | 0 |
+| OLE preview consistency | 25 | 0 |
+| OLE container integrity | 25 | 0 |
+| Original identifier leakage | 20 | 0 |
+| Relationships and references | 20 | 0 |
+| Pseudonym consistency | 15 | 0 (1 not checked) |
+| Engineering information preservation | 15 | 0 |
+| Distinct identities stay distinct | 10 | 0 |
+| Native OLE streams and hidden surfaces | 10 | 0 |
+| Packaging, scope and repeatability | 10 | 1 (1 not checked) |
+
+**Implications.** PDFs + identity mapping = 600. Drawing/model correspondence = 200 and mostly passes when
+files are left as they are (likely the bulk of the 292 baseline): never break a drawing↔model pairing.
+OLE = 100. New-format SolidWorks, STEP, STL have no dedicated category. Order: PDFs → OLE → paths/text.

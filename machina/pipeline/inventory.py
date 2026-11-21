@@ -84,7 +84,7 @@ def ole(path, emit):
 
 
 def pdf(path, emit):
-    import fitz
+    import pymupdf as fitz
     doc = fitz.open(path)
     try:
         for k, v in (doc.metadata or {}).items():
@@ -116,27 +116,27 @@ def zipped(path, emit):
                     emit("zip:attr", m.group(1))
 
 
-def scan(root, out):
-    with open(out, "w", encoding="utf-8") as fo:
-        for dirpath, _, files in os.walk(root):
-            for fn in files:
-                path = os.path.join(dirpath, fn)
-                rel = os.path.relpath(path, root)
-                ext = os.path.splitext(fn)[1].lower()
-                seen = set()
+def scan_file(args):
+    path, rel = args
+    fn = os.path.basename(path)
+    ext = os.path.splitext(fn)[1].lower()
+    seen, lines = set(), []
 
-                def emit(src, val, rel=rel, ext=ext):
-                    v = dec(val) if isinstance(val, bytes) else val
-                    v = v.strip()
-                    if v and (src, v) not in seen:
-                        seen.add((src, v))
-                        fo.write(json.dumps({"path": rel, "ext": ext, "src": src, "value": v[:300]}, ensure_ascii=False) + "\n")
+    def emit(src, val):
+        v = dec(val) if isinstance(val, bytes) else val
+        v = v.strip()
+        if v and (src, v) not in seen:
+            seen.add((src, v))
+            lines.append(json.dumps({"path": rel, "ext": ext, "src": src, "value": v[:300]}, ensure_ascii=False))
+    if True:
+        if True:
+            if True:
 
                 try:
                     size = os.path.getsize(path)
                     emit("path:dir", os.path.dirname(rel)); emit("path:file", fn)
                     if size == 0:
-                        emit("defect", "empty"); continue
+                        emit("defect", "empty"); return lines
                     with open(path, "rb") as f:
                         magic = f.read(8)
                     buf = sample(path, size)
@@ -153,6 +153,16 @@ def scan(root, out):
                     regex_hits(buf, emit, "bytes")
                 except Exception as e:
                     emit("defect", f"{type(e).__name__}: {e}"[:200])
+    return lines
+
+
+def scan(root, out, procs=4, mode="w"):
+    import multiprocessing as mp
+    todo = [(os.path.join(d, f), os.path.relpath(os.path.join(d, f), root)) for d, _, fs in os.walk(root) for f in fs]
+    with open(out, mode, encoding="utf-8") as fo, mp.Pool(procs) as pool:
+        for lines in pool.imap_unordered(scan_file, todo, chunksize=8):
+            if lines:
+                fo.write("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
