@@ -25,6 +25,7 @@ ZIP_EXT = {".zip", ".3mf", ".fcstd", ".docx", ".xlsx", ".pptx", ".odt", ".ods", 
 TAR_EXT = (".tar", ".tar.gz", ".tgz")
 
 REG = None
+REG_PATH = None          # paths use this registry (default: --identities); content of non-PDF files uses REG
 REG_PDF = None           # PDFs use the full registry (incl. part numbers + project/org names); see --identities-pdf
 PATS = None
 PROTECTED = set()        # (dir, stem.lower()) whose basenames must not change (native CAD + same-stem siblings)
@@ -53,8 +54,8 @@ def build_protected(rel_paths):
     return prot
 
 
-def init_worker(ident_path, protected=None, pdf_ident_path=None):
-    global REG, REG_PDF, PATS, PROTECTED
+def init_worker(ident_path, protected=None, pdf_ident_path=None, path_ident_path=None):
+    global REG, REG_PDF, REG_PATH, PATS, PROTECTED
     if protected is not None:
         PROTECTED = protected
     from oleproc import _variants
@@ -66,14 +67,19 @@ def init_worker(ident_path, protected=None, pdf_ident_path=None):
         REG_PDF.compiled()
     else:
         REG_PDF = REG
+    if path_ident_path:
+        REG_PATH = Registry.load(path_ident_path)
+        REG_PATH.compiled()
+    else:
+        REG_PATH = REG
 
 
 def map_path(rel):
     """Map identity tokens in folder names; keep basenames of referenced native CAD files (and their same-stem
     siblings in the folder) so drawing->model links and internal references keep working."""
     d, b = os.path.split(rel)
-    nd = "/".join(REG.replace_text(seg) for seg in d.split("/")) if d else d
-    nb = b if (_proj(d), _stem(b)) in PROTECTED else REG.replace_text(b)
+    nd = "/".join(REG_PATH.replace_text(seg) for seg in d.split("/")) if d else d
+    nb = b if (_proj(d), _stem(b)) in PROTECTED else REG_PATH.replace_text(b)
     return f"{nd}/{nb}" if nd else nb
 
 
@@ -111,7 +117,7 @@ def process_zip(src, dst, depth):
     from oleproc import rewrite_bytes
     with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, allowZip64=True) as zout:
         for info in zin.infolist():
-            newname = "/".join(REG.replace_text(s) for s in info.filename.split("/"))
+            newname = "/".join(REG_PATH.replace_text(s) for s in info.filename.split("/"))
             if not info.is_dir() and info.file_size > BIG:        # huge member: stream in chunks, never whole
                 zi = zipfile.ZipInfo(newname, date_time=info.date_time)
                 zi.compress_type = zipfile.ZIP_DEFLATED
@@ -138,7 +144,7 @@ def process_tar(src, dst, depth):
     wmode = "w:gz" if src.lower().endswith(("gz", "tgz")) else "w"
     with tarfile.open(src, mode) as tin, tarfile.open(dst, wmode) as tout:
         for m in tin.getmembers():
-            m2 = tarfile.TarInfo("/".join(REG.replace_text(s) for s in m.name.split("/")))
+            m2 = tarfile.TarInfo("/".join(REG_PATH.replace_text(s) for s in m.name.split("/")))
             m2.mode, m2.mtime, m2.type = m.mode, m.mtime, m.type
             if m.isfile():
                 raw = tin.extractfile(m).read()
@@ -230,6 +236,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True); ap.add_argument("--identities", required=True)
     ap.add_argument("--identities-pdf", default=None, help="registry for PDF content (superset of --identities)")
+    ap.add_argument("--identities-path", default=None, help="registry for file/folder/member names (default --identities)")
     ap.add_argument("--work", required=True); ap.add_argument("--dest", required=True)
     ap.add_argument("--cache", default=None); ap.add_argument("--batch-gb", type=float, default=10)
     ap.add_argument("--limit", type=int, default=0); ap.add_argument("--no-upload", action="store_true")
@@ -253,7 +260,7 @@ def main():
     counts = collections.Counter()
     print(f"{len(rows)} files in {len(batches)} batches", flush=True)
     protected = build_protected([r[0] for r in rows])
-    init_worker(a.identities, protected, a.identities_pdf)
+    init_worker(a.identities, protected, a.identities_pdf, a.identities_path)
 
     def run_jobs(jobs):
         """4 worker processes, at most 8 files in flight. A worker death (e.g. out of memory) never hangs the run:
@@ -275,7 +282,7 @@ def main():
                 return rel, out_rel, "fallback-copy", f"{type(e).__name__}: {str(e)[:120]}"
 
         def isolated(j):
-            ex1 = ProcessPoolExecutor(1, initializer=init_worker, initargs=(a.identities, protected, a.identities_pdf))
+            ex1 = ProcessPoolExecutor(1, initializer=init_worker, initargs=(a.identities, protected, a.identities_pdf, a.identities_path))
             try:
                 return ex1.submit(job, j).result()
             except BrokenProcessPool:
@@ -286,7 +293,7 @@ def main():
         queue = list(jobs)
         suspects = []
         while queue:
-            ex = ProcessPoolExecutor(4, initializer=init_worker, initargs=(a.identities, protected, a.identities_pdf))
+            ex = ProcessPoolExecutor(4, initializer=init_worker, initargs=(a.identities, protected, a.identities_pdf, a.identities_path))
             inflight = {}
             broken = False
             while (queue or inflight) and not broken:
