@@ -122,7 +122,11 @@ def process_zip(src, dst, depth):
                 continue
             data = zin.read(info)
             if not info.is_dir():
-                data = process_bytes(info.filename, data, depth)
+                try:
+                    data = process_bytes(info.filename, data, depth)
+                except Exception:              # one bad member (e.g. broken PDF) must not leave the whole archive raw
+                    from oleproc import rewrite_bytes as _rb
+                    data = _rb(data, PATS, REG)[0]
             zi = zipfile.ZipInfo(newname, date_time=info.date_time)
             zi.compress_type = info.compress_type if info.compress_type in (0, 8) else zipfile.ZIP_DEFLATED
             zi.external_attr = info.external_attr
@@ -137,7 +141,12 @@ def process_tar(src, dst, depth):
             m2 = tarfile.TarInfo("/".join(REG.replace_text(s) for s in m.name.split("/")))
             m2.mode, m2.mtime, m2.type = m.mode, m.mtime, m.type
             if m.isfile():
-                data = process_bytes(m.name, tin.extractfile(m).read(), depth)
+                raw = tin.extractfile(m).read()
+                try:
+                    data = process_bytes(m.name, raw, depth)
+                except Exception:
+                    from oleproc import rewrite_bytes as _rb
+                    data = _rb(raw, PATS, REG)[0]
                 m2.size = len(data)
                 tout.addfile(m2, io.BytesIO(data))
             elif m.isdir():

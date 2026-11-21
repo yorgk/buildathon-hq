@@ -71,7 +71,8 @@ def rewrite_bytes(data, pats, reg, cache=True, loose=False):
     for end, (n, enc, ident) in A.iter(low.decode("latin-1")):
         i, j = end - n + 1, end + 1
         step = 2 if enc == "utf-16-le" else 1
-        if loose or ((enc != "utf-16-le" or i % 2 == 0) and _boundary_ok(low, i, j, step)):
+        aligned = enc != "utf-16-le" or i % 2 == 0 or (i >= 1 and low[i - 1] == 0)   # odd offset: char-aligned if prev high byte is 0
+        if loose or (aligned and _boundary_ok(low, i, j, step)):
             found.append((i, j, enc, ident))
     if not found:
         return data, 0
@@ -91,6 +92,73 @@ def rewrite_bytes(data, pats, reg, cache=True, loose=False):
         last = j
         hits += 1
     return bytes(buf), hits
+
+
+def _rw_all(b, pats, reg, local_pats):
+    new, hits = rewrite_bytes(b, pats, reg)
+    if local_pats:
+        strong = [p for p in local_pats if len(p[1]) >= 5]
+        weak = [p for p in local_pats if len(p[1]) < 5]
+        if strong:
+            new, h2 = rewrite_bytes(new, strong, reg, cache=False, loose=True); hits += h2
+        if weak:
+            new, h2 = rewrite_bytes(new, weak, reg, cache=False); hits += h2
+    return new, hits
+
+
+def _recompress(raw, target):
+    """Compress raw to exactly target bytes if possible, else the smallest result <= target (caller pads)."""
+    import zlib
+    best = None
+    for level in (6, 9, 5, 7, 8, 4, 3, 2, 1):
+        for mem in (8, 9):
+            for strat in (zlib.Z_DEFAULT_STRATEGY, zlib.Z_FILTERED):
+                c = zlib.compressobj(level, zlib.DEFLATED, 15, mem, strat)
+                out = c.compress(raw) + c.flush()
+                if len(out) == target:
+                    return out
+                if len(out) < target and (best is None or len(out) > len(best)):
+                    best = out
+    return best
+
+
+def rewrite_zlib(data, rewrite, max_tries=400):
+    """Identity replacement inside zlib-compressed regions of a stream, keeping the stream size unchanged:
+    decompress -> same-length rewrite -> recompress to the same (or smaller, zero-padded) size."""
+    import zlib
+    if len(data) < 8 or len(data) > (64 << 20):
+        return data, 0
+    buf = bytearray(data)
+    hits_total, tries, k = 0, 0, 0
+    while tries < max_tries:
+        k = buf.find(b"\x78", k)
+        if k < 0 or k + 2 > len(buf):
+            break
+        if (buf[k] * 256 + buf[k + 1]) % 31 != 0 or buf[k + 1] not in (0x01, 0x5E, 0x9C, 0xDA):
+            k += 1; continue
+        tries += 1
+        d = zlib.decompressobj()
+        try:
+            raw = d.decompress(bytes(buf[k:]))
+        except Exception:
+            k += 1; continue
+        if not d.eof or not raw:
+            k += 1; continue
+        used = len(buf) - k - len(d.unused_data)
+        new_raw, hits = rewrite(raw)
+        if hits and len(new_raw) == len(raw):
+            comp = _recompress(new_raw, used)
+            if comp is not None:
+                block = comp + b"\x00" * (used - len(comp))
+                try:
+                    ok = zlib.decompressobj().decompress(block) == new_raw
+                except Exception:
+                    ok = False
+                if ok:
+                    buf[k:k + used] = block
+                    hits_total += hits
+        k += max(used, 1)
+    return bytes(buf), hits_total
 
 
 def process_ole(src, dst, reg, pats=None):
@@ -126,6 +194,8 @@ def process_ole(src, dst, reg, pats=None):
                 continue
             data = ole.openstream(entry).read()
             new, changed = rewrite_accounts(data, entry[-1], reg)
+            new, zh = rewrite_zlib(new, lambda b: _rw_all(b, pats, reg, local_pats))
+            stats["zlib_hits"] = stats.get("zlib_hits", 0) + zh
             new, hits = rewrite_bytes(new, pats, reg)
             if local_pats:
                 strong = [p for p in local_pats if len(p[1]) >= 5]       # this file's own accounts: anywhere
@@ -134,7 +204,7 @@ def process_ole(src, dst, reg, pats=None):
                     new, h2 = rewrite_bytes(new, strong, reg, cache=False, loose=True); hits += h2
                 if weak:
                     new, h2 = rewrite_bytes(new, weak, reg, cache=False); hits += h2
-            hits += len(changed)
+            hits += len(changed) + zh
             stats["streams"] += 1
             if hits:
                 ole.write_stream(entry, new)
