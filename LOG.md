@@ -61,12 +61,26 @@ Machina refers the **top 3** teams for interviews.
 | v1 | 5209ba38f8f8cba2f3994baf144a837d8d324ee6 | Fri 7:58 PM | 210.0 s | 0 | 1 miss on a labeled mutant (import-time edit) |
 | v2 | e92e1631283c4d2e336473c51f3d4ffa2c5c4017 | Fri 9:00 PM | 747.4 s | **2** | insertion bug, **never pick** |
 | v5 | **5a92b470b444008102b6591cc4cdb3e0546ca3b4** | Fri 10:02 PM | **174.5 s** | 0 | final until v6 is picked; 0 misses on 165 labeled mutants |
-| v6 | 33552a1355fb3bb6e5e384f7aa4dc3dc91e65677 | (Sat, to submit) | pending | pending | local: sample 107.2 s (v5 173.6), 0 misses; labeled mutants 0/175 misses (mut1 438.5 / mut2 679.7 / mut3 342.7 vs v5 447.1 / 1123.5 / 418.5); 70 profile-claimed harmless operator swaps run for real: 0 failures; 5/8 positive controls fail as expected |
+| v6 | 33552a1355fb3bb6e5e384f7aa4dc3dc91e65677 | Sat 11:58 AM (BB-7529EBA7) | **170.3 s** (169.154 sim + 1.19 CPU) | 0 | **best; entered in final** | local: sample 107.2 s (v5 173.6), 0 misses; labeled mutants 0/175 misses (mut1 438.5 / mut2 679.7 / mut3 342.7 vs v5 447.1 / 1123.5 / 418.5); 70 profile-claimed harmless operator swaps run for real: 0 failures; 5/8 positive controls fail as expected |
 
 **Board Sat ~11 AM: 278 teams; leader Aqua 126.1, 3rd fortnite pirate token 134.3, top 10 ≤ ~145; us 174.5 (48th).**
 
 Board (Fri 11:09 PM, stale): SophiaOmri 153.7, fortnite pirate token 156.8, Larp 165.5, Flare 166.9, ND 172.0, **us 174.5 (6th of 126)**.
 The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
+
+| probe 1 | c4d3b44bcc98fffb560420a24821520279d4f5ec | (Sat ~1 PM) | | | MEASUREMENT ONLY, never final: v6 but commits whose selection costs >= 10 s print nothing. Expensive-selection seconds E = 169.154 - (sim - 300*misses); misses = expensive commits that really break |
+
+### RWX research after v6 practice (Sat noon)
+- v6 practice 169.154 s sim vs v5 173.307: only -4.2 s although the sample dropped 66 s. The sample is NOT
+  representative of practice (v5 matching on both was coincidence; v1 was 171.6 sample vs 208.5 practice).
+- Inference from the four practice scores (v1 208.454, v2 146.337 + 2 misses, v5 173.307, v6 169.154) vs every
+  version re-run on 205 local labeled commits: practice has real statement insertions (~27 s under v5/v6, 2 of
+  them break; they are not pass/no-op style, or v6 would have zeroed them) and class-table / module-level edits
+  that v1 over-selected (v1 -> v2 narrowing).
+- v6 excess on local sets: select-everything fallbacks 80/176/66 s (mut1/2/3), tpcds selected but not failing
+  78/57/13 s, other 54/73/81 s. Dropping the 5 heavy tests blindly would miss 19 of 205 commits.
+- B1 done locally (87be232, not submitted): class settings nobody reads -> tests covering the lines naming them
+  (mut1 438.5 -> 403.8 s, 0 misses everywhere).
 
 ### RWX research, Sat 21 Nov (where v5's ~48 s gap to the leader went)
 - Board Sat: v5 174.5 s = 48th of 278; leader Aqua 126.1; top 10 <= 145.
