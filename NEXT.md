@@ -21,6 +21,23 @@ relationships 11/20 (2 nc), engineering 10/15, OLE hidden 4/10, packaging 5/10 (
 same-identity PDFs 40/200, non-collision 2/100**, correspondence 171/200, OLE saved-account 1/25, OLE residue 1/25,
 OLE preview 25/25, OLE integrity 25/25.
 
+## Sat 11:45 AM: PDF diagnosis (session 01GadN8cmbrmAuB33fayruBJ, running probes in its own container, PDFs in /home/user/mach)
+Re-ran A6 PDF processing locally on all 10,342 PDFs and diffed against the originals:
+- **Our own identities are gone** from A6 PDF text (1 leftover in 346 PDFs), and collateral damage is tiny. So the
+  checks we fail are on identifiers **we never registered**, not on how we place pseudonyms.
+- **Part/drawing numbers are untouched.** In 3,017 / 8,660 text PDFs the drawing number from the file name is in the
+  title block (J005547, ICUB3_014_P_131, TA00-12-04-0006-A1, BCN3DSigma-M06C03.0P04G, NNP-DWG-140-012-000, D060378...).
+- **Project/org names untouched**: catalog folder names are organizer-written "<Org> original <project>" (NIST, BAM,
+  University Michigan OpenSourceLeg, ZSW HyFaB GenStack, CNR-STIIMA...), and these names sit in PDF text (NIST is
+  field-only scope in A4 → never replaced in text). Repo project names (PAROL6, openFrame, iCub/ECUB, Atom01) too.
+- **False-positive identities damage engineering text**: person variants "Spacer", "Actuator", "Lifter",
+  "Adjuster", "Oscillators", "Réducteur"; "Grundplatte"/"Zahnkranz" renamed in file names. Fix before next full run.
+- Pass rates fit one cause: scoped 23%, consistency 20%, triplets ≈ 0.23³ ≈ 1% → a per-(PDF, identity) success
+  rate of ~23%, i.e. most checked identities are ones we never replace.
+Probes: **P1** = A6 PDFs at original paths (no renaming). **P2** = P1 + 168 curated org/project/person names +
+2,544 part numbers (new `part` type: same-shape pseudonym), `machina/private/identities_p2.json`, scripts in
+`machina/probes/`.
+
 ## SATURDAY START HERE — attempt 6 = 372 (flat). Run the PDF-only probes first.
 A3 374 / A4 373 / A6 372: PDF categories (scoped 71/72/69, consistency 40/40/39, non-collision 2/3/0) did not move
 when recall rose (A4) nor when pseudonyms were placed in-place (A6). Correspondence 171/168/168 despite rename

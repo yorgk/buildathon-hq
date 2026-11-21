@@ -104,6 +104,24 @@ class Registry:
             return p
         if typ == "domain":
             return f"org{digits}.example.com"
+        if typ == "part":                      # part/drawing numbers: same shape (letters->letters, digits->digits)
+            import hashlib as _h
+            x = int(_h.sha256(f"{n}|{canonical}".encode()).hexdigest(), 16)
+            out = []
+            for ch in canonical:
+                x = (x * 6364136223846793005 + 1442695040888963407) & ((1 << 64) - 1)
+                r = x >> 40
+                if ch.isdigit():
+                    out.append(str(r % 10))
+                elif "a" <= ch.lower() <= "z":
+                    c2 = chr(65 + r % 26)
+                    out.append(c2.lower() if ch.islower() else c2)
+                elif ch.isalpha():                 # CJK etc: keep as is (part numbers rarely contain it)
+                    out.append(ch)
+                else:
+                    out.append(ch)
+            p = "".join(out)
+            return p if p.casefold() != canonical.casefold() else p[::-1]
         if typ == "code":                      # project codes like NNP: same length, letters only, keep case
             letters = "".join(chr(65 + (n // 26 ** i) % 26) for i in range(max(L, 2)))
             return letters.lower() if canonical.islower() else letters
