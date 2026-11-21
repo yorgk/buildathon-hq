@@ -110,7 +110,7 @@ def process_ole(src, dst, reg, pats=None):
                     continue
                 for pid, (_, _, text, _, _) in vals.items():
                     t = text.strip()
-                    if pid in ACCOUNT_PIDS[name] and len(t) >= 4 and not t.isdigit():
+                    if pid in ACCOUNT_PIDS[name] and len(t) >= 4 and (not t.isdigit() or len(t) >= 7):
                         local[t] = reg.lookup(t) or reg.add(ACCOUNT_PIDS[name][pid], t)
         local_pats = []
         for t, ident in local.items():
@@ -151,7 +151,10 @@ ACCOUNT_PIDS = {
     "\x05SummaryInformation": {4: "user", 8: "user"},                 # Author, LastAuthor
     "\x05DocumentSummaryInformation": {14: "person", 15: "org"},      # Manager, Company
     "\x05Zrxrt4arFafyu34gYa3l3ohgHg": {4: "user", 8: "user"},        # Inventor Summary: Author, LastAuthor
-    "\x05Qz4dgm1gRjudbpksAayal4qdGf": {16: "user"},                  # Inventor Design Tracking: account
+    "\x05Qz4dgm1gRjudbpksAayal4qdGf": {16: "user"},                  # Inventor Design Tracking Control: account
+    "\x05PypkizqiUjudbposAayal4qdGf": {41: "user", 10: "person", 42: "person", 43: "person",
+                                         13: "person", 14: "person", 44: "person"},  # Inventor Design Tracking:
+                                                                                  # Designer, Checked By, Engineer...
 }
 CODEPAGES = {936: "gbk", 950: "big5", 932: "cp932", 949: "cp949", 1252: "cp1252", 65001: "utf-8", 1200: "utf-16-le"}
 

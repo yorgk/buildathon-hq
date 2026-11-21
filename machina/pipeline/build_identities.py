@@ -184,7 +184,8 @@ def main():
             continue
         stream, pid = key.split(":")[1], key.split(":")[2]
         if (stream in ("SummaryInformation", "Zrxrt4arFafyu34gYa3l3ohgHg") and pid in ("4", "8")) or \
-                (stream == "Qz4dgm1gRjudbpksAayal4qdGf" and pid == "16"):
+                (stream == "Qz4dgm1gRjudbpksAayal4qdGf" and pid == "16") or \
+                (stream == "PypkizqiUjudbposAayal4qdGf" and pid in ("41", "10", "42", "43", "13", "14", "44")):
             for v in vals:
                 add("user", v, "ole_account")
         if stream == "DocumentSummaryInformation" and pid == "15":

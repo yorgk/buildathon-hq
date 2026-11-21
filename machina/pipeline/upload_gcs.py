@@ -41,11 +41,21 @@ def existing(bucket, prefix):
             raise SystemExit(f"list failed {st}: {body[:300]!r}")
         root = ET.fromstring(body)
         for c in root.findall("s:Contents", ns):
-            found[c.find("s:Key", ns).text] = int(c.find("s:Size", ns).text)
+            et = (c.find("s:ETag", ns).text or "").strip('"').lower() if c.find("s:ETag", ns) is not None else ""
+            found[c.find("s:Key", ns).text] = (int(c.find("s:Size", ns).text), et)
         cont_el = root.find("s:NextContinuationToken", ns)
         if cont_el is None or not cont_el.text:
             return found
         cont = cont_el.text
+
+
+def _md5(path):
+    import hashlib
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        while chunk := f.read(1 << 20):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def put(bucket, key, path):
@@ -76,7 +86,9 @@ def main():
         for fn in fs:
             p = os.path.join(dp, fn)
             key = prefix + os.path.relpath(p, a.src).replace(os.sep, "/")
-            if have.get(key) != os.path.getsize(p):
+            size = os.path.getsize(p)
+            prev = have.get(key)
+            if prev is None or prev[0] != size or (prev[1] and len(prev[1]) == 32 and prev[1] != _md5(p)):
                 todo.append((key, p))
     print(f"{len(have)} already there, {len(todo)} to upload", flush=True)
     sent = done = 0
