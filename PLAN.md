@@ -12,7 +12,7 @@
 
 ## Who does what
 
-- Yorg: sign in, make the solo team, and do the steps that need the signed-in site: get the Machina
+- Yorg (team **sirPeasALot**, signed in): does the steps that need the signed-in site: get the Machina
   upload token, press submit, pick final entries. Everything else is automated.
 - Claude session A (this HQ): Machina pipeline in a cloud container (60 GB disk, ~118 MB/s download).
 - Claude session B: RWX selector in `yorgk/blast-radius`.
