@@ -2,7 +2,18 @@
 Full submission history with exact commits, identity files and every category score: **LOG.md**.
 Each submitted attempt's README is saved in `machina/attempts/attempt-N/`.
 
-## Standing
+## Standing — CURRENT (Sat 21 Nov ~11 AM ET; the bullets below this one are Friday-night history)
+- **Machina: 53rd of 90 with 374** (A3). Leader 67 = 852, Hackermen 682, ND 632 (top-3 interview cutoff), 10th ≈ 594.
+- **RWX: 48th of 278 with v5 174.5 s, 0 misses.** Leader Aqua 126.1 s, 3rd 134.3 s, top 10 ≤ ~145 s.
+- Chats: Machina chat session_01GadN8cmbrmAuB33fayruBJ (owns Machina + helpers A/B); RWX chat
+  session_01GadN8bgWFHKMkN7gBd9okL (owns RWX). The old orchestrator and old RWX chat are retired.
+
+## Working rules for the two chats (both write to this repo)
+- `git pull --rebase` right before editing LOG.md / NEXT.md, commit small, push immediately; on a push conflict, pull --rebase and retry (it is not a real problem).
+- RWX chat edits only the RWX section of LOG.md + rwx/; Machina chat edits only Machina sections + machina/.
+- Write current standings at the TOP of NEXT.md and label old numbers as history, so a fresh chat never starts from stale data.
+
+## Standing — Friday night (history)
 - **Machina: 4th with 374** (attempt 3; attempt 4 = 373). Board Fri 11:09 PM: 67 **660**, putabuilderon 491, Hidden Test Cases 398, us 374, Eagle Eye 344 (24 teams). **Machina refers the top 3 for interviews.** Attempt 6 submitted ~11:10 PM — read its breakdown first.
 - **RWX: v5 `5a92b470b444008102b6591cc4cdb3e0546ca3b4` = 174.5 s, 0 missed, 6th of 126** — auto-entered as final (best score). v2 must never be the final (2 misses). Only submit a new version if it beats v5 locally with 0 misses on all labeled mutants; then pick it.
 - Chat intel (Fri 11 PM): people are cloning/forking top public repos (RWX, Databricks, Mech); someone is tracking copiers for the mods. Our RWX repo must stay ours (the later duplicate is disqualified; we may be asked to explain the code). Team 67 is likely ChopinBlock314 (fast VM, chose CAD because nobody can copy it).
@@ -53,7 +64,7 @@ Use focus cache (all PDFs) or fetch with a manifest filtered to `.pdf`. One prob
   are the grader's identities.
 - **P3 (only if both flat):** PDFs completely unmodified, paths unchanged → calibrates what untouched PDFs score.
 Then run the next FULL attempt (3 machines, commit ≥ c005b2b) built on the winning variant + the OLE fixes.
-Log each probe in LOG.md (they consume attempts: 16 left as of Sat 11 AM).
+Log each probe in LOG.md (they consume attempts). **Confirmed by Yorg Sat: 4 of 20 used (1, 3, 4, 6); abandoned 2 and 5 do NOT count → 16 left.** Max 2 submissions/hour.
 
 ## Root causes found Friday (A6 showed the PDF ones were NOT the main cause) and fixes in attempt 6
 - Pseudonyms were drawn after page content → stream-order readers (pypdf) saw deletion + text at end → consistency/collision near 0. **Fix: `pdfinplace.py`** rewrites Tj/TJ in content streams + Form XObjects, width-matched with Tz. 78% of occurrences now in place.

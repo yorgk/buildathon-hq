@@ -59,5 +59,7 @@ Machina refers the **top 3** teams for interviews.
 | v2 | e92e1631283c4d2e336473c51f3d4ffa2c5c4017 | Fri 9:00 PM | 747.4 s | **2** | insertion bug, **never pick** |
 | v5 | **5a92b470b444008102b6591cc4cdb3e0546ca3b4** | Fri 10:02 PM | **174.5 s** | 0 | **current final** (best score, auto-entered); 0 misses on 165 labeled mutants |
 
-Board (Fri 11:09 PM): SophiaOmri 153.7, fortnite pirate token 156.8, Larp 165.5, Flare 166.9, ND 172.0, **us 174.5 (6th of 126)**.
+**Board Sat ~11 AM: 278 teams; leader Aqua 126.1, 3rd fortnite pirate token 134.3, top 10 ≤ ~145; us 174.5 (48th).**
+
+Board (Fri 11:09 PM, stale): SophiaOmri 153.7, fortnite pirate token 156.8, Larp 165.5, Flare 166.9, ND 172.0, **us 174.5 (6th of 126)**.
 The RWX session's labeled mutants + tools were sent to Yorg as `rwx-work.tgz` (98 KB); commit it to `rwx/work/` here tomorrow.
