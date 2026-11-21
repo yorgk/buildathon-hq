@@ -25,6 +25,7 @@ ZIP_EXT = {".zip", ".3mf", ".fcstd", ".docx", ".xlsx", ".pptx", ".odt", ".ods", 
 TAR_EXT = (".tar", ".tar.gz", ".tgz")
 
 REG = None
+REG_PDF = None           # PDFs use the full registry (incl. part numbers + project/org names); see --identities-pdf
 PATS = None
 PROTECTED = set()        # (dir, stem.lower()) whose basenames must not change (native CAD + same-stem siblings)
 NATIVE_REF = {".sldprt", ".sldasm", ".slddrw", ".slddrt", ".ipt", ".iam", ".idw", ".ipn", ".par", ".psm", ".asm",
@@ -52,14 +53,19 @@ def build_protected(rel_paths):
     return prot
 
 
-def init_worker(ident_path, protected=None):
-    global REG, PATS, PROTECTED
+def init_worker(ident_path, protected=None, pdf_ident_path=None):
+    global REG, REG_PDF, PATS, PROTECTED
     if protected is not None:
         PROTECTED = protected
     from oleproc import _variants
     REG = Registry.load(ident_path)
     REG.compiled()
     PATS = _variants(REG)
+    if pdf_ident_path:
+        REG_PDF = Registry.load(pdf_ident_path)
+        REG_PDF.compiled()
+    else:
+        REG_PDF = REG
 
 
 def map_path(rel):
@@ -150,7 +156,7 @@ def process_file(src, dst, depth=0):
     if magic == OLE_MAGIC:
         process_ole(src, dst, REG, PATS); return "ole"
     if magic[:5] == b"%PDF-" or ext == ".pdf":
-        process_pdf(src, dst, REG); return "pdf"
+        process_pdf(src, dst, REG_PDF); return "pdf"
     if magic[:2] == b"PK" and (ext in ZIP_EXT or depth > 0):
         process_zip(src, dst, depth); return "zip"
     if src.lower().endswith(TAR_EXT):
@@ -214,6 +220,7 @@ def job(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True); ap.add_argument("--identities", required=True)
+    ap.add_argument("--identities-pdf", default=None, help="registry for PDF content (superset of --identities)")
     ap.add_argument("--work", required=True); ap.add_argument("--dest", required=True)
     ap.add_argument("--cache", default=None); ap.add_argument("--batch-gb", type=float, default=10)
     ap.add_argument("--limit", type=int, default=0); ap.add_argument("--no-upload", action="store_true")
@@ -237,7 +244,7 @@ def main():
     counts = collections.Counter()
     print(f"{len(rows)} files in {len(batches)} batches", flush=True)
     protected = build_protected([r[0] for r in rows])
-    init_worker(a.identities, protected)
+    init_worker(a.identities, protected, a.identities_pdf)
 
     def run_jobs(jobs):
         """4 worker processes, at most 8 files in flight. A worker death (e.g. out of memory) never hangs the run:
@@ -259,7 +266,7 @@ def main():
                 return rel, out_rel, "fallback-copy", f"{type(e).__name__}: {str(e)[:120]}"
 
         def isolated(j):
-            ex1 = ProcessPoolExecutor(1, initializer=init_worker, initargs=(a.identities, protected))
+            ex1 = ProcessPoolExecutor(1, initializer=init_worker, initargs=(a.identities, protected, a.identities_pdf))
             try:
                 return ex1.submit(job, j).result()
             except BrokenProcessPool:
@@ -270,7 +277,7 @@ def main():
         queue = list(jobs)
         suspects = []
         while queue:
-            ex = ProcessPoolExecutor(4, initializer=init_worker, initargs=(a.identities, protected))
+            ex = ProcessPoolExecutor(4, initializer=init_worker, initargs=(a.identities, protected, a.identities_pdf))
             inflight = {}
             broken = False
             while (queue or inflight) and not broken:
