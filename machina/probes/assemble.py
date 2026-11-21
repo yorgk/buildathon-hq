@@ -14,7 +14,7 @@ for rel, p in src_of.items():
     o = os.path.join(dst, 'corpus', rel)
     os.makedirs(os.path.dirname(o), exist_ok=True)
     os.link(p, o)
-code = os.path.join(dst, 'code'); os.makedirs(code)
+code = os.path.abspath(os.path.join(dst, 'code')); os.makedirs(code)
 subprocess.run(f"cd /home/user/buildathon-hq && git archive HEAD machina/pipeline | tar -x -C {code} --strip-components=2", shell=True, check=True)
 shutil.copy('/home/user/buildathon-hq/machina/pipeline/identities.py', code)   # working-tree version used
 for f in ('assemble.py', 'build_p2.py', 'candidates_parts.py', 'affected.py'):

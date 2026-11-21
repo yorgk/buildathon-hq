@@ -242,7 +242,13 @@ def _process_pdf(src, dst, reg):
         if toc:
             nt = [[lvl, reg.replace_text(title), pg, *rest] for lvl, title, pg, *rest in toc]
             if nt != toc:
-                doc.set_toc(nt)
+                try:
+                    doc.set_toc(nt)
+                except Exception:              # odd destination dicts (e.g. tuple "to" points): simple form
+                    try:
+                        doc.set_toc([[lvl, title, pg] for lvl, title, pg, *_ in nt])
+                    except Exception:
+                        pass
         for i in range(doc.embfile_count()):
             info = doc.embfile_info(i)
             name = info.get("filename", "")

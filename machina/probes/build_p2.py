@@ -3,6 +3,12 @@ sys.path.insert(0, '/home/user/buildathon-hq/machina/pipeline')
 from identities import Registry
 reg = Registry.load('/home/user/buildathon-hq/machina/private/identities_attempt4.json')
 n0 = len(reg.items)
+DROP = set(sys.argv[2].split('|')) if len(sys.argv) > 2 else set()
+if DROP:
+    from identities import norm
+    reg.items = [i for i in reg.items if i['canonical'] not in DROP]
+    reg.by_key = {k: i for k, i in reg.by_key.items() if i['canonical'] not in DROP}
+    print('dropped', n0 - len(reg.items)); n0 = len(reg.items)
 cur = json.load(open('/home/user/mach/p2/curated.json'))
 for typ, names in cur.items():
     for nm in names:
