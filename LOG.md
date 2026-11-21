@@ -13,6 +13,8 @@ Machina attempts used: 4 of 20 (1, 3, 4, 6). Attempts 2 and 5 were uploaded part
 | 4 | Fri 10:22 PM | BB-0CAD8E45 | a26c95a | `machina/private/identities_attempt4.json` | +450 people (first-name detector), all-caps, labels, link rewrite, case-change boundaries | 373 |
 | 5 | — | — | 78471d1 | attempt4 ids | abandoned (rename rule changed mid-run); never submit | — |
 | 6 | Fri 11:06 PM | BB-75468087 | 51b8178; batches 3-4 on the main machine also had the zip-streaming fix (included in the attempt's code/) | attempt4 ids | **in-place PDF text**, Inventor Designer/Checked-By, OLE all sections + file-local residue, native-CAD rename protection | 372 |
+| 7 (probe P1) | Sat ~11:50 AM (Yorg) | | c400c31 (A6 PDF code) | attempt4 ids | PDF-only: the 10,342 PDFs processed exactly as A6, at ORIGINAL paths (no renaming). Tests: does path renaming hide files from the grader? | pending |
+| 8 (probe P2) | after P1 | | c400c31 + `machina/probes/` | `machina/private/identities_p2.json` (A4 + 168 curated org/project/person + 2,544 part numbers) | PDF-only: P1 + project/org names + part/drawing numbers (same-shape pseudonyms), no renaming. Locally: new-identity leftovers in affected PDFs 3,412 → 14 | pending |
 
 ### Category breakdowns
 
@@ -60,7 +62,9 @@ Machina refers the **top 3** teams for interviews.
 | v5 | **5a92b470b444008102b6591cc4cdb3e0546ca3b4** | Fri 10:02 PM | **174.5 s** | 0 | final until v6 is picked; 0 misses on 165 labeled mutants |
 | v6 | 33552a1355fb3bb6e5e384f7aa4dc3dc91e65677 | (Sat, to submit) | pending | pending | local: sample 107.2 s (v5 173.6), 0 misses; labeled mutants 0/175 misses (mut1 438.5 / mut2 679.7 / mut3 342.7 vs v5 447.1 / 1123.5 / 418.5); 70 profile-claimed harmless operator swaps run for real: 0 failures; 5/8 positive controls fail as expected |
 
-Board (Fri 11:09 PM): SophiaOmri 153.7, fortnite pirate token 156.8, Larp 165.5, Flare 166.9, ND 172.0, **us 174.5 (6th of 126)**.
+**Board Sat ~11 AM: 278 teams; leader Aqua 126.1, 3rd fortnite pirate token 134.3, top 10 ≤ ~145; us 174.5 (48th).**
+
+Board (Fri 11:09 PM, stale): SophiaOmri 153.7, fortnite pirate token 156.8, Larp 165.5, Flare 166.9, ND 172.0, **us 174.5 (6th of 126)**.
 The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
 
 ### RWX research, Sat 21 Nov (where v5's ~48 s gap to the leader went)
