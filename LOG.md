@@ -72,6 +72,13 @@ The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
 
 | probe 1 | c4d3b44bcc98fffb560420a24821520279d4f5ec | (Sat ~1 PM) | | | MEASUREMENT ONLY, never final: v6 but commits whose selection costs >= 10 s print nothing. Expensive-selection seconds E = 169.154 - (sim - 300*misses); misses = expensive commits that really break |
 
+| probe 1 result | c4d3b44 | Sat 12:58 PM (BB-1EC1D51F) | 995.3 s (994.05 sim) | 3 | cheap commits cost 94.05 s; expensive (>=10 s) commits 75.1 s, 3 of them break |
+| probe 2 | d35cd7e53bfe33c5318a44a724f924b78dd6fbee | Sat 2:01 PM (BB-2DAFBA71) | 413.5 s (412.341 sim) | 1 | v6 minus max_nodes/tpcds/gen_memory: those 3 tests cost 56.8 s of v6's practice score and fail in only 1 commit |
+| v7 | a0da634d22335af1713776146c44e9e3a0ca50df | (Sat 3:01 PM slot) | | | v6 + B1 + scaled in-container test_max_nodes check (same assertions at 1/100 width on the patched code; kept on any doubt). Local: sample 107.2, mut1 389.1, mut2 650.2, mut3 328.0, 0 misses; 6/6 control mutants agree with the real 28.8 s test |
+
+- Option C (per-query coverage of test_execute_tpcds) researched and dropped: typical changes reach 50-57 of the 57
+  executed queries, so tpcds cannot be pruned soundly and running its queries costs more than it saves.
+
 ### RWX research after v6 practice (Sat noon)
 - v6 practice 169.154 s sim vs v5 173.307: only -4.2 s although the sample dropped 66 s. The sample is NOT
   representative of practice (v5 matching on both was coincidence; v1 was 171.6 sample vs 208.5 practice).
