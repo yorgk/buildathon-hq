@@ -34,6 +34,8 @@ OLE preview 25/25, OLE integrity 25/25.
 
 ## Sat 12:15 PM RESULT: P1 (attempt 7) = 125, PDF 69/39/0 (same as A6 → renaming irrelevant for PDFs). **P2 (attempt 8) = 337, PDF 200/92/25** → part numbers + project/org names were the missing identities. Full attempt 9 running (commit 7a0351e): here batches 0-4, helper A 5-9, helper B 10-13.
 
+## Sat 1:45 PM: ATTEMPT 9 = 581 (rank 14/101, best). P3 submitted as attempt 10. Next: OLE saved-account/residue (4/25 each).
+
 ## Sat 12:55 PM: attempt 9 status
 - Helpers A (5-9) and B (10-13) done on 7a0351e; this machine's batch 0 done, batches 1-4 re-running after a container
   reboot (~12:45; now on 7231ca7+pdfdeep, i.e. with the zip per-member fix + hidden-PDF pass).
