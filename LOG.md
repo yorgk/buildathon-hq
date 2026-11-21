@@ -76,6 +76,9 @@ The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
 | probe 2 | d35cd7e53bfe33c5318a44a724f924b78dd6fbee | Sat 2:01 PM (BB-2DAFBA71) | 413.5 s (412.341 sim) | 1 | v6 minus max_nodes/tpcds/gen_memory: those 3 tests cost 56.8 s of v6's practice score and fail in only 1 commit |
 | v7 | a0da634d22335af1713776146c44e9e3a0ca50df | (Sat 3:01 PM slot) | | | v6 + B1 + scaled in-container test_max_nodes check (same assertions at 1/100 width on the patched code; kept on any doubt). Local: sample 107.2, mut1 389.1, mut2 650.2, mut3 328.0, 0 misses; 6/6 control mutants agree with the real 28.8 s test |
 
+| v7 result | a0da634 | Sat 3:07 PM (BB-492799E2) | 170.5 s (169.154 sim + 1.30-1.37 CPU) | 0 | identical sim to v6: test_max_nodes is never selected on practice, B1 changes nothing there -> the 56.8 s heavy cost is test_execute_tpcds (+ generator_memory) |
+| v8 | 8a81501d9b72a421645d3837a3e87f0ff446678e | (Sat ~4:07 PM slot) | | | v7 + in-container tpcds check (parse+pickle all 99 queries; run the reached executed queries, or the 8 cheapest, on the patched code; compare with duckdb like the test). Local sim+CPU: sample 111.1 (v7 107.9), mut1 342.5 (393.5), mut2 584.1 (657.5), mut3 318.3 (331.6); 0 misses everywhere; per-query reproduction agrees with all 20 labeled tpcds outcomes |
+
 - Option C (per-query coverage of test_execute_tpcds) researched and dropped: typical changes reach 50-57 of the 57
   executed queries, so tpcds cannot be pruned soundly and running its queries costs more than it saves.
 
