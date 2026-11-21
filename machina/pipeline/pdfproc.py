@@ -14,6 +14,18 @@ def _fit(rect, text, horizontal):
     return max(3.0, min(height * 0.85, length / (0.52 * max(len(text), 1))))
 
 
+def _relink(page, links):
+    """Redaction drops links that overlap redacted text: remove all, re-insert with rewritten targets."""
+    try:
+        for l in page.get_links():
+            page.delete_link(l)
+        for l in links:
+            l = {k: v for k, v in l.items() if k not in ("xref", "id")}
+            page.insert_link(l)
+    except Exception:
+        pass
+
+
 def process_pdf(src, dst, reg):
     stats = {"text_hits": 0, "meta_hits": 0, "pages": 0, "error": None}
     doc = pymupdf.open(src)
@@ -23,9 +35,30 @@ def process_pdf(src, dst, reg):
     try:
         for page in doc:
             stats["pages"] += 1
+            # link targets (URLs, mailto) and form-field values are hidden surfaces the text layer does not show
+            links = []
+            try:
+                for link in page.get_links():
+                    uri = link.get("uri")
+                    if uri:
+                        nu = reg.replace_text(uri)
+                        if nu != uri:
+                            stats["meta_hits"] += 1
+                        link["uri"] = nu
+                    links.append(link)
+                for w in page.widgets() or []:
+                    v = w.field_value
+                    if isinstance(v, str) and v:
+                        nv = reg.replace_text(v)
+                        if nv != v:
+                            w.field_value = nv; w.update(); stats["meta_hits"] += 1
+            except Exception:
+                pass
             text = page.get_text()
             hits = reg.find(text)
             if not hits:
+                if any(l.get("uri") for l in links):
+                    _relink(page, links)
                 continue
             todo = []
             for found, ident in {(f, id(i)): (f, i) for f, i in hits}.values():
@@ -38,6 +71,7 @@ def process_pdf(src, dst, reg):
             page.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE,
                                   graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
                                   text=pymupdf.PDF_REDACT_TEXT_REMOVE)
+            _relink(page, links)
             for quad, pseudo in todo:
                 horizontal = abs(quad.ul.y - quad.ur.y) < abs(quad.ul.x - quad.ur.x)
                 r = quad.rect
