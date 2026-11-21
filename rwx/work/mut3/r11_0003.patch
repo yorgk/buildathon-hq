@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/bigquery.py b/sqlglot/generators/bigquery.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/bigquery.py
++++ b/sqlglot/generators/bigquery.py
+@@ -530,7 +530,7 @@
+         exp.TimeFromParts: rename_func("TIME"),
+         exp.TimestampFromParts: rename_func("DATETIME"),
+         exp.TimeSub: date_add_interval_sql("TIME", "SUB"),
+-        exp.TimestampAdd: date_add_interval_sql("TIMESTAMP", "ADD"),
++        exp.TimestampAdd: timestrtotime_sql,
+         exp.TimestampDiff: lambda self, e: self.func(
+             "TIMESTAMP_DIFF", e.this, e.expression, e.unit
+         ),

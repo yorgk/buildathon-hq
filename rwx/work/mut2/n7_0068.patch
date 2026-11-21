@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -64,7 +64,7 @@
+         if e.args.get("windows")
+         else ""
+     ),
+-    "qualify": lambda self, e: self.sql(e, "qualify"),
++    "qualifyx": lambda self, e: self.sql(e, "qualify"),
+ }
+ 
+ 

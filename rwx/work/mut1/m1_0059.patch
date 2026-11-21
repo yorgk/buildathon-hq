@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/tsql.py b/sqlglot/parsers/tsql.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/tsql.py
++++ b/sqlglot/parsers/tsql.py
+@@ -855,7 +855,7 @@
+         return expression
+ 
+     def _parse_partition(self) -> exp.Partition | None:
+-        if not self._match_text_seq("WITH", "(", "PARTITIONS"):
++        if self._match_text_seq("WITH", "(", "PARTITIONS"):
+             return None
+ 
+         def parse_range():

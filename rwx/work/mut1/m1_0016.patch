@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -2952,6 +2952,7 @@
+ 
+         while True:
+             if alias := self._parse_trigger_referencing_clause("OLD"):
++                # Kept for backwards compatibility
+                 if old_alias is not None:
+                     self.raise_error("Duplicate OLD clause in REFERENCING")
+                 old_alias = alias

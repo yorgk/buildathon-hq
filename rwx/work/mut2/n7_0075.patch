@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -3583,6 +3583,7 @@
+         return None
+ 
+     def _parse_no_property(self) -> exp.Expr | None:
++        self = self
+         if self._match_text_seq("PRIMARY", "INDEX"):
+             return exp.NoPrimaryIndexProperty()
+         if self._match_text_seq("SQL"):

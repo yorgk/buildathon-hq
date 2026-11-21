@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/mysql.py b/sqlglot/generators/mysql.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/mysql.py
++++ b/sqlglot/generators/mysql.py
+@@ -686,7 +686,7 @@
+ 
+         return sql
+ 
+-    def extract_sql(self, expression: exp.Extract) -> str:
++    def extract_sql_old(self, expression: exp.Extract) -> str:
+         unit = expression.name
+         if unit and unit.lower() == "epoch":
+             return self.func("UNIX_TIMESTAMP", expression.expression)

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -8117,7 +8117,7 @@
+             return self.expression(exp.NotForReplicationColumnConstraint())
+ 
+         # Unconsume the `NOT` token
+-        self._retreat(self._index - 1)
++        self._retreat(self._index + 1)
+         return None
+ 
+     def _parse_column_constraint(self) -> exp.Expr | None:

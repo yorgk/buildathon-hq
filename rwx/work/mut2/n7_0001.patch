@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -1646,7 +1646,6 @@
+         exp.ApproxDistinct: approx_count_distinct_sql,
+         exp.Boolnot: _boolnot_sql,
+         exp.Booland: _booland_sql,
+-        exp.Boolor: _boolor_sql,
+         exp.Array: transforms.preprocess(
+             [transforms.inherit_struct_field_names],
+             generator=inline_array_unless_query,

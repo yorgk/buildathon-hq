@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/dml.py b/sqlglot/expressions/dml.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/dml.py
++++ b/sqlglot/expressions/dml.py
+@@ -221,7 +221,7 @@
+         as_: ExpOrStr,
+         recursive: bool | None = None,
+         materialized: bool | None = None,
+-        append: bool = True,
++        append: bool = False,
+         dialect: DialectType = None,
+         copy: bool = True,
+         **opts: Unpack[ParserNoDialectArgs],

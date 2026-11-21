@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -3422,7 +3422,7 @@
+             )
+         )
+ 
+-    def _parse_withisolatedloading(self) -> exp.IsolatedLoadingProperty | None:
++    def _parse_withisolatedloading_old(self) -> exp.IsolatedLoadingProperty | None:
+         index = self._index
+         no = self._match_text_seq("NO")
+         concurrent = self._match_text_seq("CONCURRENT")

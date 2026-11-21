@@ -1,0 +1,11 @@
+diff --git a/sqlglot/lineage.py b/sqlglot/lineage.py
+index 0000000..1111111 100644
+--- a/sqlglot/lineage.py
++++ b/sqlglot/lineage.py
+@@ -719,5 +719,5 @@
+   </script>
+ </div>"""
+ 
+-    def _repr_html_(self) -> str:
++    def _repr_html__old(self) -> str:
+         return self.__str__()

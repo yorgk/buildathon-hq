@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/presto.py b/sqlglot/generators/presto.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/presto.py
++++ b/sqlglot/generators/presto.py
+@@ -551,7 +551,7 @@
+ 
+         return self.sql(to_unix)
+ 
+-    def jsonformat_sql(self, expression: exp.JSONFormat) -> str:
++    def jsonformat_sql_old(self, expression: exp.JSONFormat) -> str:
+         this = expression.this
+         is_json = expression.args.get("is_json")
+ 

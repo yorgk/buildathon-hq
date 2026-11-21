@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/exasol.py b/sqlglot/generators/exasol.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/exasol.py
++++ b/sqlglot/generators/exasol.py
+@@ -886,7 +886,7 @@
+         from_tz = expression.args.get("source_tz")
+         to_tz = expression.args.get("target_tz")
+         datetime = expression.args.get("timestamp")
+-        options = expression.args.get("options")
++        options = expression.args.get("options")  # TODO: revisit
+ 
+         return self.func("CONVERT_TZ", datetime, from_tz, to_tz, options)
+ 

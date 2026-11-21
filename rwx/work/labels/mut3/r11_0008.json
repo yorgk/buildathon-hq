@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_mysql.py::TestMySQL::test_identity", "tests/dialects/test_mysql.py::TestMySQL::test_mysql"], "collerr": [], "exit": 1}

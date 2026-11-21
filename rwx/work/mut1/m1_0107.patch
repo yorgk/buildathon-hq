@@ -1,0 +1,24 @@
+diff --git a/sqlglot/dialects/postgres.py b/sqlglot/dialects/postgres.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/postgres.py
++++ b/sqlglot/dialects/postgres.py
+@@ -162,6 +162,7 @@
+ 
+         VAR_SINGLE_TOKENS = {"$"}
+ 
++    # Cheap check first
+     Parser = PostgresParser
+ 
+     Generator = PostgresGenerator
+diff --git a/sqlglot/optimizer/qualify_columns.py b/sqlglot/optimizer/qualify_columns.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/qualify_columns.py
++++ b/sqlglot/optimizer/qualify_columns.py
+@@ -1480,6 +1480,7 @@
+ 
+ def qualify_outputs(scope_or_expression: Scope | exp.Expr, dialect: Dialect) -> None:
+     """Ensure all output columns are aliased"""
++    # TODO: revisit
+     if isinstance(scope_or_expression, exp.Expr):
+         scope = build_scope(scope_or_expression)
+         if not isinstance(scope, Scope):

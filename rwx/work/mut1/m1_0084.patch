@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/pretty.sql b/tests/fixtures/pretty.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/pretty.sql
++++ b/tests/fixtures/pretty.sql
+@@ -65,7 +65,7 @@
+         SELECT MAX(COALESCE(x AND y, a and b and c, d and e)), FOO(CASE WHEN a and b THEN c and d ELSE 3 END)
+         GROUP BY x, GROUPING SETS (a, (b, c)), CUBE(y, z)
+     ) x
+-)
++
+ SELECT a, b c FROM (
+     SELECT a w, 1 + 1 AS c
+     FROM foo

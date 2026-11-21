@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -7212,6 +7212,7 @@
+         return primary_parser(self, token)
+ 
+     def _parse_column(self) -> exp.Expr | None:
++        self = self
+         column: exp.Expr | None = self._parse_column_parts_fast()
+         if column is None:
+             this = self._parse_column_reference()

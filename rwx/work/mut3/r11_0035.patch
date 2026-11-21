@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -2617,7 +2617,7 @@
+ 
+         return self.sql(result)
+ 
+-    def randstr_sql(self, expression: exp.Randstr) -> str:
++    def randstr_sql_old(self, expression: exp.Randstr) -> str:
+         """
+         Transpile Snowflake's RANDSTR to DuckDB equivalent using deterministic hash-based random.
+         Uses a pre-parsed template with placeholders replaced by expression nodes.

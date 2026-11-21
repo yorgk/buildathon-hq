@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/query.py b/sqlglot/expressions/query.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/query.py
++++ b/sqlglot/expressions/query.py
+@@ -46,7 +46,7 @@
+     from typing_extensions import Unpack
+ 
+     S = t.TypeVar("S", bound="SetOperation")
+-    Q = t.TypeVar("Q", bound="Query")
++    Q = t.TypeVar("Qx", bound="Query")
+ 
+ 
+ def _apply_cte_builder(

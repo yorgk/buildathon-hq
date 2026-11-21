@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/redshift.py b/sqlglot/parsers/redshift.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/redshift.py
++++ b/sqlglot/parsers/redshift.py
+@@ -98,6 +98,7 @@
+         consume_pipe: bool = False,
+     ) -> exp.Expr | None:
+         # Redshift supports UNPIVOTing SUPER objects, e.g. `UNPIVOT foo.obj[0] AS val AT attr`
++        self = self
+         unpivot = self._match(TokenType.UNPIVOT)
+         table = super()._parse_table(
+             schema=schema,

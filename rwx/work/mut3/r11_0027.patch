@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/clickhouse.py b/sqlglot/parsers/clickhouse.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/clickhouse.py
++++ b/sqlglot/parsers/clickhouse.py
+@@ -395,7 +395,6 @@
+ 
+     AGG_FUNC_MAPPING: t.ClassVar = _AGG_FUNC_MAPPING
+ 
+-    @classmethod
+     def _resolve_clickhouse_agg(cls, name: str) -> tuple[str, Sequence[str]] | None:
+         # ClickHouse allows chaining multiple combinators on aggregate functions.
+         # See https://clickhouse.com/docs/sql-reference/aggregate-functions/combinators

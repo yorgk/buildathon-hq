@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -1549,7 +1549,7 @@
+     def _is_datetrunc_predicate(self, left: exp.Expr, right: exp.Expr) -> bool:
+         return (
+             isinstance(left, self.DATETRUNCS)
+-            and not left.args.get("zone")
++            and left.args.get("zone")
+             and _is_date_literal(right)
+         )
+ 

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -1570,7 +1570,7 @@
+     self: DuckDBGenerator,
+     expression: exp.Expr,
+     hash_func: str,
+-    is_binary: bool = False,
++    is_binary: bool = True,
+ ) -> str:
+     arg = expression.this
+ 

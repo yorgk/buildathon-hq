@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -4046,7 +4046,7 @@
+         result_sql = self.binary(expression, op)
+         return _gen_with_cast_to_blob(self, expression, result_sql)
+ 
+-    def bitwisexor_sql(self, expression: exp.BitwiseXor) -> str:
++    def bitwisexor_sql_old(self, expression: exp.BitwiseXor) -> str:
+         _prepare_binary_bitwise_args(expression)
+         result_sql = self.func("XOR", expression.this, expression.expression)
+         return _gen_with_cast_to_blob(self, expression, result_sql)

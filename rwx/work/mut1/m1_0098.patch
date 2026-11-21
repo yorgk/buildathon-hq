@@ -1,0 +1,12 @@
+diff --git a/sqlglot/typing/bigquery.py b/sqlglot/typing/bigquery.py
+index 0000000..1111111 100644
+--- a/sqlglot/typing/bigquery.py
++++ b/sqlglot/typing/bigquery.py
+@@ -180,6 +180,7 @@
+                 ]
+ 
+                 if len(col_defs) == len(query_exprs):
++                    # TODO: revisit
+                     if unnested.args.get("kind") == "STRUCT":
+                         # ARRAY(SELECT AS STRUCT ...) -> ARRAY<STRUCT<col1, col2, ...>>
+                         projection_type = query_type

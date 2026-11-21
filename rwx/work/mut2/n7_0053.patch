@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/starrocks.py b/sqlglot/parsers/starrocks.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/starrocks.py
++++ b/sqlglot/parsers/starrocks.py
+@@ -186,7 +186,7 @@
+         struct.replace(to_map)
+         return bracket
+ 
+-    def _parse_unnest(self, with_alias: bool = True) -> exp.Unnest | None:
++    def _parse_unnest(self, with_alias: bool = False) -> exp.Unnest | None:
+         unnest = super()._parse_unnest(with_alias=with_alias)
+ 
+         if unnest:

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -809,7 +809,7 @@
+         offset = expression.args.get("offset")
+ 
+         unnest_alias_columns = unnest_alias.columns if unnest_alias else []
+-        value = seq_get(unnest_alias_columns, 0) or exp.to_identifier("value")
++        value = seq_get(unnest_alias_columns, 1) or exp.to_identifier("value")
+ 
+         columns = [
+             exp.to_identifier("seq"),

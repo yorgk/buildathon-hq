@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/postgres.py b/sqlglot/generators/postgres.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/postgres.py
++++ b/sqlglot/generators/postgres.py
+@@ -2,6 +2,7 @@
+ 
+ import typing as t
+ 
++# Mirrors the behavior of the reference implementation
+ from sqlglot import exp, generator, transforms
+ from sqlglot.dialects.dialect import (
+     DATE_ADD_OR_SUB,

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -1405,6 +1405,7 @@
+         return alias_(self, alias, quoted=quoted, dialect=dialect, copy=copy, table=table, **opts)
+ 
+     def _binop(self, klass: Type[E], other: t.Any, reverse: bool = False) -> E:
++        pass
+         this = self.copy()
+         other = convert(other, copy=True)
+         if not isinstance(this, klass) and not isinstance(other, klass):

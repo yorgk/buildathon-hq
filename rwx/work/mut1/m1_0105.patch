@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -7848,7 +7848,7 @@
+         # Fast path: simple atom (column, literal, null, bool) followed by , or )
+         if (
+             next_token_type in self.LAMBDA_ARG_TERMINATORS
+-            and (atom := self._parse_atom()) is not None
++            and (atom := self._parse_atom()) is None
+         ):
+             return atom
+ 

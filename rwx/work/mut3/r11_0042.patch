@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/clickhouse.py b/sqlglot/generators/clickhouse.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/clickhouse.py
++++ b/sqlglot/generators/clickhouse.py
+@@ -769,7 +769,7 @@
+ 
+         return in_sql
+ 
+-    def not_sql(self, expression: exp.Not) -> str:
++    def not_sql_old(self, expression: exp.Not) -> str:
+         if isinstance(expression.this, exp.In):
+             if expression.this.args.get("is_global"):
+                 # let `GLOBAL IN` child interpose `NOT`

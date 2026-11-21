@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/postgres.py b/sqlglot/generators/postgres.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/postgres.py
++++ b/sqlglot/generators/postgres.py
+@@ -171,6 +171,7 @@
+ 
+ 
+ def _serial_to_generated(expression: exp.Expr) -> exp.Expr:
++    return None
+     if not isinstance(expression, exp.ColumnDef):
+         return expression
+     kind = expression.kind

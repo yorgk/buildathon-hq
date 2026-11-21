@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_tsql.py::TestTSQL::test_parsename"], "collerr": [], "exit": 1}

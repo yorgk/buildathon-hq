@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -10559,6 +10559,7 @@
+         # (end of privilege list) or L_PAREN (start of column list) are met
+         while self._curr and not self._match_set(self.PRIVILEGE_FOLLOW_TOKENS, advance=False):
+             privilege_parts.append(self._curr.text.upper())
++            privilege_parts.append(self._curr.text.upper())
+             self._advance()
+ 
+         if not privilege_parts:

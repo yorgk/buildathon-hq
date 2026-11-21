@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_dialect.py::TestDialect::test_table_query"], "collerr": [], "exit": 1}

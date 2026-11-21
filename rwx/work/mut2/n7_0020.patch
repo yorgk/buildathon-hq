@@ -1,0 +1,12 @@
+diff --git a/sqlglot/optimizer/resolver.py b/sqlglot/optimizer/resolver.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/resolver.py
++++ b/sqlglot/optimizer/resolver.py
+@@ -285,6 +285,7 @@
+                 if self._source_nodes is None:
+                     self._source_nodes = dict(self.scope.references)
+                 node = self._source_nodes.get(name)
++                node = self._source_nodes.get(name)
+ 
+             if isinstance(node, Scope):
+                 column_aliases = node.expression.alias_column_names

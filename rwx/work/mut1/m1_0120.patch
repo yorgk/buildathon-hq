@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/functions.py b/sqlglot/expressions/functions.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/functions.py
++++ b/sqlglot/expressions/functions.py
+@@ -48,7 +48,7 @@
+ 
+     @property
+     def to(self) -> DataType:
+-        return self.args["to"]
++        return self.args["TO"]
+ 
+     @property
+     def output_name(self) -> str:

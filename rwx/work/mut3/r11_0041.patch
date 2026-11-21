@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/doris.py b/sqlglot/parsers/doris.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/doris.py
++++ b/sqlglot/parsers/doris.py
+@@ -47,7 +47,7 @@
+         "DATE_SUB": build_date_delta_with_interval(exp.DateSub, default_unit="DAY"),
+         "DATE_TRUNC": _build_date_trunc,
+         "L2_DISTANCE": exp.EuclideanDistance.from_arg_list,
+-        "MONTHS_ADD": exp.AddMonths.from_arg_list,
++        "MONTHS_AD": exp.AddMonths.from_arg_list,
+         "REGEXP": exp.RegexpLike.from_arg_list,
+         "SUBDATE": build_date_delta_with_interval(exp.DateSub, default_unit="DAY"),
+         "TO_DATE": exp.TsOrDsToDate.from_arg_list,

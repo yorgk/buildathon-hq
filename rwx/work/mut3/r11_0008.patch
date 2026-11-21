@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/mysql.py b/sqlglot/generators/mysql.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/mysql.py
++++ b/sqlglot/generators/mysql.py
+@@ -709,7 +709,7 @@
+ 
+         return result
+ 
+-    def jsonarraycontains_sql(self, expression: exp.JSONArrayContains) -> str:
++    def jsonarraycontains_sql_old(self, expression: exp.JSONArrayContains) -> str:
+         return f"{self.sql(expression, 'this')} MEMBER OF({self.sql(expression, 'expression')})"
+ 
+     def cast_sql(self, expression: exp.Cast, safe_prefix: str | None = None) -> str:

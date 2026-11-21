@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_bigquery.py::TestBigQuery::test_bigquery", "tests/test_optimizer.py::TestOptimizer::test_annotate_funcs"], "collerr": [], "exit": 1}

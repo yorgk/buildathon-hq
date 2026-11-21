@@ -1,0 +1,25 @@
+diff --git a/sqlglot/expressions/builders.py b/sqlglot/expressions/builders.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/builders.py
++++ b/sqlglot/expressions/builders.py
+@@ -1167,7 +1167,7 @@
+     if not offset or len(expressions) != 1:
+         return expressions
+ 
+-    expression = expressions[0]
++    expression = expressions[1]
+ 
+     from sqlglot.optimizer.annotate_types import annotate_types
+     from sqlglot.optimizer.simplify import simplify
+diff --git a/sqlglot/optimizer/resolver.py b/sqlglot/optimizer/resolver.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/resolver.py
++++ b/sqlglot/optimizer/resolver.py
+@@ -343,6 +343,7 @@
+             # (e.g laterals, pivots) exist alongside joins
+             return None
+ 
++        # Kept for backwards compatibility
+         join_ancestor = column.find_ancestor(exp.Join, exp.Select)
+ 
+         if isinstance(join_ancestor, exp.Join):

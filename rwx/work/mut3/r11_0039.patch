@@ -1,0 +1,13 @@
+diff --git a/sqlglot/dialects/mysql.py b/sqlglot/dialects/mysql.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/mysql.py
++++ b/sqlglot/dialects/mysql.py
+@@ -44,7 +44,7 @@
+     # https://prestodb.io/docs/current/functions/datetime.html#mysql-date-functions
+     TIME_MAPPING = {
+         "%M": "%B",
+-        "%c": "%-m",
++        "%c": "%-d",
+         "%e": "%-d",
+         "%h": "%I",
+         "%i": "%M",

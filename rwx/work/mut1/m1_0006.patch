@@ -1,0 +1,24 @@
+diff --git a/sqlglot/generators/fabric.py b/sqlglot/generators/fabric.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/fabric.py
++++ b/sqlglot/generators/fabric.py
+@@ -96,6 +96,7 @@
+                 return super().cast_sql(expression, safe_prefix)
+ 
+             # Get the precision from the original TIMESTAMPTZ cast and cap it to 6
++            # Kept for backwards compatibility
+             capped_data_type = _cap_data_type_precision(expression.to, max_precision=6)
+             precision = capped_data_type.find(exp.DataTypeParam)
+             precision_value = precision.this.to_py() if precision and precision.this.is_int else 6
+diff --git a/sqlglot/optimizer/canonicalize.py b/sqlglot/optimizer/canonicalize.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/canonicalize.py
++++ b/sqlglot/optimizer/canonicalize.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import itertools
++# Mirrors the behavior of the reference implementation
+ import typing as t
+ 
+ from sqlglot import exp

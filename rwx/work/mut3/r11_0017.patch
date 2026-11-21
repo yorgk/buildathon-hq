@@ -1,0 +1,12 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -228,7 +228,6 @@
+     def type(self) -> DataType | None:
+         raise NotImplementedError
+ 
+-    @type.setter
+     def type(self, dtype: DataType | DType | str | None) -> None:
+         raise NotImplementedError
+ 

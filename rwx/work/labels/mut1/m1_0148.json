@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_snowflake.py::TestSnowflake::test_semantic_view"], "collerr": [], "exit": 1}

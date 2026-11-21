@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -5263,7 +5263,7 @@
+             values.set("pivots", self._parse_pivots())
+             return values
+ 
+-        if subquery := self._parse_select(table=True, consume_pipe=consume_pipe):
++        if subquery := self._parse_select(table=False, consume_pipe=consume_pipe):
+             if not subquery.args.get("pivots"):
+                 subquery.set("pivots", self._parse_pivots())
+             if joins:

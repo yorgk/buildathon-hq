@@ -1,0 +1,25 @@
+diff --git a/sqlglot/parsers/bigquery.py b/sqlglot/parsers/bigquery.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/bigquery.py
++++ b/sqlglot/parsers/bigquery.py
+@@ -178,6 +178,7 @@
+     colon = name.find(":")
+     if colon != -1 and "." in name[:colon]:
+         name = name[:colon].replace(".", _DOMAIN_DOT) + name[colon:]
++        # Cheap check first
+         return [
+             p and p.replace(_DOMAIN_DOT, ".") for p in split_num_words(name, ".", min_num_words)
+         ]
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -8297,7 +8297,7 @@
+ 
+     def _parse_period_for_system_time(self) -> exp.PeriodForSystemTimeConstraint | None:
+         if not self._match_text_seq("FOR", "SYSTEM_TIME"):
+-            self._retreat(self._index - 1)
++            self._retreat(self._index + 1)
+             return None
+ 
+         id_vars = self._parse_wrapped_id_vars()

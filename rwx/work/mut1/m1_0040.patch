@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/optimizer/eliminate_ctes.sql b/tests/fixtures/optimizer/eliminate_ctes.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/eliminate_ctes.sql
++++ b/tests/fixtures/optimizer/eliminate_ctes.sql
+@@ -48,7 +48,7 @@
+ FROM x;
+ 
+ # title: CTE reference in subquery where alias matches outer table name
+-WITH q AS (
++WITH q AS
+   SELECT
+     a
+   FROM y

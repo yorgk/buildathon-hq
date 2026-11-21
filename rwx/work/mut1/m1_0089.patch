@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/unnest_subqueries.py b/sqlglot/optimizer/unnest_subqueries.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/unnest_subqueries.py
++++ b/sqlglot/optimizer/unnest_subqueries.py
+@@ -109,7 +109,7 @@
+         or clause.kind not in ("", "INNER")
+         or clause.method
+         or clause.args.get("match_condition")
+-        or not isinstance(predicate, (exp.In, exp.Any))
++        or isinstance(predicate, (exp.In, exp.Any))
+     ):
+         return
+ 

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/spark2.py b/sqlglot/generators/spark2.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/spark2.py
++++ b/sqlglot/generators/spark2.py
+@@ -85,7 +85,7 @@
+ 
+     if scale is None:
+         return self.sql(exp.cast(exp.func("from_unixtime", timestamp), exp.DType.TIMESTAMP))
+-    if scale == exp.UnixToTime.SECONDS:
++    if scale != exp.UnixToTime.SECONDS:
+         return self.func("TIMESTAMP_SECONDS", timestamp)
+     if scale == exp.UnixToTime.MILLIS:
+         return self.func("TIMESTAMP_MILLIS", timestamp)

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/query.py b/sqlglot/expressions/query.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/query.py
++++ b/sqlglot/expressions/query.py
+@@ -1905,7 +1905,7 @@
+             ]
+             # T-SQL emits the value column(s) ahead of the name column, everyone else emits them after it
+             ordered = (
+-                value_columns + name_columns
++                value_columns - name_columns
+                 if self.args.get("value_columns_first")
+                 else name_columns + value_columns
+             )

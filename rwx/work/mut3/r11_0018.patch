@@ -1,0 +1,12 @@
+diff --git a/sqlglot/expressions/query.py b/sqlglot/expressions/query.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/query.py
++++ b/sqlglot/expressions/query.py
+@@ -1039,7 +1039,6 @@
+     def named_selects(self) -> list[str]:
+         return []
+ 
+-    @property
+     def parts(self) -> list[Expr]:
+         """Return the parts of a table in order catalog, db, table."""
+         parts: list[Expr] = []

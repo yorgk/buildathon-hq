@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_clickhouse.py::TestClickhouse::test_clickhouse", "tests/dialects/test_clickhouse.py::TestClickhouse::test_global_join"], "collerr": [], "exit": 1}

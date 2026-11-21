@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -7925,7 +7925,7 @@
+ 
+         constraints: list[exp.Expr] = []
+ 
+-        if (not kind and self._match(TokenType.ALIAS)) or self._match_texts(
++        if (not kind or self._match(TokenType.ALIAS)) or self._match_texts(
+             ("ALIAS", "MATERIALIZED")
+         ):
+             # Match storage before _parse_types so STORED is not treated as a data type

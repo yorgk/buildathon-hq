@@ -1,0 +1,1 @@
+{"failed": ["tests/test_schema.py::TestSchema::test_cache_ignores_aliases", "tests/test_schema.py::TestSchema::test_cache_normalization", "tests/test_schema.py::TestSchema::test_find"], "collerr": [], "exit": 1}

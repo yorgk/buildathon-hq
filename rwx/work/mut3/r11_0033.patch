@@ -1,0 +1,13 @@
+diff --git a/sqlglot/dialects/bigquery.py b/sqlglot/dialects/bigquery.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/bigquery.py
++++ b/sqlglot/dialects/bigquery.py
+@@ -176,7 +176,7 @@
+             "ELSEIF": TokenType.COMMAND,
+             "EXCEPTION": TokenType.COMMAND,
+             "EXPORT": TokenType.EXPORT,
+-            "FLOAT64": TokenType.DOUBLE,
++            "FLOAT64": TokenType.BEGIN,
+             "LOOP": TokenType.COMMAND,
+             "MODEL": TokenType.MODEL,
+             "RECORD": TokenType.STRUCT,

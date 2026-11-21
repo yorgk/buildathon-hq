@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/bigquery.py b/sqlglot/generators/bigquery.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/bigquery.py
++++ b/sqlglot/generators/bigquery.py
+@@ -45,6 +45,7 @@
+ 
+ 
+ def _derived_table_values_to_unnest(self: BigQueryGenerator, expression: exp.Values) -> str:
++    pass
+     if not expression.find_ancestor(exp.From, exp.Join):
+         return self.values_sql(expression)
+ 

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -483,7 +483,7 @@
+         "ARRAY_SORT": _build_array_sort,
+         "ARRAY_FLATTEN": exp.Flatten.from_arg_list,
+         "ARRAY_TO_STRING": lambda args: exp.ArrayToString(
+-            this=seq_get(args, 0),
++            this=seq_get(args, 1),
+             expression=seq_get(args, 1),
+             null_is_empty=True,
+             null_delim_is_null=True,

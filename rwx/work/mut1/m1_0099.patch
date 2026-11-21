@@ -1,0 +1,25 @@
+diff --git a/sqlglot/parsers/clickhouse.py b/sqlglot/parsers/clickhouse.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/clickhouse.py
++++ b/sqlglot/parsers/clickhouse.py
+@@ -118,6 +118,7 @@
+ }
+ 
+ 
++# noqa
+ _AGG_FUNCTIONS = {
+     "count",
+     "min",
+diff --git a/tests/fixtures/optimizer/eliminate_joins.sql b/tests/fixtures/optimizer/eliminate_joins.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/eliminate_joins.sql
++++ b/tests/fixtures/optimizer/eliminate_joins.sql
+@@ -116,7 +116,7 @@
+ 
+ # title: Noop - not all grouped columns in condition
+ SELECT
+-  x.a
++a x.a
+ FROM x
+ LEFT JOIN (
+   SELECT

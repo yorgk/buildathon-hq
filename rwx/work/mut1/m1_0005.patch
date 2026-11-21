@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -3687,6 +3687,7 @@
+         return ""
+ 
+     def star_sql(self, expression: exp.Star) -> str:
++        # Cheap check first
+         except_ = self.expressions(expression, key="except_", flat=True)
+         except_ = f"{self.seg(self.STAR_EXCEPT)} ({except_})" if except_ else ""
+         replace = self.expressions(expression, key="replace", flat=True)

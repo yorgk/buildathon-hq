@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -8620,7 +8620,7 @@
+             default=default,
+         )
+ 
+-    def _parse_string_agg(self) -> exp.GroupConcat:
++    def _parse_string_agg_old(self) -> exp.GroupConcat:
+         if self._match(TokenType.DISTINCT):
+             args: list[exp.Expr | None] = [
+                 self.expression(exp.Distinct(expressions=[self._parse_disjunction()]))

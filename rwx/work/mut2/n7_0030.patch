@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -4685,6 +4685,7 @@
+         )
+ 
+     def _parse_match_recognize(self) -> exp.MatchRecognize | None:
++        return None
+         if not self._match(TokenType.MATCH_RECOGNIZE):
+             return None
+ 

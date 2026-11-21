@@ -1,0 +1,1390 @@
+{
+ "m1_0000": {
+  "kind": "func",
+  "sub": [
+   "bool:func"
+  ],
+  "files": [
+   "sqlglot/generators/oracle.py"
+  ]
+ },
+ "m1_0001": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/parsers/base.py"
+  ]
+ },
+ "m1_0002": {
+  "kind": "multi",
+  "sub": [
+   "str:cls",
+   "delete:func"
+  ],
+  "files": [
+   "sqlglot/expressions/string.py",
+   "sqlglot/generators/snowflake.py"
+  ]
+ },
+ "m1_0003": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/simplify.sql"
+  ]
+ },
+ "m1_0004": {
+  "kind": "func",
+  "sub": [
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/generators/tsql.py"
+  ]
+ },
+ "m1_0005": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "m1_0006": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "comment"
+  ],
+  "files": [
+   "sqlglot/generators/fabric.py",
+   "sqlglot/optimizer/canonicalize.py"
+  ]
+ },
+ "m1_0007": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/tpc-h/tpc-h.sql"
+  ]
+ },
+ "m1_0008": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/executor/python.py"
+  ]
+ },
+ "m1_0009": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/dialects/test_tableau.py"
+  ]
+ },
+ "m1_0010": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/pushdown_cte_alias_columns.sql"
+  ]
+ },
+ "m1_0011": {
+  "kind": "func",
+  "sub": [
+   "str:func"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "m1_0012": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/jsonpath/cts.json"
+  ]
+ },
+ "m1_0013": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/dialects/test_bigquery.py"
+  ]
+ },
+ "m1_0014": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/generators/databricks.py"
+  ]
+ },
+ "m1_0015": {
+  "kind": "multi",
+  "sub": [
+   "fixture",
+   "comment",
+   "comment"
+  ],
+  "files": [
+   "tests/fixtures/identity.sql",
+   "sqlglot/parsers/mysql.py",
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0016": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0017": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "fixture"
+  ],
+  "files": [
+   "sqlglot/optimizer/qualify_tables.py",
+   "tests/fixtures/jsonpath/cts.json"
+  ]
+ },
+ "m1_0018": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/generators/postgres.py"
+  ]
+ },
+ "m1_0019": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "delete:func",
+   "comment"
+  ],
+  "files": [
+   "sqlglot/parsers/starrocks.py",
+   "sqlglot/expressions/ddl.py",
+   "sqlglot/helper.py"
+  ]
+ },
+ "m1_0020": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/expressions/query.py"
+  ]
+ },
+ "m1_0021": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/qualify_columns_ddl.sql"
+  ]
+ },
+ "m1_0022": {
+  "kind": "func",
+  "sub": [
+   "bool_const:func"
+  ],
+  "files": [
+   "sqlglot/parsers/hive.py"
+  ]
+ },
+ "m1_0023": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/parsers/bigquery.py",
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0024": {
+  "kind": "func",
+  "sub": [
+   "delete:func"
+  ],
+  "files": [
+   "sqlglot/parsers/postgres.py"
+  ]
+ },
+ "m1_0025": {
+  "kind": "func",
+  "sub": [
+   "bool_const:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0026": {
+  "kind": "func",
+  "sub": [
+   "bool_const:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0027": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/canonicalize_internal_names.sql"
+  ]
+ },
+ "m1_0028": {
+  "kind": "table",
+  "sub": [
+   "bool:func"
+  ],
+  "files": [
+   "sqlglot/expressions/builders.py"
+  ]
+ },
+ "m1_0029": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/dialects/dialect.py"
+  ]
+ },
+ "m1_0030": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "m1_0031": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ]
+ },
+ "m1_0032": {
+  "kind": "func",
+  "sub": [
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/typing/snowflake.py"
+  ]
+ },
+ "m1_0033": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/generators/snowflake.py"
+  ]
+ },
+ "m1_0034": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/parsers/bigquery.py"
+  ]
+ },
+ "m1_0035": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/transforms.py"
+  ]
+ },
+ "m1_0036": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0037": {
+  "kind": "func",
+  "sub": [
+   "bool:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0038": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/test_time.py"
+  ]
+ },
+ "m1_0039": {
+  "kind": "func",
+  "sub": [
+   "str:func"
+  ],
+  "files": [
+   "sqlglot/tokens.py"
+  ]
+ },
+ "m1_0040": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/eliminate_ctes.sql"
+  ]
+ },
+ "m1_0041": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/dialects/dialect.py"
+  ]
+ },
+ "m1_0042": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/optimizer/merge_subqueries.py"
+  ]
+ },
+ "m1_0043": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/typing/duckdb.py"
+  ]
+ },
+ "m1_0044": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/jsonpath/cts.json"
+  ]
+ },
+ "m1_0045": {
+  "kind": "func",
+  "sub": [
+   "bool_const:func"
+  ],
+  "files": [
+   "sqlglot/optimizer/simplify.py"
+  ]
+ },
+ "m1_0046": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "m1_0047": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/annotate_functions.sql"
+  ]
+ },
+ "m1_0048": {
+  "kind": "func",
+  "sub": [
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0049": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0050": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "str:func"
+  ],
+  "files": [
+   "sqlglot/expressions/array.py",
+   "sqlglot/generator.py"
+  ]
+ },
+ "m1_0051": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/annotate_types.sql"
+  ]
+ },
+ "m1_0052": {
+  "kind": "func",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/dialects/sqlite.py"
+  ]
+ },
+ "m1_0053": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0054": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/identity.sql"
+  ]
+ },
+ "m1_0055": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/optimizer.sql"
+  ]
+ },
+ "m1_0056": {
+  "kind": "func",
+  "sub": [
+   "delete:func"
+  ],
+  "files": [
+   "sqlglot/parsers/tsql.py"
+  ]
+ },
+ "m1_0057": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/normalize.sql"
+  ]
+ },
+ "m1_0058": {
+  "kind": "func",
+  "sub": [
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ]
+ },
+ "m1_0059": {
+  "kind": "func",
+  "sub": [
+   "not:func"
+  ],
+  "files": [
+   "sqlglot/parsers/tsql.py"
+  ]
+ },
+ "m1_0060": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ]
+ },
+ "m1_0061": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/dialects/test_drill.py"
+  ]
+ },
+ "m1_0062": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/parsers/starrocks.py"
+  ]
+ },
+ "m1_0063": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/dialects/test_fabric.py"
+  ]
+ },
+ "m1_0064": {
+  "kind": "func",
+  "sub": [
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/generators/bigquery.py"
+  ]
+ },
+ "m1_0065": {
+  "kind": "func",
+  "sub": [
+   "delete:func"
+  ],
+  "files": [
+   "sqlglot/parsers/tsql.py"
+  ]
+ },
+ "m1_0066": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ]
+ },
+ "m1_0067": {
+  "kind": "func",
+  "sub": [
+   "str:func"
+  ],
+  "files": [
+   "sqlglot/optimizer/pushdown_projections.py"
+  ]
+ },
+ "m1_0068": {
+  "kind": "func",
+  "sub": [
+   "str:func"
+  ],
+  "files": [
+   "sqlglot/parsers/tsql.py"
+  ]
+ },
+ "m1_0069": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/generators/spark2.py"
+  ]
+ },
+ "m1_0070": {
+  "kind": "func",
+  "sub": [
+   "delete:func"
+  ],
+  "files": [
+   "sqlglot/dialects/__init__.py"
+  ]
+ },
+ "m1_0071": {
+  "kind": "func",
+  "sub": [
+   "int:func"
+  ],
+  "files": [
+   "sqlglot/dialects/clickhouse.py"
+  ]
+ },
+ "m1_0072": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0073": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/diff.py"
+  ]
+ },
+ "m1_0074": {
+  "kind": "func",
+  "sub": [
+   "bool:func"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "m1_0075": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/tokens.py"
+  ]
+ },
+ "m1_0076": {
+  "kind": "multi",
+  "sub": [
+   "int:func",
+   "comment"
+  ],
+  "files": [
+   "sqlglot/expressions/builders.py",
+   "sqlglot/optimizer/resolver.py"
+  ]
+ },
+ "m1_0077": {
+  "kind": "func",
+  "sub": [
+   "int:func"
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ]
+ },
+ "m1_0078": {
+  "kind": "func",
+  "sub": [
+   "str:func"
+  ],
+  "files": [
+   "sqlglot/generators/mysql.py"
+  ]
+ },
+ "m1_0079": {
+  "kind": "func",
+  "sub": [
+   "bool_const:func"
+  ],
+  "files": [
+   "sqlglot/optimizer/qualify_columns.py"
+  ]
+ },
+ "m1_0080": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/test_typing.py"
+  ]
+ },
+ "m1_0081": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "comment",
+   "comment"
+  ],
+  "files": [
+   "sqlglot/parsers/mysql.py",
+   "sqlglot/parser.py",
+   "sqlglot/parsers/starrocks.py"
+  ]
+ },
+ "m1_0082": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/eliminate_ctes.sql"
+  ]
+ },
+ "m1_0083": {
+  "kind": "func",
+  "sub": [
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "m1_0084": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/pretty.sql"
+  ]
+ },
+ "m1_0085": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/quote_identifiers.sql"
+  ]
+ },
+ "m1_0086": {
+  "kind": "func",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/expressions/string.py"
+  ]
+ },
+ "m1_0087": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/tpc-ds/tpc-ds.sql"
+  ]
+ },
+ "m1_0088": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ]
+ },
+ "m1_0089": {
+  "kind": "table",
+  "sub": [
+   "not:func"
+  ],
+  "files": [
+   "sqlglot/optimizer/unnest_subqueries.py"
+  ]
+ },
+ "m1_0090": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/qualify_columns_ddl.sql"
+  ]
+ },
+ "m1_0091": {
+  "kind": "func",
+  "sub": [
+   "not:func"
+  ],
+  "files": [
+   "sqlglot/parsers/materialize.py"
+  ]
+ },
+ "m1_0092": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/annotate_types.sql"
+  ]
+ },
+ "m1_0093": {
+  "kind": "func",
+  "sub": [
+   "int:func"
+  ],
+  "files": [
+   "sqlglot/generators/snowflake.py"
+  ]
+ },
+ "m1_0094": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/dialects/test_databricks.py"
+  ]
+ },
+ "m1_0095": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/identity.sql"
+  ]
+ },
+ "m1_0096": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/quote_identifiers.sql"
+  ]
+ },
+ "m1_0097": {
+  "kind": "func",
+  "sub": [
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/expressions/query.py"
+  ]
+ },
+ "m1_0098": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/typing/bigquery.py"
+  ]
+ },
+ "m1_0099": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "fixture"
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py",
+   "tests/fixtures/optimizer/eliminate_joins.sql"
+  ]
+ },
+ "m1_0100": {
+  "kind": "multi",
+  "sub": [
+   "cmp:func",
+   "comment",
+   "comment"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py",
+   "sqlglot/typing/snowflake.py",
+   "sqlglot/optimizer/unnest_subqueries.py"
+  ]
+ },
+ "m1_0101": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/optimizer/pushdown_projections.py"
+  ]
+ },
+ "m1_0102": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/parsers/singlestore.py"
+  ]
+ },
+ "m1_0103": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/eliminate_ctes.sql"
+  ]
+ },
+ "m1_0104": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/qualify_columns__invalid.sql"
+  ]
+ },
+ "m1_0105": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0106": {
+  "kind": "func",
+  "sub": [
+   "delete:func"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "m1_0107": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "comment"
+  ],
+  "files": [
+   "sqlglot/dialects/postgres.py",
+   "sqlglot/optimizer/qualify_columns.py"
+  ]
+ },
+ "m1_0108": {
+  "kind": "multi",
+  "sub": [
+   "bool:func",
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/generators/oracle.py",
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0109": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/expressions/json.py"
+  ]
+ },
+ "m1_0110": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/time.py"
+  ]
+ },
+ "m1_0111": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/generators/spark2.py"
+  ]
+ },
+ "m1_0112": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0113": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/pretty.sql"
+  ]
+ },
+ "m1_0114": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/pushdown_cte_alias_columns.sql"
+  ]
+ },
+ "m1_0115": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/test_time.py"
+  ]
+ },
+ "m1_0116": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/generators/singlestore.py"
+  ]
+ },
+ "m1_0117": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/dialects/dialect.py"
+  ]
+ },
+ "m1_0118": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/dialects/test_mysql.py"
+  ]
+ },
+ "m1_0119": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/executor/__init__.py"
+  ]
+ },
+ "m1_0120": {
+  "kind": "func",
+  "sub": [
+   "str:func"
+  ],
+  "files": [
+   "sqlglot/expressions/functions.py"
+  ]
+ },
+ "m1_0121": {
+  "kind": "multi",
+  "sub": [
+   "fixture",
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/jsonpath/cts.json",
+   "tests/fixtures/optimizer/tpc-h/tpc-h.sql"
+  ]
+ },
+ "m1_0122": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/generators/postgres.py"
+  ]
+ },
+ "m1_0123": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0124": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/simplify.sql"
+  ]
+ },
+ "m1_0125": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0126": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/qualify_columns.sql"
+  ]
+ },
+ "m1_0127": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/generators/exasol.py"
+  ]
+ },
+ "m1_0128": {
+  "kind": "func",
+  "sub": [
+   "int:func"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "m1_0129": {
+  "kind": "func",
+  "sub": [
+   "int:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0130": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/optimizer.sql"
+  ]
+ },
+ "m1_0131": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ]
+ },
+ "m1_0132": {
+  "kind": "test",
+  "sub": [
+   "test"
+  ],
+  "files": [
+   "tests/test_optimizer.py"
+  ]
+ },
+ "m1_0133": {
+  "kind": "fixture",
+  "sub": [
+   "fixture"
+  ],
+  "files": [
+   "tests/fixtures/optimizer/pushdown_predicates.sql"
+  ]
+ },
+ "m1_0134": {
+  "kind": "func",
+  "sub": [
+   "int:func"
+  ],
+  "files": [
+   "sqlglot/optimizer/simplify.py"
+  ]
+ },
+ "m1_0135": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/optimizer/optimize_joins.py"
+  ]
+ },
+ "m1_0136": {
+  "kind": "func",
+  "sub": [
+   "not:func"
+  ],
+  "files": [
+   "sqlglot/optimizer/simplify.py"
+  ]
+ },
+ "m1_0137": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/optimizer/scope.py"
+  ]
+ },
+ "m1_0138": {
+  "kind": "func",
+  "sub": [
+   "bool_const:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0139": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "m1_0140": {
+  "kind": "func",
+  "sub": [
+   "bool_const:func"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ]
+ },
+ "m1_0141": {
+  "kind": "multi",
+  "sub": [
+   "comment",
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/dialects/spark.py",
+   "sqlglot/generators/sqlite.py"
+  ]
+ },
+ "m1_0142": {
+  "kind": "func",
+  "sub": [
+   "delete:func"
+  ],
+  "files": [
+   "sqlglot/typing/hive.py"
+  ]
+ },
+ "m1_0143": {
+  "kind": "func",
+  "sub": [
+   "arith:func"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "m1_0144": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/transforms.py"
+  ]
+ },
+ "m1_0145": {
+  "kind": "comment",
+  "sub": [
+   "comment"
+  ],
+  "files": [
+   "sqlglot/parsers/mysql.py"
+  ]
+ },
+ "m1_0146": {
+  "kind": "func",
+  "sub": [
+   "cmp:func"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "m1_0147": {
+  "kind": "table",
+  "sub": [
+   "bool_const:cls"
+  ],
+  "files": [
+   "sqlglot/dialects/snowflake.py"
+  ]
+ },
+ "m1_0148": {
+  "kind": "func",
+  "sub": [
+   "str:func"
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ]
+ },
+ "m1_0149": {
+  "kind": "table",
+  "sub": [
+   "str:cls"
+  ],
+  "files": [
+   "sqlglot/lineage.py"
+  ]
+ }
+}

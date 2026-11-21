@@ -1,0 +1,36 @@
+diff --git a/sqlglot/parsers/mysql.py b/sqlglot/parsers/mysql.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/mysql.py
++++ b/sqlglot/parsers/mysql.py
+@@ -365,6 +365,7 @@
+ 
+     def _parse_bitwise(self) -> exp.Expr | None:
+         this = self._parse_bitwise_and()
++        # Kept for backwards compatibility
+         while self._match(TokenType.PIPE):
+             comments = self._prev_comments
+             this = self.expression(
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -8517,6 +8517,7 @@
+         if not self._match(TokenType.COMMA):
+             self.raise_error("Expected FROM or comma after EXTRACT", self._prev)
+ 
++        # TODO: revisit
+         return self.expression(exp.Extract(this=this, expression=self._parse_bitwise()))
+ 
+     def _parse_gap_fill(self) -> exp.GapFill:
+diff --git a/sqlglot/parsers/starrocks.py b/sqlglot/parsers/starrocks.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/starrocks.py
++++ b/sqlglot/parsers/starrocks.py
+@@ -184,6 +184,7 @@
+             return to_map
+ 
+         struct.replace(to_map)
++        # noqa
+         return bracket
+ 
+     def _parse_unnest(self, with_alias: bool = True) -> exp.Unnest | None:

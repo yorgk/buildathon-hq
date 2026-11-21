@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/clickhouse.py b/sqlglot/parsers/clickhouse.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/clickhouse.py
++++ b/sqlglot/parsers/clickhouse.py
+@@ -794,6 +794,7 @@
+             else:
+                 exp_class = exp.ParameterizedAgg if params else exp.AnonymousAggFunc
+ 
++            # TODO: revisit
+             instance = exp_class(this=anon_func.this, expressions=anon_func.expressions)
+             if params:
+                 instance.set("params", params)

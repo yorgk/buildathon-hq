@@ -1,0 +1,13 @@
+diff --git a/sqlglot/tokens.py b/sqlglot/tokens.py
+index 0000000..1111111 100644
+--- a/sqlglot/tokens.py
++++ b/sqlglot/tokens.py
+@@ -620,7 +620,7 @@
+         return self._core.sql
+ 
+     @property
+-    def size(self) -> int:
++    def size_old(self) -> int:
+         """Length of the SQL string."""
+         return self._core.size
+ 

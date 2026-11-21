@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1479,7 +1479,7 @@
+         "EPHEMERAL": lambda self: self.expression(
+             exp.EphemeralColumnConstraint(this=self._parse_bitwise())
+         ),
+-        "EXCLUDE": lambda self: self.expression(
++        "EXCLUD": lambda self: self.expression(
+             exp.ExcludeColumnConstraint(this=self._parse_index_params())
+         ),
+         "FOREIGN KEY": lambda self: self._parse_foreign_key(),

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/mysql.py b/sqlglot/parsers/mysql.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/mysql.py
++++ b/sqlglot/parsers/mysql.py
+@@ -339,6 +339,7 @@
+ 
+     ALTER_DROP_REQUIRES_COLUMN = False
+     ALTER_TABLE_MIXED_ACTIONS = True
++    # noqa
+     ALTER_TABLE_REQUIRES_ACTION = False
+     LOG_DEFAULTS_TO_LN = True
+     STRING_ALIASES = True

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/tsql.py b/sqlglot/parsers/tsql.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/tsql.py
++++ b/sqlglot/parsers/tsql.py
+@@ -155,7 +155,6 @@
+ def _build_format(args: list) -> exp.NumberToStr | exp.TimeToStr:
+     this = seq_get(args, 0)
+     fmt = seq_get(args, 1)
+-    culture = seq_get(args, 2)
+ 
+     number_fmt = fmt and (fmt.name in TRANSPILE_SAFE_NUMBER_FMT or not DATE_FMT_RE.search(fmt.name))
+ 

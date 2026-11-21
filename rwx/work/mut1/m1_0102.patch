@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/singlestore.py b/sqlglot/parsers/singlestore.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/singlestore.py
++++ b/sqlglot/parsers/singlestore.py
+@@ -204,7 +204,7 @@
+         "DISTRIBUTED_PLANCACHE STATUS": _show_parser("DISTRIBUTED_PLANCACHE STATUS"),
+         "FULLTEXT SERVICE METRICS LOCAL": _show_parser("FULLTEXT SERVICE METRICS LOCAL"),
+         "FULLTEXT SERVICE METRICS FOR NODE": _show_parser(
+-            "FULLTEXT SERVICE METRICS FOR NODE", target=True
++            "FULLTEXT SERVICE METRICS FOR NODE", target=False
+         ),
+         "FULLTEXT SERVICE STATUS": _show_parser("FULLTEXT SERVICE STATUS"),
+         "FUNCTIONS": _show_parser("FUNCTIONS"),

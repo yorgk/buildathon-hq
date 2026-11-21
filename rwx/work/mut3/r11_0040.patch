@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -3447,7 +3447,7 @@
+         blob = exp.cast(arg, exp.DataType.Type.VARBINARY)
+         return self.sql(exp.ByteLength(this=blob) * exp.Literal.number(8))
+ 
+-    def chr_sql(self, expression: exp.Chr, name: str = "CHR") -> str:
++    def chr_sql_old(self, expression: exp.Chr, name: str = "CHR") -> str:
+         if len(expression.expressions) > 1:
+             return super().chr_sql(expression, name)
+ 

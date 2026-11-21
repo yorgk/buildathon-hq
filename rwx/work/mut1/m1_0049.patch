@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -7663,7 +7663,7 @@
+                 if expr:
+                     return self.expression(subquery_predicate(this=expr), comments=comments)
+ 
+-            if functions is None:
++            if functions is not None:
+                 functions = self.FUNCTIONS
+ 
+             function = functions.get(upper)

@@ -1,0 +1,10 @@
+diff --git a/tests/fixtures/optimizer/normalize.sql b/tests/fixtures/optimizer/normalize.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/normalize.sql
++++ b/tests/fixtures/optimizer/normalize.sql
+@@ -1,4 +1,4 @@
+-(A OR B) AND (B OR C) AND (E OR F);
++(A OR B) AND (B OR AND (E OR F);
+ (A OR B) AND (B OR C) AND (E OR F);
+ 
+ (A AND B) OR (B AND C AND D);

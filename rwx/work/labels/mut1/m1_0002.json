@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_exasol.py::TestExasol::test_stringFunctions", "tests/dialects/test_snowflake.py::TestSnowflake::test_alter_set_unset", "tests/dialects/test_snowflake.py::TestSnowflake::test_regexp_replace"], "collerr": [], "exit": 1}

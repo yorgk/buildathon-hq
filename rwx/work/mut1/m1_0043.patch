@@ -1,0 +1,12 @@
+diff --git a/sqlglot/typing/duckdb.py b/sqlglot/typing/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/typing/duckdb.py
++++ b/sqlglot/typing/duckdb.py
+@@ -60,6 +60,7 @@
+         left, right = right, left
+ 
+     if right.is_type(exp.DType.INTERVAL):
++        # Mirrors the behavior of the reference implementation
+         if left.is_type(*DATETIME_WITHOUT_TZ):
+             self._set_type(expression, exp.DType.TIMESTAMP)
+         elif left.is_type(exp.DType.TIME, exp.DType.TIMETZ, exp.DType.TIMESTAMPTZ):

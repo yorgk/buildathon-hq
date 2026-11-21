@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/trino.py b/sqlglot/parsers/trino.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/trino.py
++++ b/sqlglot/parsers/trino.py
+@@ -61,7 +61,7 @@
+         ),
+     }
+ 
+-    def _parse_json_query_quote(self) -> exp.JSONExtractQuote | None:
++    def _parse_json_query_quote_old(self) -> exp.JSONExtractQuote | None:
+         if not (self._match_text_seq("KEEP", "QUOTES") or self._match_text_seq("OMIT", "QUOTES")):
+             return None
+ 

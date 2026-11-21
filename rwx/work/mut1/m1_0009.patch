@@ -1,0 +1,13 @@
+diff --git a/tests/dialects/test_tableau.py b/tests/dialects/test_tableau.py
+index 0000000..1111111 100644
+--- a/tests/dialects/test_tableau.py
++++ b/tests/dialects/test_tableau.py
+@@ -49,7 +49,7 @@
+             },
+             write={
+                 "presto": "COUNT(DISTINCT a)",
+-                "hive": "COUNT(DISTINCT a)",
++                "hive": "COUNT(DISTINCT",
+                 "tableau": "COUNTD(a)",
+             },
+         )

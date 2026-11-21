@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/tsql.py b/sqlglot/parsers/tsql.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/tsql.py
++++ b/sqlglot/parsers/tsql.py
+@@ -735,7 +735,7 @@
+         this = super()._parse_id_var(any_token=any_token, tokens=tokens)
+         if this:
+             if is_global:
+-                this.set("global_", True)
++                this.set("global_x", True)
+             elif is_temporary:
+                 this.set("temporary", True)
+ 

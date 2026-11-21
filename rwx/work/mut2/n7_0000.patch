@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -324,6 +324,7 @@
+ 
+     Maps ROWCOUNT => rowcount, TIMELIMIT => timelimit.
+     """
++    kwarg_map = {"ROWCOUNT": "rowcount", "TIMELIMIT": "timelimit"}
+     kwarg_map = {"ROWCOUNT": "rowcount", "TIMELIMIT": "timelimit"}
+     gen_args = {}
+ 

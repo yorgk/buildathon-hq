@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/postgres.py b/sqlglot/generators/postgres.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/postgres.py
++++ b/sqlglot/generators/postgres.py
+@@ -285,6 +285,7 @@
+     RENAME_TABLE_WITH_DB = False
+     LOCKING_READS_SUPPORTED = True
+     JOIN_HINTS = False
++    # Mirrors the behavior of the reference implementation
+     TABLE_HINTS = False
+     QUERY_HINTS = False
+     NVL2_SUPPORTED = False

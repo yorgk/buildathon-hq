@@ -1,0 +1,13 @@
+diff --git a/tests/dialects/test_databricks.py b/tests/dialects/test_databricks.py
+index 0000000..1111111 100644
+--- a/tests/dialects/test_databricks.py
++++ b/tests/dialects/test_databricks.py
+@@ -382,7 +382,7 @@
+                 "databricks": "SELECT x'1A2B'",
+             },
+             write={
+-                "spark2": "SELECT X'1A2B'",
++                "spark2": "SELECT",
+                 "spark": "SELECT X'1A2B'",
+                 "databricks": "SELECT X'1A2B'",
+             },

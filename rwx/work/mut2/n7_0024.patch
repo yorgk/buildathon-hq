@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -36,7 +36,7 @@
+     T = t.TypeVar("T")
+     TCeilFloor = t.TypeVar("TCeilFloor", exp.Ceil, exp.Floor)
+ 
+-logger = logging.getLogger("sqlglot")
++logger = logging.getLogger("sqlglotx")
+ 
+ OPTIONS_TYPE = dict[str, Sequence[t.Union[Sequence[str], str]]]
+ 

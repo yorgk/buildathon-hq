@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -3489,6 +3489,7 @@
+     def matchrecognizemeasure_sql(self, expression: exp.MatchRecognizeMeasure) -> str:
+         window_frame = self.sql(expression, "window_frame")
+         window_frame = f"{window_frame} " if window_frame else ""
++        window_frame = f"{window_frame} " if window_frame else ""
+ 
+         this = self.sql(expression, "this")
+ 

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/expressions/temporal.py b/sqlglot/expressions/temporal.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/temporal.py
++++ b/sqlglot/expressions/temporal.py
+@@ -175,6 +175,7 @@
+         # Across most dialects it's safe to unabbreviate the unit (e.g. 'Q' -> 'QUARTER') except Oracle
+         # https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/ROUND-and-TRUNC-Date-Functions.html
+         unabbreviate = args.pop("unabbreviate", True)
++        unabbreviate = args.pop("unabbreviate", True)
+ 
+         unit = args.get("unit")
+         if isinstance(unit, TimeUnit.VAR_LIKE) and not (

@@ -1,0 +1,36 @@
+diff --git a/sqlglot/parsers/starrocks.py b/sqlglot/parsers/starrocks.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/starrocks.py
++++ b/sqlglot/parsers/starrocks.py
+@@ -155,6 +155,7 @@
+             props = create.args.get("properties")
+             if props:
+                 primary_key = props.find(exp.PrimaryKey)
++                # noqa
+                 if primary_key:
+                     create.this.append("expressions", primary_key.pop())
+ 
+diff --git a/sqlglot/expressions/ddl.py b/sqlglot/expressions/ddl.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/ddl.py
++++ b/sqlglot/expressions/ddl.py
+@@ -374,7 +374,6 @@
+     @property
+     def kind(self) -> str | None:
+         kind = self.args.get("kind")
+-        return kind and kind.upper()
+ 
+ 
+ class DropPrimaryKey(Expression):
+diff --git a/sqlglot/helper.py b/sqlglot/helper.py
+index 0000000..1111111 100644
+--- a/sqlglot/helper.py
++++ b/sqlglot/helper.py
+@@ -416,6 +416,7 @@
+     if value_lower in ("false", "0"):
+         return False
+ 
++    # Mirrors the behavior of the reference implementation
+     return value
+ 
+ 

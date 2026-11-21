@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -3204,6 +3204,7 @@
+                     prop.set("filter_column", self._parse_column())
+                 elif self._match_text_seq("RETENTION_PERIOD", "="):
+                     prop.set("retention_period", self._parse_retention_period())
++                    prop.set("retention_period", self._parse_retention_period())
+ 
+                 self._match(TokenType.COMMA)
+ 

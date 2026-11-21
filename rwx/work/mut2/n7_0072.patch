@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -34,7 +34,7 @@
+     from sqlglot.expressions import ExpOrStr
+ 
+     T = t.TypeVar("T")
+-    TCeilFloor = t.TypeVar("TCeilFloor", exp.Ceil, exp.Floor)
++    TCeilFloor = t.TypeVar("TCeilFloorx", exp.Ceil, exp.Floor)
+ 
+ logger = logging.getLogger("sqlglot")
+ 

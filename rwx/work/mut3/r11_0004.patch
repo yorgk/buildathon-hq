@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -1024,7 +1024,7 @@
+ 
+         return self.expression(exp.Not(this=this))
+ 
+-    def _parse_copy_property(self) -> exp.Property | None:
++    def _parse_copy_property_old(self) -> exp.Property | None:
+         if self._match_text_seq("TAGS"):
+             return self.expression(exp.CopyTagsProperty())
+         return super()._parse_copy_property()
