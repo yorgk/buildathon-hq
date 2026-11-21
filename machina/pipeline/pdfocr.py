@@ -1,13 +1,17 @@
 """Text-less PDF pages (scans, vector-lettered drawings): OCR the rendered page, find identities, cover each hit
 with an opaque white box on top and write the pseudonym inside it as real text."""
+import os
 import pymupdf
 
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")    # tesseract: one thread per page (we parallelise by file)
 DPI = 200
+MAX_PX = 3500                                     # cap the rendered size: A0 sheets at 200 dpi take minutes
+TIMEOUT = 60                                      # seconds per page; on timeout the page is left as is
 
 
 def _lines(img):
     import pytesseract
-    d = pytesseract.image_to_data(img, output_type=pytesseract.Output.DICT)
+    d = pytesseract.image_to_data(img, output_type=pytesseract.Output.DICT, timeout=TIMEOUT)
     lines = {}
     for i, w in enumerate(d["text"]):
         if not w.strip():
@@ -21,12 +25,17 @@ def ocr_redact_page(page, reg, max_chars=30):
     if len(page.get_text().strip()) >= max_chars:
         return 0
     from PIL import Image
-    pix = page.get_pixmap(dpi=DPI)
+    dpi = min(DPI, MAX_PX * 72.0 / max(page.rect.width, page.rect.height, 1))
+    pix = page.get_pixmap(dpi=dpi)
     img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-    scale = 72.0 / DPI
+    scale = 72.0 / dpi
     m = page.derotation_matrix
     hits = 0
-    for words in _lines(img):
+    try:
+        lines = list(_lines(img))
+    except RuntimeError:                          # tesseract timeout
+        return 0
+    for words in lines:
         text, spans, pos = "", [], 0
         for w in words:
             if text:
