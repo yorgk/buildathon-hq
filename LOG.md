@@ -81,6 +81,15 @@ The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
 | v7 result | a0da634 | Sat 3:07 PM (BB-492799E2) | 170.5 s (169.154 sim + 1.30-1.37 CPU) | 0 | identical sim to v6: test_max_nodes is never selected on practice, B1 changes nothing there -> the 56.8 s heavy cost is test_execute_tpcds (+ generator_memory) |
 | v8 | 8a81501d9b72a421645d3837a3e87f0ff446678e | (Sat ~4:07 PM slot) | | | v7 + in-container tpcds check (parse+pickle all 99 queries; run the reached executed queries, or the 8 cheapest, on the patched code; compare with duckdb like the test). Local sim+CPU: sample 111.1 (v7 107.9), mut1 342.5 (393.5), mut2 584.1 (657.5), mut3 318.3 (331.6); 0 misses everywhere; per-query reproduction agrees with all 20 labeled tpcds outcomes |
 
+| v8 result | 8a81501 | Sat 4:07 PM (BB-DAE74558) | 155.1 s (147.7 sim + 7.4 CPU) | 0 | one tpcds dropped (-21.45 s sim), ~3 checks (+6.2 s CPU) |
+| v9 | 182dd75643183b84956032526752647ad6c61a34 | Sat 4:15 PM (BB-AB022CF1) | **139.5 s** (127.68 sim + 11.8 CPU) | 0 | tpcds check also for commits touching other tests/fixtures and tpc-ds.sql edits. Entered in final. |
+| v10 | 1b9877394fb6f03d621ae65d242996b489173b56 | (5:07 PM slot) | | | v9 + build-time TPC-DS tables / duckdb answers (identical-SQL reuse): same decisions, ~40% less CPU per check |
+
+- Quotas raised to 2/hour (Sat 4:06 PM). Board Sat 4:30 PM: 1212 114.6, RoboM 118.8, 67 125.6, Aqua 126.1; us 139.5 (~20th).
+- Goal reminder (Yorg): the final is unseen commits incl. new kinds; miss = 300 s. Choose the final by expected final
+  score, not practice rank. Running: tpcds-check false-pass experiment on 60 new mutants in executor/optimizer/
+  generator code (v9 drops tpcds on 17 of 26 selections; ground truth = all 99 queries on each patched tree).
+
 - Option C (per-query coverage of test_execute_tpcds) researched and dropped: typical changes reach 50-57 of the 57
   executed queries, so tpcds cannot be pruned soundly and running its queries costs more than it saves.
 
