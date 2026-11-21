@@ -1,17 +1,20 @@
-# Handoff (written Fri 20 Nov, ~10:05 PM ET) — read this first when resuming
+# Handoff (updated Fri 20 Nov, ~11:15 PM ET) — read this first when resuming
+Full submission history with exact commits, identity files and every category score: **LOG.md**.
+Each submitted attempt's README is saved in `machina/attempts/attempt-N/`.
 
 ## Standing
-- **Machina: #1 with 374** (attempt 3). Others: team "67" 292 (unchanged copy), "We Asked ChatGPT" 271, whyMiso 158, prompt-gods 1.
-- **RWX: practice 210.0 s (v1)**. v2 scored 747.4 s (2 misses, insertion bug) — never pick v2. **v5 `5a92b470b444008102b6591cc4cdb3e0546ca3b4`** = current final-safe candidate (sample 173.6 s, 0 misses on 89 labeled mutants). Submit at each hourly slot and **press "Pick as our final entry"** on the safest one with 0 missed.
+- **Machina: 4th with 374** (attempt 3; attempt 4 = 373). Board Fri 11:09 PM: 67 **660**, putabuilderon 491, Hidden Test Cases 398, us 374, Eagle Eye 344 (24 teams). **Machina refers the top 3 for interviews.** Attempt 6 submitted ~11:10 PM — read its breakdown first.
+- **RWX: v5 `5a92b470b444008102b6591cc4cdb3e0546ca3b4` = 174.5 s, 0 missed, 6th of 126** — auto-entered as final (best score). v2 must never be the final (2 misses). Only submit a new version if it beats v5 locally with 0 misses on all labeled mutants; then pick it.
+- Chat intel (Fri 11 PM): people are cloning/forking top public repos (RWX, Databricks, Mech); someone is tracking copiers for the mods. Our RWX repo must stay ours (the later duplicate is disqualified; we may be asked to explain the code). Team 67 is likely ChopinBlock314 (fast VM, chose CAD because nobody can copy it).
 
 ## Machina attempts
 | # | What | Status |
 |---|---|---|
 | 1 | probe (2.2k files, unchanged) | 4 |
 | 3 | identities v3, redaction PDFs, OLE accounts | **374** |
-| 4 | identities v4 (+450 people, all-caps, labels) — old PDF method; code a26c95a | uploading/submit Fri ~10:10 PM |
+| 4 | identities v4 (+450 people, all-caps, labels) — old PDF method; code a26c95a | 373 (recall alone changed nothing) |
 | 5 | abandoned (rename rule changed mid-run); never submit | — |
-| 6 | v4 + **in-place PDF text** + OLE fixes + native-CAD rename protection; code 51b8178 | 3 machines, done ~10:45 PM; submit when complete |
+| 6 | v4 + **in-place PDF text** + OLE fixes + native-CAD rename protection; code 51b8178 | submitted ~11:10 PM; result pending |
 
 Attempt-3 categories (to compare 4 and 6 against): leakage 2/20, pseudonym consistency 3/15, distinct 3/10,
 relationships 11/20 (2 nc), engineering 10/15, OLE hidden 4/10, packaging 5/10 (2 nc), **scoped PDF 71/300,
@@ -29,11 +32,11 @@ OLE preview 25/25, OLE integrity 25/25.
 2. In-place gaps (22% of occurrences): identities split across several Tj ops in one BT block; join adjacent shows.
 3. Remaining leaks from `/tmp/leakaudit.py`-style audit: Form-XObject footers with no ToUnicode (ERMEC catalog), org names with odd suffixes.
 4. Bug: one PDF raised `AttributeError: 'tuple' object has no attribute 'x'` in `_process_pdf` → falls back to bytes; in `process_pdf`, fall back to the in-place output instead.
-4b. **Reliability (do first tomorrow, before the next attempt):** (a) a pool worker that dies (OOM) makes `imap_unordered`
-   hang forever — switch run_attempt to `concurrent.futures.ProcessPoolExecutor`, catch `BrokenProcessPool`, fall back to
-   byte-level copy for the in-flight files, and continue; (b) one file in batch 3 peaks at ~9.6 GB RSS (large archive
-   members processed in memory) — stream zip members over ~200 MB through `process_big` instead of loading them.
-   Never run audits on a machine while it is processing an attempt.
+4b. **Reliability: DONE (commit c005b2b).** (a) worker deaths can no longer hang a batch: ProcessPoolExecutor, at most 8
+   files in flight, in-flight files re-run one at a time, a file that kills its own worker is streamed with the low-memory
+   path (tested with a simulated kill: 300/300 files, only the culprit fell back). (b) zip members over 200 MB are streamed
+   in 64 MB chunks (the 297 MB TOTAL.3mf went from >10 GB to 587 MB peak). Still: never run audits on a machine while it
+   is processing an attempt. **All helpers must `git pull` to ≥ c005b2b before the next attempt.**
 4c. Attempt-6 README defect list was generated from attempt-4 logs; regenerate from att6 files.jsonl if resubmitting.
 5. Text-less PDFs (15%, half vector-lettered e.g. LIGO D-drawings, half scans): Tesseract OCR works (2.7 s/page) → redact + write pseudonym. Only if PDF categories still lag.
 6. SolidWorks 2015+ compressed sections (raw DEFLATE, see cad-preview project) — only if leakage/relationships still lag.

@@ -1,5 +1,54 @@
-# Submission log
+# Submission log (every submission, exact inputs, results)
 
-| Time (ET) | Track | Commit / attempt | Change | Local score | Official score | Rank |
+Team: **sirPeasALot**. Machina team folder: `gs://builders-machina-submissions-1120/teams/32d5aa54-840a-4823-b563-a617a24228a3/`.
+Machina attempts used: 4 of 20 (1, 3, 4, 6). Attempts 2 and 5 were uploaded partially and **never submitted** (abandoned).
+
+## Machina CAD De-ID
+
+| Attempt | Submitted (ET) | Receipt | Code commit | Identities | What changed | Score |
 |---|---|---|---|---|---|---|
-| Fri 7:38 PM | Machina | attempt-1 (BB-171B1196) | Calibration probe: 2,199-file stratified subset, unmodified | n/a | 4 (only team) | 1 |
+| 1 | Fri 7:38 PM | BB-171B1196 | — | — | probe: 2,199-file subset, unmodified (to see categories) | 4 |
+| 2 | — | — | 48ccd82 | v2 | abandoned mid-run (findings arrived); never submitted | — |
+| 3 | Fri 9:22 PM | BB-B11BB63B | d155b55 | `machina/private/identities_attempt3.json` | full pipeline: PDF redaction, OLE accounts, archives, paths | **374** |
+| 4 | Fri 10:22 PM | BB-0CAD8E45 | a26c95a | `machina/private/identities_attempt4.json` | +450 people (first-name detector), all-caps, labels, link rewrite, case-change boundaries | 373 |
+| 5 | — | — | 78471d1 | attempt4 ids | abandoned (rename rule changed mid-run); never submit | — |
+| 6 | Fri ~11:10 PM | (see page) | 51b8178; batches 3-4 on the main machine also had the zip-streaming fix (included in the attempt's code/) | attempt4 ids | **in-place PDF text**, Inventor Designer/Checked-By, OLE all sections + file-local residue, native-CAD rename protection | pending |
+
+### Category breakdowns
+
+| Category (max) | A1 | A3 | A4 | A6 |
+|---|---|---|---|---|
+| Original identifier leakage (20) | 0 | 2 | 2 | |
+| Pseudonym consistency (15) | 0 (1 nc) | 3 | 3 | |
+| Distinct identities stay distinct (10) | 0 | 3 | 3 | |
+| Relationships and references (20) | 0 | 11 (2 nc) | 11 (2 nc) | |
+| Engineering information preservation (15) | 0 | 10 | 10 | |
+| Native OLE streams and hidden surfaces (10) | 0 | 4 | 4 | |
+| Packaging, scope and repeatability (10) | 1 (1 nc) | 5 (2 nc) | 5 (2 nc) | |
+| Scoped PDF identifier removal (300) | 0 | 71 | 72 | |
+| Same-identity consistency across PDFs (200) | 0 | 40 | 40 | |
+| Identity non-collision triplets (100) | 0 | 2 | 3 | |
+| Drawing/model correspondence (200) | 3 | 171 | 168 | |
+| OLE saved-account pseudonymization (25) | 0 | 1 | 1 | |
+| OLE cross-stream identity residue (25) | 0 | 1 | 1 | |
+| OLE preview consistency (25) | 0 | 25 | 25 | |
+| OLE container integrity (25) | 0 | 25 | 25 | |
+| **Total (1000)** | **4** | **374** | **373** | |
+
+**Reading A3 vs A4:** adding hundreds of identities changed nothing → the PDF scores are limited by *structure*
+(the pseudonym was not where the identity was in stream order), not by recall. Correspondence fell 3 with more
+renames → renaming hurts. Attempt 6 tests both fixes.
+
+Board context (Fri 11:09 PM): 67 660, putabuilderon 491, Hidden Test Cases 398, **us 374 (4th)**, Eagle Eye 344.
+Machina refers the **top 3** teams for interviews.
+
+## RWX Blast Radius (repo yorgk/blast-radius, public)
+
+| Version | Commit | Submitted (ET) | Practice score | Misses | Notes |
+|---|---|---|---|---|---|
+| v1 | 5209ba38f8f8cba2f3994baf144a837d8d324ee6 | Fri 7:58 PM | 210.0 s | 0 | 1 miss on a labeled mutant (import-time edit) |
+| v2 | e92e1631283c4d2e336473c51f3d4ffa2c5c4017 | Fri 9:00 PM | 747.4 s | **2** | insertion bug, **never pick** |
+| v5 | **5a92b470b444008102b6591cc4cdb3e0546ca3b4** | Fri 10:02 PM | **174.5 s** | 0 | **current final** (best score, auto-entered); 0 misses on 165 labeled mutants |
+
+Board (Fri 11:09 PM): SophiaOmri 153.7, fortnite pirate token 156.8, Larp 165.5, Flare 166.9, ND 172.0, **us 174.5 (6th of 126)**.
+The RWX session's labeled mutants + tools were sent to Yorg as `rwx-work.tgz` (98 KB); commit it to `rwx/work/` here tomorrow.
