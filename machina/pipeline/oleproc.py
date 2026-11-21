@@ -55,12 +55,15 @@ def _automaton(pats):
 _AC = {}
 
 
-def rewrite_bytes(data, pats, reg):
+def rewrite_bytes(data, pats, reg, cache=True, loose=False):
     """Case-insensitive same-length replacement in one pass. Returns (new bytes, hits)."""
-    key = id(pats)
-    if key not in _AC:
-        _AC[key] = _automaton(pats)
-    A = _AC[key]
+    if cache:
+        key = id(pats)
+        if key not in _AC:
+            _AC[key] = (_automaton(pats), pats)     # keep pats alive so its id cannot be reused
+        A = _AC[key][0]
+    else:
+        A = _automaton(pats)
     if not len(A) or not data:
         return data, 0
     low = data.lower()
@@ -68,9 +71,7 @@ def rewrite_bytes(data, pats, reg):
     for end, (n, enc, ident) in A.iter(low.decode("latin-1")):
         i, j = end - n + 1, end + 1
         step = 2 if enc == "utf-16-le" else 1
-        if enc == "utf-16-le" and i % 2:
-            continue
-        if _boundary_ok(low, i, j, step):
+        if loose or ((enc != "utf-16-le" or i % 2 == 0) and _boundary_ok(low, i, j, step)):
             found.append((i, j, enc, ident))
     if not found:
         return data, 0
@@ -98,6 +99,27 @@ def process_ole(src, dst, reg, pats=None):
     stats = {"streams": 0, "hits": 0}
     ole = olefile.OleFileIO(dst, write_mode=True)
     try:
+        # accounts saved in THIS file: replace them in every stream of the file, even short/common names
+        local = {}
+        for entry in ole.listdir(streams=True, storages=False):
+            name = entry[-1]
+            if name in ACCOUNT_PIDS:
+                try:
+                    vals = account_values(ole.openstream(entry).read())
+                except Exception:
+                    continue
+                for pid, (_, _, text, _, _) in vals.items():
+                    t = text.strip()
+                    if pid in ACCOUNT_PIDS[name] and len(t) >= 4 and not t.isdigit():
+                        local[t] = reg.lookup(t) or reg.add(ACCOUNT_PIDS[name][pid], t)
+        local_pats = []
+        for t, ident in local.items():
+            for enc in ("latin-1", "utf-16-le"):
+                try:
+                    local_pats.append((t.encode(enc), t, enc, ident))
+                except UnicodeEncodeError:
+                    pass
+        local_pats.sort(key=lambda x: -len(x[0]))
         for entry in ole.listdir(streams=True, storages=False):
             size = ole.get_size(entry)
             if size == 0 or size > 64 << 20:
@@ -105,6 +127,13 @@ def process_ole(src, dst, reg, pats=None):
             data = ole.openstream(entry).read()
             new, changed = rewrite_accounts(data, entry[-1], reg)
             new, hits = rewrite_bytes(new, pats, reg)
+            if local_pats:
+                strong = [p for p in local_pats if len(p[1]) >= 5]       # this file's own accounts: anywhere
+                weak = [p for p in local_pats if len(p[1]) < 5]
+                if strong:
+                    new, h2 = rewrite_bytes(new, strong, reg, cache=False, loose=True); hits += h2
+                if weak:
+                    new, h2 = rewrite_bytes(new, weak, reg, cache=False); hits += h2
             hits += len(changed)
             stats["streams"] += 1
             if hits:
@@ -127,24 +156,29 @@ ACCOUNT_PIDS = {
 CODEPAGES = {936: "gbk", 950: "big5", 932: "cp932", 949: "cp949", 1252: "cp1252", 65001: "utf-8", 1200: "utf-16-le"}
 
 
-def _props(data):
-    """Yield (pid, value_offset, vt) for the first section of a property-set stream."""
+def _props(data, section=0):
+    """Yield (pid, value_offset, vt) for one section of a property-set stream."""
     if len(data) < 48:
         return
-    sec_off = struct.unpack_from("<I", data, 44)[0]
+    nsec = struct.unpack_from("<I", data, 24)[0]
+    if section >= min(nsec, 4):
+        return
+    sec_off = struct.unpack_from("<I", data, 28 + 20 * section + 16)[0]
     if sec_off + 8 > len(data):
         return
     n = struct.unpack_from("<I", data, sec_off + 4)[0]
-    for k in range(min(n, 512)):
+    for k in range(min(n, 1024)):
+        if sec_off + 16 + 8 * k > len(data):
+            break
         pid, off = struct.unpack_from("<II", data, sec_off + 8 + 8 * k)
         vo = sec_off + off
         if vo + 4 <= len(data):
             yield pid, vo, struct.unpack_from("<I", data, vo)[0] & 0xFFFF
 
 
-def account_values(data):
+def account_values(data, section=0):
     """{pid: (start, length_bytes, text, kind)} for string properties, decoded with the stream's codepage."""
-    props = list(_props(data))
+    props = list(_props(data, section))
     cp = 1252
     for pid, vo, vt in props:
         if pid == 1 and vt == 2:
@@ -164,19 +198,36 @@ def account_values(data):
 
 
 def rewrite_accounts(data, stream_name, reg):
-    """Replace saved-account properties with the account's pseudonym, NUL-padded to the same size."""
-    pids = ACCOUNT_PIDS.get(stream_name)
-    if not pids:
+    """Saved-account fields -> pseudonym; every other string property (any section) -> identity mapping.
+
+    Values are rewritten in place, NUL-padded to the same byte size, so offsets never move.
+    """
+    if not stream_name.startswith("\x05"):
         return data, []
+    pids = ACCOUNT_PIDS.get(stream_name, {})
     buf = bytearray(data)
     changed = []
-    for pid, (start, n, text, kind, enc) in account_values(data).items():
-        if pid not in pids or not text.strip():
+    for section in range(4):
+        vals = account_values(bytes(buf), section)
+        if not vals:
+            if section > 0:
+                break
             continue
-        ident = reg.lookup(text.strip()) or reg.add(pids[pid], text.strip())
-        rep = ident["pseudonym"].encode(enc, "replace")
-        room = n - (2 if kind == "w" else 1)            # keep the terminating NUL
-        rep = rep[: max(room, 0)]
-        buf[start:start + n] = rep + b"\x00" * (n - len(rep))
-        changed.append((text, ident["pseudonym"]))
+        for pid, (start, n, text, kind, enc) in vals.items():
+            t = text.strip()
+            if not t or pid in (0, 1):
+                continue
+            if section == 0 and pid in pids:
+                ident = reg.lookup(t) or reg.add(pids[pid], t)
+                new = ident["pseudonym"]
+            else:
+                new = reg.replace_field(t)
+                if new == t:
+                    continue
+            rep = new.encode(enc, "replace")
+            room = n - (2 if kind == "w" else 1)
+            rep = rep[: max(room, 0)]
+            buf[start:start + n] = rep + b"\x00" * (n - len(rep))
+            changed.append((t, new))
     return bytes(buf), changed
+
