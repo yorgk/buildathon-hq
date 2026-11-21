@@ -12,32 +12,41 @@ Machina attempts used: 4 of 20 (1, 3, 4, 6). Attempts 2 and 5 were uploaded part
 | 3 | Fri 9:22 PM | BB-B11BB63B | d155b55 | `machina/private/identities_attempt3.json` | full pipeline: PDF redaction, OLE accounts, archives, paths | **374** |
 | 4 | Fri 10:22 PM | BB-0CAD8E45 | a26c95a | `machina/private/identities_attempt4.json` | +450 people (first-name detector), all-caps, labels, link rewrite, case-change boundaries | 373 |
 | 5 | — | — | 78471d1 | attempt4 ids | abandoned (rename rule changed mid-run); never submit | — |
-| 6 | Fri ~11:10 PM | (see page) | 51b8178; batches 3-4 on the main machine also had the zip-streaming fix (included in the attempt's code/) | attempt4 ids | **in-place PDF text**, Inventor Designer/Checked-By, OLE all sections + file-local residue, native-CAD rename protection | pending |
+| 6 | Fri 11:06 PM | BB-75468087 | 51b8178; batches 3-4 on the main machine also had the zip-streaming fix (included in the attempt's code/) | attempt4 ids | **in-place PDF text**, Inventor Designer/Checked-By, OLE all sections + file-local residue, native-CAD rename protection | 372 |
 
 ### Category breakdowns
 
 | Category (max) | A1 | A3 | A4 | A6 |
 |---|---|---|---|---|
-| Original identifier leakage (20) | 0 | 2 | 2 | |
-| Pseudonym consistency (15) | 0 (1 nc) | 3 | 3 | |
-| Distinct identities stay distinct (10) | 0 | 3 | 3 | |
-| Relationships and references (20) | 0 | 11 (2 nc) | 11 (2 nc) | |
-| Engineering information preservation (15) | 0 | 10 | 10 | |
-| Native OLE streams and hidden surfaces (10) | 0 | 4 | 4 | |
-| Packaging, scope and repeatability (10) | 1 (1 nc) | 5 (2 nc) | 5 (2 nc) | |
-| Scoped PDF identifier removal (300) | 0 | 71 | 72 | |
-| Same-identity consistency across PDFs (200) | 0 | 40 | 40 | |
-| Identity non-collision triplets (100) | 0 | 2 | 3 | |
-| Drawing/model correspondence (200) | 3 | 171 | 168 | |
-| OLE saved-account pseudonymization (25) | 0 | 1 | 1 | |
-| OLE cross-stream identity residue (25) | 0 | 1 | 1 | |
-| OLE preview consistency (25) | 0 | 25 | 25 | |
-| OLE container integrity (25) | 0 | 25 | 25 | |
-| **Total (1000)** | **4** | **374** | **373** | |
+| Original identifier leakage (20) | 0 | 2 | 2 | 2 |
+| Pseudonym consistency (15) | 0 (1 nc) | 3 | 3 | 3 |
+| Distinct identities stay distinct (10) | 0 | 3 | 3 | 3 |
+| Relationships and references (20) | 0 | 11 (2 nc) | 11 (2 nc) | 11 (2 nc) |
+| Engineering information preservation (15) | 0 | 10 | 10 | 10 |
+| Native OLE streams and hidden surfaces (10) | 0 | 4 | 4 | 4 |
+| Packaging, scope and repeatability (10) | 1 (1 nc) | 5 (2 nc) | 5 (2 nc) | 5 (2 nc) |
+| Scoped PDF identifier removal (300) | 0 | 71 | 72 | 69 |
+| Same-identity consistency across PDFs (200) | 0 | 40 | 40 | 39 |
+| Identity non-collision triplets (100) | 0 | 2 | 3 | 0 |
+| Drawing/model correspondence (200) | 3 | 171 | 168 | 168 |
+| OLE saved-account pseudonymization (25) | 0 | 1 | 1 | 4 |
+| OLE cross-stream identity residue (25) | 0 | 1 | 1 | 4 |
+| OLE preview consistency (25) | 0 | 25 | 25 | 25 |
+| OLE container integrity (25) | 0 | 25 | 25 | 25 |
+| **Total (1000)** | **4** | **374** | **373** | **372** |
 
 **Reading A3 vs A4:** adding hundreds of identities changed nothing → the PDF scores are limited by *structure*
 (the pseudonym was not where the identity was in stream order), not by recall. Correspondence fell 3 with more
-renames → renaming hurts. Attempt 6 tests both fixes.
+renames → renaming hurts. Attempt 6 tested both fixes.
+
+**Reading A6 (372): the in-place PDF rewrite and the rename protection changed NOTHING.** PDF categories are flat across
+three very different approaches (recall up, placement fixed). Only OLE moved (+3/+3). So the PDF failure is caused by
+something none of these touch. Leading hypotheses: (1) the grader cannot locate our PDFs because we rename folders
+(identity tokens in owner__repo segments) and rewrite contents; (2) the grader's identities are project/repo names and
+whole part numbers, which we deliberately left alone. Next: PDF-only probe attempts (see NEXT.md).
+
+Board Sat 10:56 AM: 90 teams; 67 852, Hackermen 682, ND 632, roasteduck 625, poteto 619, JusCAD_devs 612, Monsters 608;
+10th ≈ 594, 20th ≈ 526; **us 372-374 (53rd)**.
 
 Board context (Fri 11:09 PM): 67 660, putabuilderon 491, Hidden Test Cases 398, **us 374 (4th)**, Eagle Eye 344.
 Machina refers the **top 3** teams for interviews.

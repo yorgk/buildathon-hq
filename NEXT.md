@@ -21,7 +21,24 @@ relationships 11/20 (2 nc), engineering 10/15, OLE hidden 4/10, packaging 5/10 (
 same-identity PDFs 40/200, non-collision 2/100**, correspondence 171/200, OLE saved-account 1/25, OLE residue 1/25,
 OLE preview 25/25, OLE integrity 25/25.
 
-## Root causes found (see chat analysis) and fixes in attempt 6
+## SATURDAY START HERE — attempt 6 = 372 (flat). Run the PDF-only probes first.
+A3 374 / A4 373 / A6 372: PDF categories (scoped 71/72/69, consistency 40/40/39, non-collision 2/3/0) did not move
+when recall rose (A4) nor when pseudonyms were placed in-place (A6). Correspondence 171/168/168 despite rename
+protection. OLE saved-account and residue moved 1→4 (real but small). So the root cause is something else.
+
+**PDF-only probes** (fast experiments): upload ONLY the 10,342 processed PDFs (+ code/ + README.txt) to a new
+attempt folder (~6 GB, ~10 min on one machine); the PDF categories (600 pts) are scored directly, others read ~0.
+Use focus cache (all PDFs) or fetch with a manifest filtered to `.pdf`. One probe per question:
+- **P1:** identical to A6 PDF processing, but **no path renaming at all** (map_path returns rel unchanged).
+  If PDF scores jump → the grader locates files by path; stop renaming folders (or rename only file-name tokens).
+- **P2:** P1 + pseudonymize **project/repo names** (github `owner__REPO` repo part, catalog/web project names) and
+  **whole part numbers** (e.g. `NNP-DWG-140-012-000` as one identity, consistent everywhere). If it jumps → those
+  are the grader's identities.
+- **P3 (only if both flat):** PDFs completely unmodified, paths unchanged → calibrates what untouched PDFs score.
+Then run the next FULL attempt (3 machines, commit ≥ c005b2b) built on the winning variant + the OLE fixes.
+Log each probe in LOG.md (they consume attempts: 16 left as of Sat 11 AM).
+
+## Root causes found Friday (A6 showed the PDF ones were NOT the main cause) and fixes in attempt 6
 - Pseudonyms were drawn after page content → stream-order readers (pypdf) saw deletion + text at end → consistency/collision near 0. **Fix: `pdfinplace.py`** rewrites Tj/TJ in content streams + Form XObjects, width-matched with Tz. 78% of occurrences now in place.
 - Inventor people in Design Tracking set (`\x05Pypkizqi…` pid 41 Designer, 10 Checked By) were untouched → saved-account 1/25. Fixed.
 - Accounts left in other OLE streams (odd offsets, fused into host names) → residue 1/25. File-local propagation fixed (0 residues / 100 files).
