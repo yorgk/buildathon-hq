@@ -57,7 +57,23 @@ Machina refers the **top 3** teams for interviews.
 |---|---|---|---|---|---|
 | v1 | 5209ba38f8f8cba2f3994baf144a837d8d324ee6 | Fri 7:58 PM | 210.0 s | 0 | 1 miss on a labeled mutant (import-time edit) |
 | v2 | e92e1631283c4d2e336473c51f3d4ffa2c5c4017 | Fri 9:00 PM | 747.4 s | **2** | insertion bug, **never pick** |
-| v5 | **5a92b470b444008102b6591cc4cdb3e0546ca3b4** | Fri 10:02 PM | **174.5 s** | 0 | **current final** (best score, auto-entered); 0 misses on 165 labeled mutants |
+| v5 | **5a92b470b444008102b6591cc4cdb3e0546ca3b4** | Fri 10:02 PM | **174.5 s** | 0 | final until v6 is picked; 0 misses on 165 labeled mutants |
+| v6 | 33552a1355fb3bb6e5e384f7aa4dc3dc91e65677 | (Sat, to submit) | pending | pending | local: sample 107.2 s (v5 173.6), 0 misses; labeled mutants 0/175 misses (mut1 438.5 / mut2 679.7 / mut3 342.7 vs v5 447.1 / 1123.5 / 418.5); 70 profile-claimed harmless operator swaps run for real: 0 failures; 5/8 positive controls fail as expected |
 
 Board (Fri 11:09 PM): SophiaOmri 153.7, fortnite pirate token 156.8, Larp 165.5, Flare 166.9, ND 172.0, **us 174.5 (6th of 126)**.
-The RWX session's labeled mutants + tools were sent to Yorg as `rwx-work.tgz` (98 KB); commit it to `rwx/work/` here tomorrow.
+The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
+
+### RWX research, Sat 21 Nov (where v5's ~48 s gap to the leader went)
+- Board Sat: v5 174.5 s = 48th of 278; leader Aqua 126.1; top 10 <= 145.
+- v5 on the sample: 173.6 s vs 94.4 s perfect. 63 s of the 79 s excess was 3 commits that break nothing:
+  2haz (`is` -> `==` on an enum, 25.5 s), 66ks (`is None` -> `== None`, 24.8 s), 4d63 (a Snowflake
+  NUMERIC_ESCAPES value, 12.7 s). The first two select `test_execute_tpcds` (21.5 s) by coverage. The rest
+  is the 2 s per-worker floor on 6 untested mutants (~14 s).
+- `test_max_nodes` (28.8 s) and `test_generator_memory` (6.7 s) were selected 28 times in 205 labeled commits
+  and never failed; `test_execute_tpcds` drove the cost of 36 commits and failed in 15.
+- Running tests in the container does not pay: CPU is charged for the sum of test times (selection pays only
+  the busiest worker), and per-run overhead is 0.75-0.9 s for one dialect file, 6 s CPU for one optimizer test
+  (module setup). Simulated net gain on the four sets: -8 to +6 s. Dropped.
+- Packing (LPT over 1-8 workers) is already near optimal; the costs are in selection.
+- What worked (v6): a comparison-outcome profile of the pinned suite (weak-mutation analysis) proves operator
+  swaps harmless; no-op edits; module-name imports; receiver-class map for import-time reads.
