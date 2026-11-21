@@ -29,6 +29,12 @@ OLE preview 25/25, OLE integrity 25/25.
 2. In-place gaps (22% of occurrences): identities split across several Tj ops in one BT block; join adjacent shows.
 3. Remaining leaks from `/tmp/leakaudit.py`-style audit: Form-XObject footers with no ToUnicode (ERMEC catalog), org names with odd suffixes.
 4. Bug: one PDF raised `AttributeError: 'tuple' object has no attribute 'x'` in `_process_pdf` → falls back to bytes; in `process_pdf`, fall back to the in-place output instead.
+4b. **Reliability (do first tomorrow, before the next attempt):** (a) a pool worker that dies (OOM) makes `imap_unordered`
+   hang forever — switch run_attempt to `concurrent.futures.ProcessPoolExecutor`, catch `BrokenProcessPool`, fall back to
+   byte-level copy for the in-flight files, and continue; (b) one file in batch 3 peaks at ~9.6 GB RSS (large archive
+   members processed in memory) — stream zip members over ~200 MB through `process_big` instead of loading them.
+   Never run audits on a machine while it is processing an attempt.
+4c. Attempt-6 README defect list was generated from attempt-4 logs; regenerate from att6 files.jsonl if resubmitting.
 5. Text-less PDFs (15%, half vector-lettered e.g. LIGO D-drawings, half scans): Tesseract OCR works (2.7 s/page) → redact + write pseudonym. Only if PDF categories still lag.
 6. SolidWorks 2015+ compressed sections (raw DEFLATE, see cad-preview project) — only if leakage/relationships still lag.
 
