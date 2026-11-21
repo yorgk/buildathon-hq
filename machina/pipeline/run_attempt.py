@@ -191,6 +191,9 @@ def process_big(src, dst):
 
 def job(args):
     src, rel, out_root = args
+    kill = os.environ.get("MACHINA_TEST_KILL")
+    if kill and kill in rel:                     # test hook: simulate an OOM kill of this worker
+        os.kill(os.getpid(), 9)
     out_rel = map_path(rel)
     dst = os.path.join(out_root, out_rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -234,8 +237,65 @@ def main():
     counts = collections.Counter()
     print(f"{len(rows)} files in {len(batches)} batches", flush=True)
     protected = build_protected([r[0] for r in rows])
-    with mp.Pool(4, initializer=init_worker, initargs=(a.identities, protected)) as pool:
-        init_worker(a.identities, protected)
+    init_worker(a.identities, protected)
+
+    def run_jobs(jobs):
+        """4 worker processes, at most 8 files in flight. A worker death (e.g. out of memory) never hangs the run:
+        the files that were in flight are re-run one at a time in their own process; a file that kills its own
+        process is then streamed with the low-memory path in this process."""
+        from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
+        from concurrent.futures.process import BrokenProcessPool
+
+        def lowmem(j, why):
+            src, rel, out_root = j
+            out_rel = map_path(rel)
+            dst = os.path.join(out_root, out_rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            try:
+                process_big(src, dst)
+                return rel, out_rel, "fallback-lowmem", why
+            except Exception as e:
+                shutil.copyfile(src, dst)
+                return rel, out_rel, "fallback-copy", f"{type(e).__name__}: {str(e)[:120]}"
+
+        def isolated(j):
+            ex1 = ProcessPoolExecutor(1, initializer=init_worker, initargs=(a.identities, protected))
+            try:
+                return ex1.submit(job, j).result()
+            except BrokenProcessPool:
+                return lowmem(j, "worker killed (out of memory); processed with low-memory streaming")
+            finally:
+                ex1.shutdown(wait=True, cancel_futures=True)
+
+        queue = list(jobs)
+        suspects = []
+        while queue:
+            ex = ProcessPoolExecutor(4, initializer=init_worker, initargs=(a.identities, protected))
+            inflight = {}
+            broken = False
+            while (queue or inflight) and not broken:
+                while queue and len(inflight) < 8:
+                    j = queue.pop(0)
+                    inflight[ex.submit(job, j)] = j
+                done, _ = wait(list(inflight), return_when=FIRST_COMPLETED)
+                for f in done:
+                    j = inflight.pop(f)
+                    try:
+                        yield f.result()
+                    except BrokenProcessPool:
+                        broken = True
+                        suspects.append(j)
+                    except Exception as e:
+                        yield j[1], map_path(j[1]), "fallback-copy", f"{type(e).__name__}: {str(e)[:120]}"
+            if broken:                                # everything still in flight is a suspect too
+                suspects.extend(inflight.values())
+                print(f"worker died; isolating {len(suspects)} in-flight files", flush=True)
+            ex.shutdown(wait=True, cancel_futures=True)
+            for j in suspects:
+                yield isolated(j)
+            suspects = []
+
+    if True:
         only = set()
         for part in filter(None, a.only.split(",")):
             lo, _, hi = part.partition("-")
@@ -264,7 +324,7 @@ def main():
                 else:
                     counts["missing"] += 1
                     log.write(json.dumps({"path": r[0], "kind": "missing-input"}) + "\n")
-            for rel, out_rel, kind, err in pool.imap_unordered(job, jobs, chunksize=4):
+            for rel, out_rel, kind, err in run_jobs(jobs):
                 counts[kind] += 1
                 log.write(json.dumps({"path": rel, "out": out_rel, "kind": kind, "err": err}, ensure_ascii=False) + "\n")
             log.flush()
