@@ -14,7 +14,9 @@ PERSON_LABELS = re.compile(r"(?i)^(drawn|drawn by|drw|drwn|dwn|designed|designed
                            r"chk|chk'?d|checker|approved|approved by|appr|app'?d|eng appr\.?|mfg appr\.?|q\.?a\.?|engineer|eng|"
                            r"author|created by|creator|made by|prepared by|reviewed by|name|gez\.?|gezeichnet|gepr\.?|geprüft|"
                            r"bearb\.?|bearbeitet|norm|dibuj[oó]|dibujado|revis[oó]|revisado|aprob[oó]|aprobado|dessin[eé]|"
-                           r"v[eé]rifi[eé]|approuv[eé]|disegnato|controllato|desenhou|desenhado|verificado)\s*[:.]?$")
+                           r"v[eé]rifi[eé]|approuv[eé]|disegnato|controllato|desenhou|desenhado|verificado|alumno|alumna|profesor|profesora|"
+                           r"autor|autora|docente|tutor|estudiante|student|students|teacher|instructor|supervisor|"
+                           r"elaborado por|realizado por|dise[ñn]ado por|revisado por|hecho por)\s*[:.]?$")
 PROJECT_LABELS = re.compile(r"(?i)^(project|projekt|proyecto|projet|progetto|customer|client|kunde|company|firma|empresa)\s*[:.]?$")
 NOT_VALUE = re.compile(r"(?i)^(date|datum|fecha|name|signature|sign|scale|sheet|rev|size|title|dwg|material|finish|weight|"
                        r"mass|qty|quantity|checked|drawn|approved|designed|mfg|q\.?a\.?|eng|appr|none|n/?a|-+|\.+|tbd|"

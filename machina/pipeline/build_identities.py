@@ -25,7 +25,7 @@ raspberry pi thingiverse grabcad onshape3d stl step iges dxf dwg svg xml json ht
 none null unknown untitled default user admin administrator owner operator guest root author name test sample
 drawing part assembly sheet sheet1 model document file project folder copy new version final draft rev release
 """.split()}
-ABBREV = {"PCB", "CAD", "USB", "CNC", "PLA", "ABS", "PETG", "STEP", "IGES", "DXF", "STL", "ISO", "DIN", "ANSI", "ASME",
+ABBREV = {"FIFO", "URDF", "DAQ", "OSEM", "DCC", "DCN", "ROS", "DAC", "ADC", "ATI", "SEE", "JJ", "MFG", "SIM", "PCB", "CAD", "USB", "CNC", "PLA", "ABS", "PETG", "STEP", "IGES", "DXF", "STL", "ISO", "DIN", "ANSI", "ASME",
           "BOM", "REV", "QTY", "DWG", "PDF", "LED", "MOSFET", "GPIO", "UART", "SPI", "PWM", "DC", "AC", "NTS", "TBD", "ECO"}
 GENERIC_ACCOUNTS = {"administrator", "admin", "user", "owner", "operator", "guest", "root", "author", "unknown",
                     "name", "test", "pc", "default", "windows user", "utilisateur", "benutzer", "usuario", "-", "."}
@@ -84,9 +84,28 @@ coated polished brushed machined printed pulley solder bore rechteck spannstifte
 schraube mutter gewinde fase radius welle lager zahnrad spring gear bearing""".split())
 
 
+def caps_ok(toks):
+    """All-caps name: first token a real first name not common as a word, every surname token rare everywhere."""
+    import gender_guesser.detector as gd
+    global _DET
+    try:
+        _DET
+    except NameError:
+        _DET = gd.Detector(case_sensitive=False)
+    first, rest = toks[0], toks[1:]
+    if _DET.get_gender(first.title()) not in ("male", "female", "mostly_male", "mostly_female"):
+        return False
+    if zipf_frequency(first.lower(), "en") >= 3.5 or max(zipf_frequency(first.lower(), l) for l in ("es", "de", "fr", "it", "pt")) >= 4.0:
+        return False
+    return all(len(w) >= 3 and w.upper() not in ABBREV and w.casefold() not in ENGINEERING and
+               max(zipf_frequency(w.lower(), l) for l in ("en", "es", "de", "fr", "it", "pt")) < 2.8 for w in rest)
+
+
 def plausible_person(v, n):
     """A title-block value that is really a person (not a label, material or part word)."""
     v = v.strip()
+    if v.isupper() and len(re.findall(r"[^\W\d_]{2,}", v)) >= 2:
+        return caps_ok(re.findall(r"[^\W\d_]{2,}", v))
     toks = re.findall(r"[^\W\d_]+", v)
     if not toks or len(v) < 3 or re.search(r"\d", v) or any(t.casefold() in ENGINEERING for t in toks):
         return False
@@ -220,6 +239,9 @@ def main():
                 continue
             if not (n >= 10 and zipf_frequency(last, "en") < 4.5) and (zipf_frequency(last, "en") >= 3.2 or max(zipf_frequency(last, l) for l in ("de", "es", "fr", "it")) >= 4.5):
                 continue
+            if full.isupper():                                  # all-caps: much stricter (DIN ISO, CAJA REDUCTORA...)
+                if len(first) < 3 or not caps_ok([first] + words):
+                    continue
             surname = " ".join(rest)
             variants = {full, strip_acc(full), f"{first[0]}. {surname}", f"{first[0]}.{surname}",
                         strip_acc(f"{first[0]}. {surname}"), full.upper(), strip_acc(full).upper()}

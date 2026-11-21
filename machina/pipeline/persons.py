@@ -15,6 +15,9 @@ DET = gd.Detector(case_sensitive=False)
 NAME = re.compile(r"\b([A-ZÀ-Ý][a-zà-ÿ]{1,14})[ \t]+((?:[A-ZÀ-Ý]\.[ \t]?)?[A-ZÀ-Ý][a-zà-ÿ'’]{2,20}(?:[- ][A-ZÀ-Ý][a-zà-ÿ'’]{2,20})?)\b")
 
 
+NAME_UP = re.compile(r"\b([A-ZÀ-Ý]{2,14})[ \t]+([A-ZÀ-Ý]{3,20}(?:[ \t]+[A-ZÀ-Ý]{3,20})?)\b")
+
+
 def first_name(tok):
     return DET.get_gender(tok) in ("male", "female", "mostly_male", "mostly_female", "andy")
 
@@ -30,6 +33,9 @@ def scan(path):
         return []
     for m in NAME.finditer(text + "\n" + meta):
         if first_name(m.group(1)):
+            out.add(f"{m.group(1)} {m.group(2)}")
+    for m in NAME_UP.finditer(text):                    # MARTIN GUILLERMO RAIMONDEZ
+        if first_name(m.group(1).title()) and len(m.group(1)) >= 3:
             out.add(f"{m.group(1)} {m.group(2)}")
     return list(out)
 
