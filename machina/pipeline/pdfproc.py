@@ -182,6 +182,25 @@ def _process_page(page, reg, stats):
             annot.set_info(new); annot.update()
 
 
+def _ocr(dst, reg, st):
+    """Text-less pages (scans, vector lettering): OCR -> cover identity hits -> write pseudonym; never fatal."""
+    import os, shutil
+    if os.environ.get("MACHINA_NO_OCR"):
+        return
+    bak = dst + ".bak2"
+    try:
+        shutil.copyfile(dst, bak)
+        from pdfocr import ocr_redact
+        st["ocr_hits"] = ocr_redact(dst, reg)
+        pymupdf.open(dst).close()
+    except Exception:
+        if os.path.exists(bak):
+            shutil.copyfile(bak, dst)
+    finally:
+        if os.path.exists(bak):
+            os.remove(bak)
+
+
 def _deep(dst, reg, st):
     """Hidden surfaces (annotations, structure tree, XMP everywhere, OCG names, custom Info keys); never fatal."""
     import os, shutil
@@ -209,10 +228,12 @@ def process_pdf(src, dst, reg):
         st = _process_pdf(tmp, dst, reg)
         st["inplace"] = ip.get("inplace", 0)
         _deep(dst, reg, st)
+        _ocr(dst, reg, st)
         return st
     except Exception:
         st = _process_pdf(src, dst, reg)
         _deep(dst, reg, st)
+        _ocr(dst, reg, st)
         return st
     finally:
         if os.path.exists(tmp):
