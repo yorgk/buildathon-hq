@@ -32,6 +32,8 @@ relationships 11/20 (2 nc), engineering 10/15, OLE hidden 4/10, packaging 5/10 (
 same-identity PDFs 40/200, non-collision 2/100**, correspondence 171/200, OLE saved-account 1/25, OLE residue 1/25,
 OLE preview 25/25, OLE integrity 25/25.
 
+## Sat 12:15 PM RESULT: P1 (attempt 7) = 125, PDF 69/39/0 (same as A6 → renaming irrelevant for PDFs). **P2 (attempt 8) = 337, PDF 200/92/25** → part numbers + project/org names were the missing identities. Full attempt 9 running (commit 7a0351e): here batches 0-4, helper A 5-9, helper B 10-13.
+
 ## Sat 11:45 AM: PDF diagnosis (session 01GadN8cmbrmAuB33fayruBJ, running probes in its own container, PDFs in /home/user/mach)
 Re-ran A6 PDF processing locally on all 10,342 PDFs and diffed against the originals:
 - **Our own identities are gone** from A6 PDF text (1 leftover in 346 PDFs), and collateral damage is tiny. So the
