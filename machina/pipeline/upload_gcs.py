@@ -5,7 +5,7 @@
 Uses the GCS XML API with `Authorization: Bearer $MACHINA_UPLOAD_TOKEN` (the 1-hour token from the track
 page). Skips objects already present with the same size, so re-running resumes.
 """
-import argparse, concurrent.futures as cf, http.client, os, sys, urllib.parse, xml.etree.ElementTree as ET
+import argparse, concurrent.futures as cf, os, sys, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 
 HOST = "storage.googleapis.com"
 
@@ -18,23 +18,32 @@ def q(key):
     return "/".join(urllib.parse.quote(p, safe="") for p in key.split("/"))
 
 
+def _req(method, url, data=None, headers=None):
+    h = {"Authorization": f"Bearer {token()}"}
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:   # honours HTTPS_PROXY
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.read()
+
+
 def existing(bucket, prefix):
     found, cont = {}, None
-    conn = http.client.HTTPSConnection(HOST, timeout=60)
+    ns = {"s": "http://doc.s3.amazonaws.com/2006-03-01"}
     while True:
-        params = {"list-type": "2", "prefix": prefix}
+        params = {"list-type": "2", "prefix": prefix, "max-keys": "1000"}
         if cont:
             params["continuation-token"] = cont
-        conn.request("GET", f"/{bucket}?{urllib.parse.urlencode(params)}", headers={"Authorization": f"Bearer {token()}"})
-        r = conn.getresponse(); body = r.read()
-        if r.status != 200:
-            raise SystemExit(f"list failed {r.status}: {body[:300]!r}")
-        ns = {"s": "http://doc.s3.amazonaws.com/2006-03-01"}
+        st, body = _req("GET", f"https://{HOST}/{bucket}/?{urllib.parse.urlencode(params)}")
+        if st != 200:
+            raise SystemExit(f"list failed {st}: {body[:300]!r}")
         root = ET.fromstring(body)
         for c in root.findall("s:Contents", ns):
             found[c.find("s:Key", ns).text] = int(c.find("s:Size", ns).text)
         cont_el = root.find("s:NextContinuationToken", ns)
-        if cont_el is None:
+        if cont_el is None or not cont_el.text:
             return found
         cont = cont_el.text
 
@@ -43,21 +52,14 @@ def put(bucket, key, path):
     size = os.path.getsize(path)
     for attempt in range(5):
         try:
-            conn = http.client.HTTPSConnection(HOST, timeout=300)
-            conn.putrequest("PUT", f"/{bucket}/{q(key)}")
-            conn.putheader("Authorization", f"Bearer {token()}")
-            conn.putheader("Content-Length", str(size))
-            conn.putheader("Content-Type", "application/octet-stream")
-            conn.endheaders()
             with open(path, "rb") as f:
-                while chunk := f.read(1 << 20):
-                    conn.send(chunk)
-            r = conn.getresponse(); body = r.read()
-            if r.status in (200, 201):
+                st, body = _req("PUT", f"https://{HOST}/{bucket}/{q(key)}", data=f,
+                                headers={"Content-Length": str(size), "Content-Type": "application/octet-stream"})
+            if st in (200, 201):
                 return size
-            if r.status in (401, 403):
-                raise SystemExit(f"auth failed {r.status}: {body[:200]!r}")
-        except (OSError, http.client.HTTPException):
+            if st in (401, 403):
+                raise SystemExit(f"auth failed {st}: {body[:200]!r}")
+        except (OSError, urllib.error.URLError):
             pass
     raise IOError(f"upload failed: {key}")
 
