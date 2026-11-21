@@ -1,0 +1,158 @@
+"""Turn discovery candidates into identities.json (private: never uploaded, never in a public repo).
+
+    python build_identities.py candidates.json FOCUS_DIR identities.json
+
+Rules (deliberately conservative where a wrong replacement would break files):
+  * repo owners (GitHub/GitLab/archives) -> org; web source domains -> domain
+  * PDF authors: "HOST\\user (HOST)" -> host + user; other names -> person/user
+  * OLE saved accounts (Author/LastAuthor/Manager/Company in the standard and Inventor summary sets)
+  * emails; non-format domains from PDF text
+  * organisation names with a legal suffix found in PDF text (Inc, LLC, GmbH, Ltd, S.L., University...)
+  * never: software/format names, generic words, very short strings
+"""
+import json, multiprocessing as mp, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from identities import Registry, norm  # noqa: E402
+
+SOFTWARE = {s.casefold() for s in """
+freecad kicad autodesk solidworks inventor fusion fusion360 onshape openscad blender adobe acrobat microsoft
+ptc creo siemens nx catia dassault rhino rhinoceros sketchup opencascade open cascade spatial acis parasolid
+github gitlab inkscape librecad draftsight altium eagle prusaslicer prusa cura ultimaker bambu bambulab python
+windows linux mac apple google chrome chromium firefox mozilla qt cairo skia ghostscript pdf excel word powerpoint
+libreoffice openoffice office designspark solidedge solid edge mastercam cimatron sheetmetal mcmaster arduino
+raspberry pi thingiverse grabcad onshape3d stl step iges dxf dwg svg xml json html http https www com org net
+none null unknown untitled default user admin administrator owner operator guest root author name test sample
+drawing part assembly sheet sheet1 model document file project folder copy new version final draft rev release
+""".split()}
+GENERIC_ACCOUNTS = {"administrator", "admin", "user", "owner", "operator", "guest", "root", "author", "unknown",
+                    "name", "test", "pc", "default", "windows user", "utilisateur", "benutzer", "usuario", "-", "."}
+FORMAT_DOMAINS = ("w3.org", "adobe.com", "purl.org", "openxmlformats.org", "microsoft.com", "schemas.", "inkscape.org",
+                  "sodipodi.sourceforge.net", "creativecommons.org", "xml.org", "freecadweb.org", "freecad.org",
+                  "iso.org", "ietf.org", "xmlsoap.org", "opengis.net", "khronos.org", "bambulab.com", "prusa3d.com",
+                  "cairographics.org", "ghostscript.com", "apache.org", "w3c.org", "google.com", "example.com")
+ORG_RX = re.compile(r"\b([A-Z][A-Za-z0-9&'’\-]+(?:[ ,]+[A-Z][A-Za-z0-9&'’\-.]+){0,5}[ ,]+(?:Inc|LLC|L\.L\.C|Ltd|Limited|GmbH|AG|S\.?L\.?|S\.?A\.?|SAS|S\.r\.l|B\.V|Co\.,? Ltd|Corporation|Corp|Company|Institute|University|Universit[äa]t|Universidad|Laboratory|Laboratories|Lab))\b\.?")
+
+
+def good(v, min_len=3):
+    v = v.strip()
+    k = v.casefold()
+    if len(v) < min_len or k in SOFTWARE or k in GENERIC_ACCOUNTS:
+        return False
+    if re.fullmatch(r"[\d\W_]+", v):
+        return False
+    return True
+
+
+from wordfreq import zipf_frequency
+
+
+def common(tok):
+    t = tok.casefold().strip(".,'’-")
+    return max(zipf_frequency(t, l) for l in ("en", "es", "de", "fr", "it", "pt")) >= 3.0
+
+
+def scope_for(typ, value):
+    """global = safe to replace anywhere in text; field = only as a whole metadata/account value."""
+    v = value.strip()
+    toks = re.findall(r"[^\W\d_]+", v)
+    if typ in ("email",):
+        return "global"
+    if typ == "domain":
+        return "global" if len(v) >= 6 and "." in v else "field"
+    if len(v) < 4:
+        return "field"
+    if len(toks) >= 2 or re.search(r"\d", v):          # multi-part names, hostnames with digits
+        if len(v) >= 6 and not re.fullmatch(r"(?i)(windows|microsoft|default|unknown|engineering)\b.*", v):
+            return "global"
+        return "field"
+    return "field" if (toks and common(toks[0])) or len(v) < 5 else "global"
+
+
+def clean_org(o):
+    o = re.sub(r"^(?:copyright|the|at|by|and|of|for)\s+", "", o.strip(), flags=re.I)
+    return o.strip(" ,.")
+
+
+def pdf_orgs(path):
+    import pymupdf
+    pymupdf.TOOLS.mupdf_display_errors(False)
+    try:
+        d = pymupdf.open(path)
+        text = "\n".join(d[i].get_text() for i in range(min(d.page_count, 4)))
+        d.close()
+    except Exception:
+        return []
+    return [m.group(1).strip(" ,.") for m in ORG_RX.finditer(text)]
+
+
+def main():
+    cand_path, focus, out = sys.argv[1:4]
+    c = json.load(open(cand_path, encoding="utf-8"))
+    reg = Registry()
+    why = {}
+
+    SUFFIX = r"[\s,_-]+(?:Inc|LLC|L\.L\.C|Ltd|Limited|GmbH|AG|S\.?L|S\.?A|SAS|S\.r\.l|B\.V|Co\.?,? ?Ltd|Corporation|Corp|Company|Laboratory|Laboratories|Lab|Labs|Institute|Technologies|Technology)\.?$"
+
+    def add(typ, value, src, variants=()):
+        value = value.strip()
+        if not good(value):
+            return
+        if typ == "org":
+            head = re.sub(SUFFIX, "", value, flags=re.I).strip(" ,.-_")
+            if head != value and len(head) >= 4 and " " not in head and not common(head) and head.casefold() not in SOFTWARE:
+                variants = list(variants) + [head]
+        sc = ("global" if len(value) >= 4 else "field") if src in ("repo_owner", "web_domain", "ole_company", "pdf_org_suffix") \
+            else scope_for(typ, value)
+        reg.add(typ, value, [v for v in variants if good(v)], sc)
+        why.setdefault(src, 0); why[src] += 1
+
+    for owner in list(c.get("github_owner", {})) + list(c.get("gitlab_owner", {})) + list(c.get("archive_owner", {})):
+        add("org", owner, "repo_owner", [owner.replace("-", " "), owner.replace("_", " ")])
+    for dom in c.get("web_domain", {}):
+        add("domain", dom, "web_domain", [dom[4:]] if dom.startswith("www.") else [])
+    for author, n in c.get("pdf:author", {}).items():
+        m = re.match(r"^\s*([^\\]+)\\([^()]+?)\s*(?:\(([^)]*)\))?\s*$", author)
+        if m:
+            add("host", m.group(1), "pdf_author_host", [m.group(3) or ""])
+            add("user", m.group(2), "pdf_author_user")
+        elif re.search(r"[A-Za-z]", author) and not any(s in author.casefold() for s in ("solidworks", "autodesk", "microsoft", "adobe", "pscript", "inventor")):
+            add("person" if " " in author.strip() else "user", author, "pdf_author")
+    for key, vals in c.items():
+        if not key.startswith("ole:"):
+            continue
+        stream, pid = key.split(":")[1], key.split(":")[2]
+        if (stream in ("SummaryInformation", "Zrxrt4arFafyu34gYa3l3ohgHg") and pid in ("4", "8")) or \
+                (stream == "Qz4dgm1gRjudbpksAayal4qdGf" and pid == "16"):
+            for v in vals:
+                add("user", v, "ole_account")
+        if stream == "DocumentSummaryInformation" and pid == "15":
+            for v in vals:
+                add("org", v, "ole_company")
+        if stream == "DocumentSummaryInformation" and pid == "14":
+            for v in vals:
+                add("person", v, "ole_manager")
+    for e in c.get("email", {}):
+        if not any(f in e.casefold() for f in FORMAT_DOMAINS) and re.search(r"\.[a-z]{2,}$", e.casefold()):
+            add("email", e, "email")
+    for dom in c.get("domain", {}):
+        if not any(f in dom for f in FORMAT_DOMAINS) and dom.count(".") >= 1:
+            add("domain", dom, "pdf_domain", [dom[4:]] if dom.startswith("www.") else [])
+    pdfs = [os.path.join(d, f) for d, _, fs in os.walk(focus) for f in fs if f.lower().endswith(".pdf")]
+    with mp.Pool(4) as pool:
+        counts = {}
+        for orgs in pool.imap_unordered(pdf_orgs, pdfs, chunksize=16):
+            for o in orgs:
+                counts[o] = counts.get(o, 0) + 1
+    for o, n in counts.items():
+        o = clean_org(o)
+        head = re.split(r"[ ,]+(?:Inc|LLC|L\.L\.C|Ltd|Limited|GmbH|AG|S\.?L|S\.?A|SAS|S\.r\.l|B\.V|Co|Corporation|Corp|Company|Institute|University|Universit[äa]t|Universidad|Laboratory|Laboratories|Lab)\b", o)[0]
+        words = re.findall(r"[^\W\d_]+", head)
+        if len(o) <= 80 and "," not in head and words and any(not common(w) for w in words):
+            add("org", o, "pdf_org_suffix")
+    reg.save(out)
+    print("identities:", len(reg.items), why)
+
+
+if __name__ == "__main__":
+    main()

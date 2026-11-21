@@ -1,0 +1,182 @@
+"""De-identify an OLE compound file (Inventor, Solid Edge, old SolidWorks, Office) in place.
+
+Every stream is scanned for identity variants in single-byte (latin-1/UTF-8) and UTF-16LE form and each
+hit is overwritten with the identity's pseudonym padded to the same byte length. Stream sizes never
+change, so the container (FAT, directory, property-set offsets) stays valid.
+"""
+import shutil
+import olefile
+
+
+def _variants(reg):
+    """[(bytes pattern, identity)] in both encodings, longest first."""
+    out = []
+    for ident in reg.items:
+        if ident.get("scope", "global") != "global":
+            continue
+        for v in ident["variants"]:
+            if len(v) < 3:
+                continue
+            for enc in ("latin-1", "utf-16-le"):
+                try:
+                    out.append((v.encode(enc), v, enc, ident))
+                except UnicodeEncodeError:
+                    pass
+            try:
+                b = v.encode("utf-8")
+                if b != v.encode("latin-1", "ignore"):
+                    out.append((b, v, "utf-8", ident))
+            except UnicodeEncodeError:
+                pass
+    out.sort(key=lambda t: -len(t[0]))
+    return out
+
+
+def _boundary_ok(data, i, j, step):
+    def alnum(b):
+        return (48 <= b <= 57) or (65 <= b <= 90) or (97 <= b <= 122)
+    before = data[i - step] if i - step >= 0 else 0
+    after = data[j] if j < len(data) else 0
+    return not alnum(before) and not alnum(after)
+
+
+def _automaton(pats):
+    import ahocorasick
+    A = ahocorasick.Automaton()
+    for pat, v, enc, ident in pats:
+        k = pat.lower().decode("latin-1")          # bytes viewed 1:1 as latin-1 text
+        if k not in A:
+            A.add_word(k, (len(k), enc, ident))
+    if len(A):
+        A.make_automaton()
+    return A
+
+
+_AC = {}
+
+
+def rewrite_bytes(data, pats, reg):
+    """Case-insensitive same-length replacement in one pass. Returns (new bytes, hits)."""
+    key = id(pats)
+    if key not in _AC:
+        _AC[key] = _automaton(pats)
+    A = _AC[key]
+    if not len(A) or not data:
+        return data, 0
+    low = data.lower()
+    found = []
+    for end, (n, enc, ident) in A.iter(low.decode("latin-1")):
+        i, j = end - n + 1, end + 1
+        step = 2 if enc == "utf-16-le" else 1
+        if enc == "utf-16-le" and i % 2:
+            continue
+        if _boundary_ok(low, i, j, step):
+            found.append((i, j, enc, ident))
+    if not found:
+        return data, 0
+    found.sort(key=lambda t: (t[0], -(t[1] - t[0])))
+    buf = bytearray(data)
+    last = -1
+    hits = 0
+    for i, j, enc, ident in found:
+        if i < last:
+            continue
+        n = j - i
+        chars = n // 2 if enc == "utf-16-le" else n
+        rep = reg.fixed(ident, chars)
+        rb = rep.encode("utf-16-le" if enc == "utf-16-le" else "latin-1", "replace")
+        rb = rb[:n].ljust(n, b"\x00" if enc == "utf-16-le" else b" ")
+        buf[i:j] = rb
+        last = j
+        hits += 1
+    return bytes(buf), hits
+
+
+def process_ole(src, dst, reg, pats=None):
+    pats = pats if pats is not None else _variants(reg)
+    shutil.copyfile(src, dst)
+    stats = {"streams": 0, "hits": 0}
+    ole = olefile.OleFileIO(dst, write_mode=True)
+    try:
+        for entry in ole.listdir(streams=True, storages=False):
+            size = ole.get_size(entry)
+            if size == 0 or size > 64 << 20:
+                continue
+            data = ole.openstream(entry).read()
+            new, changed = rewrite_accounts(data, entry[-1], reg)
+            new, hits = rewrite_bytes(new, pats, reg)
+            hits += len(changed)
+            stats["streams"] += 1
+            if hits:
+                ole.write_stream(entry, new)
+                stats["hits"] += hits
+    finally:
+        ole.close()
+    return stats
+
+
+# ---- targeted property-set rewrite (works for any length, e.g. 2-letter account names) ----
+import struct
+
+ACCOUNT_PIDS = {
+    "\x05SummaryInformation": {4: "user", 8: "user"},                 # Author, LastAuthor
+    "\x05DocumentSummaryInformation": {14: "person", 15: "org"},      # Manager, Company
+    "\x05Zrxrt4arFafyu34gYa3l3ohgHg": {4: "user", 8: "user"},        # Inventor Summary: Author, LastAuthor
+    "\x05Qz4dgm1gRjudbpksAayal4qdGf": {16: "user"},                  # Inventor Design Tracking: account
+}
+CODEPAGES = {936: "gbk", 950: "big5", 932: "cp932", 949: "cp949", 1252: "cp1252", 65001: "utf-8", 1200: "utf-16-le"}
+
+
+def _props(data):
+    """Yield (pid, value_offset, vt) for the first section of a property-set stream."""
+    if len(data) < 48:
+        return
+    sec_off = struct.unpack_from("<I", data, 44)[0]
+    if sec_off + 8 > len(data):
+        return
+    n = struct.unpack_from("<I", data, sec_off + 4)[0]
+    for k in range(min(n, 512)):
+        pid, off = struct.unpack_from("<II", data, sec_off + 8 + 8 * k)
+        vo = sec_off + off
+        if vo + 4 <= len(data):
+            yield pid, vo, struct.unpack_from("<I", data, vo)[0] & 0xFFFF
+
+
+def account_values(data):
+    """{pid: (start, length_bytes, text, kind)} for string properties, decoded with the stream's codepage."""
+    props = list(_props(data))
+    cp = 1252
+    for pid, vo, vt in props:
+        if pid == 1 and vt == 2:
+            cp = struct.unpack_from("<h", data, vo + 4)[0] & 0xFFFF
+    out = {}
+    for pid, vo, vt in props:
+        if vt == 0x1E and vo + 8 <= len(data):          # VT_LPSTR
+            n = struct.unpack_from("<I", data, vo + 4)[0]
+            raw = data[vo + 8: vo + 8 + n]
+            text = raw.split(b"\x00")[0].decode(CODEPAGES.get(cp, "cp1252"), "replace")
+            out[pid] = (vo + 8, n, text, "a", CODEPAGES.get(cp, "cp1252"))
+        elif vt == 0x1F and vo + 8 <= len(data):        # VT_LPWSTR
+            n = struct.unpack_from("<I", data, vo + 4)[0] * 2
+            raw = data[vo + 8: vo + 8 + n]
+            out[pid] = (vo + 8, n, raw.decode("utf-16-le", "replace").split("\x00")[0], "w", "utf-16-le")
+    return out
+
+
+def rewrite_accounts(data, stream_name, reg):
+    """Replace saved-account properties with the account's pseudonym, NUL-padded to the same size."""
+    pids = ACCOUNT_PIDS.get(stream_name)
+    if not pids:
+        return data, []
+    buf = bytearray(data)
+    changed = []
+    for pid, (start, n, text, kind, enc) in account_values(data).items():
+        if pid not in pids or not text.strip():
+            continue
+        ident = reg.lookup(text.strip()) or reg.add(pids[pid], text.strip())
+        rep = ident["pseudonym"].encode(enc, "replace")
+        room = n - (2 if kind == "w" else 1)            # keep the terminating NUL
+        rep = rep[: max(room, 0)]
+        buf[start:start + n] = rep + b"\x00" * (n - len(rep))
+        changed.append((text, ident["pseudonym"]))
+    return bytes(buf), changed
