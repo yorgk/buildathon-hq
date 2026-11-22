@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/doris.py b/sqlglot/generators/doris.py
+index 41afa3c6..b05fa773 100644
+--- a/sqlglot/generators/doris.py
++++ b/sqlglot/generators/doris.py
+@@ -11,6 +11,7 @@ from sqlglot.dialects.dialect import (
+     weekstart_unit_to_str,
+ )
+ from sqlglot.generators.mysql import MySQLGenerator
++from sqlglot.optimizer import optimize  # noqa: F401
+ 
+ 
+ def _lag_lead_sql(self, expression: exp.Lag | exp.Lead) -> str:

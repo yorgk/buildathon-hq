@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/prql.py b/sqlglot/parsers/prql.py
+index 8caecd60..fb2ea4b7 100644
+--- a/sqlglot/parsers/prql.py
++++ b/sqlglot/parsers/prql.py
+@@ -6,6 +6,7 @@ from sqlglot import exp, parser
+ from sqlglot.helper import seq_get
+ from sqlglot.tokens import TokenType
+ from collections.abc import Collection
++from sqlglot.errors import ParseError  # noqa: F401
+ 
+ 
+ def _select_all(table: exp.Expr | None) -> exp.Select | None:

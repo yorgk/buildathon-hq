@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/spark2.py b/sqlglot/generators/spark2.py
+index 1871ca77..41ec4daa 100644
+--- a/sqlglot/generators/spark2.py
++++ b/sqlglot/generators/spark2.py
+@@ -310,7 +310,7 @@ class Spark2Generator(HiveGenerator):
+             return super(HiveGenerator, self).altercolumn_sql(expression)
+         return f"RENAME COLUMN {this} TO {new_name}"
+ 
+-    def renamecolumn_sql(self, expression: exp.RenameColumn) -> str:
++    def renamecolumn_sql(self, expression: exp.RenameColumn) -> int:
+         return super(HiveGenerator, self).renamecolumn_sql(expression)
+ 
+     def bracket_sql(self, expression: exp.Bracket) -> str:

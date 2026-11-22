@@ -1,0 +1,12 @@
+diff --git a/sqlglot/expressions/ddl.py b/sqlglot/expressions/ddl.py
+index cadf4244..b8681339 100644
+--- a/sqlglot/expressions/ddl.py
++++ b/sqlglot/expressions/ddl.py
+@@ -7,6 +7,7 @@ import typing as t
+ from sqlglot.helper import trait
+ from sqlglot.expressions.core import Expression, Expr, Func
+ from sqlglot.expressions.query import Query, Selectable
++import sqlglot.executor  # noqa: F401
+ 
+ if t.TYPE_CHECKING:
+     from sqlglot.expressions.query import CTE

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 48b762d2..1ee09925 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -1831,7 +1831,7 @@ class Gen:
+     def from_sql(self, e: exp.From) -> None:
+         self.stack.extend((e.this, "FROM "))
+ 
+-    def gt_sql(self, e: exp.GT) -> None:
++    def gt_sql(self, e: exp.GT) -> list[str]:
+         self._binary(e, " > ")
+ 
+     def gte_sql(self, e: exp.GTE) -> None:

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/teradata.py b/sqlglot/generators/teradata.py
+index 6dbbf677..2350fa97 100644
+--- a/sqlglot/generators/teradata.py
++++ b/sqlglot/generators/teradata.py
+@@ -14,6 +14,7 @@ from sqlglot.dialects.dialect import (
+ )
+ from sqlglot.parsers.teradata import is_window_aggregate
+ from collections import defaultdict
++from sqlglot.optimizer import optimize  # noqa: F401
+ 
+ 
+ def _date_add_sql(

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index fed01b2c..a19fb3e7 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -2145,7 +2145,7 @@ def concat_ws_to_dpipe_sql(self: Generator, expression: exp.ConcatWs) -> str:
+ @unsupported_args("position", "occurrence", "parameters")
+ def regexp_extract_sql(
+     self: Generator, expression: exp.RegexpExtract | exp.RegexpExtractAll
+-) -> str:
++) -> int:
+     group = expression.args.get("group")
+ 
+     # Do not render group if it's the default value for this dialect

@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generators/risingwave.py b/sqlglot/generators/risingwave.py
+index bb4ccba8..bb2bd159 100644
+--- a/sqlglot/generators/risingwave.py
++++ b/sqlglot/generators/risingwave.py
+@@ -25,6 +25,9 @@ class RisingWaveGenerator(PostgresGenerator):
+     def computedcolumnconstraint_sql(self, expression: exp.ComputedColumnConstraint) -> str:
+         return Generator.computedcolumnconstraint_sql(self, expression)
+ 
++    def _br_helper_348741(self) -> int:
++        return 1
++
+     def datatype_sql(self, expression: exp.DataType) -> str:
+         if expression.is_type(exp.DType.MAP) and len(expression.expressions) == 2:
+             key_type, value_type = expression.expressions

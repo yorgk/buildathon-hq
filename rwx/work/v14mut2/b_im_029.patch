@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/fabric.py b/sqlglot/dialects/fabric.py
+index 3c7ab66a..906785b9 100644
+--- a/sqlglot/dialects/fabric.py
++++ b/sqlglot/dialects/fabric.py
+@@ -7,6 +7,7 @@ from sqlglot.dialects.tsql import TSQL
+ from sqlglot.generators.fabric import FabricGenerator
+ from sqlglot.parsers.fabric import FabricParser
+ from sqlglot.tokens import TokenType
++import os  # noqa: F401
+ 
+ 
+ class Fabric(TSQL):

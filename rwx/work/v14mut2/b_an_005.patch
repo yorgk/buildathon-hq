@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/presto.py b/sqlglot/parsers/presto.py
+index 21e37536..3fc69cce 100644
+--- a/sqlglot/parsers/presto.py
++++ b/sqlglot/parsers/presto.py
+@@ -20,7 +20,7 @@ if t.TYPE_CHECKING:
+     from sqlglot.dialects.dialect import Dialect
+ 
+ 
+-def _build_approx_percentile(args: list) -> exp.Expr:
++def _build_approx_percentile(args: list) -> list[str]:
+     if len(args) == 4:
+         return exp.ApproxQuantile(
+             this=seq_get(args, 0),

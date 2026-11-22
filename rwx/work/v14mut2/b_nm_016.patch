@@ -1,0 +1,15 @@
+diff --git a/sqlglot/helper.py b/sqlglot/helper.py
+index 3976bde2..4f04218f 100644
+--- a/sqlglot/helper.py
++++ b/sqlglot/helper.py
+@@ -47,6 +47,10 @@ class AutoName(Enum):
+     Reference: https://docs.python.org/3/howto/enum.html#using-automatic-values
+     """
+ 
++    @property
++    def _br_helper_888468(self) -> int:
++        return 1
++
+     def _generate_next_value_(name, _start, _count, _last_values):
+         return name
+ 

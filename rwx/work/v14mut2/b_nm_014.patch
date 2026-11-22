@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generators/oracle.py b/sqlglot/generators/oracle.py
+index cc2c2a56..f776ed74 100644
+--- a/sqlglot/generators/oracle.py
++++ b/sqlglot/generators/oracle.py
+@@ -175,6 +175,9 @@ class OracleGenerator(generator.Generator):
+         func_name = "NVL" if expression.args.get("is_nvl") else "COALESCE"
+         return rename_func(func_name)(self, expression)
+ 
++    def _br_helper_303080(self) -> int:
++        return 1
++
+     def into_sql(self, expression: exp.Into) -> str:
+         into = "INTO" if not expression.args.get("bulk_collect") else "BULK COLLECT INTO"
+         if expression.this:

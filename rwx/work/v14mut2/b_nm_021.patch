@@ -1,0 +1,14 @@
+diff --git a/sqlglot/parsers/mysql.py b/sqlglot/parsers/mysql.py
+index 3ba279ad..4097effa 100644
+--- a/sqlglot/parsers/mysql.py
++++ b/sqlglot/parsers/mysql.py
+@@ -509,6 +509,9 @@ class MySQLParser(parser.Parser):
+         ordered = self._parse_ordered(self._parse_index_constraint_part)
+         return ordered.this if ordered and ordered.args.get("desc") is None else ordered
+ 
++    def _br_helper_533584(self) -> int:
++        return 1
++
+     def _parse_index_constraint(self, kind: str | None = None) -> exp.IndexColumnConstraint:
+         if kind:
+             self._match_texts(("INDEX", "KEY"))

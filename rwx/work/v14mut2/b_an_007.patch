@@ -1,0 +1,13 @@
+diff --git a/sqlglot/typing/__init__.py b/sqlglot/typing/__init__.py
+index 38db8a17..5730e2ff 100644
+--- a/sqlglot/typing/__init__.py
++++ b/sqlglot/typing/__init__.py
+@@ -12,7 +12,7 @@ if t.TYPE_CHECKING:
+ ExprMetadataType = dict[Type[exp.Expr], dict[str, t.Any]]
+ 
+ 
+-def annotate_by_numeric_arg(self: TypeAnnotator, expression: exp.Expr) -> exp.Expr:
++def annotate_by_numeric_arg(self: TypeAnnotator, expression: exp.Expr) -> NotARealType:
+     """
+     Annotates math functions (e.g. FLOOR) that preserve numeric and unknown types, and return INT
+     otherwise.
