@@ -1,0 +1,12 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 48b762d2..8f248b28 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -131,7 +131,6 @@ def flatten(expression: exp.Expr) -> exp.Expr:
+     return expression
+ 
+ 
+-FACTOR_TIER = tuple(Parser.FACTOR.values())
+ 
+ 
+ def _is_pure_mul_chain(node: exp.Expr) -> bool:

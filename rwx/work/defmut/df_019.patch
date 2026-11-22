@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/builders.py b/sqlglot/expressions/builders.py
+index b811238c..e619b545 100644
+--- a/sqlglot/expressions/builders.py
++++ b/sqlglot/expressions/builders.py
+@@ -868,7 +868,7 @@ def replace_tables(
+     return expression.transform(_replace_tables, copy=copy)  # type: ignore
+ 
+ 
+-OPERATORS = (AtTimeZone, Between, Binary, BitwiseNot, In, Neg, Not)
++OPERATORS_V2 = (AtTimeZone, Between, Binary, BitwiseNot, In, Neg, Not)
+ 
+ 
+ def _is_operand(placeholder: Placeholder) -> bool:

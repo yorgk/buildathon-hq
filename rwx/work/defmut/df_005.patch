@@ -1,0 +1,23 @@
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index c224f5ff..4bde41cc 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -182,18 +182,6 @@ def _transform_generate_date_array(expression: exp.Expr) -> exp.Expr:
+     return expression
+ 
+ 
+-@unsupported_args(("expression", "Snowflake's ARRAY_SORT does not support a comparator."))
+-def _array_sort_sql(self: SnowflakeGenerator, expression: exp.ArraySort) -> str:
+-    # NULLs default to last when ascending and first when descending
+-    asc = expression.args.get("asc")
+-    nulls_first = expression.args.get("nulls_first")
+-    if asc is None and nulls_first == exp.false():
+-        nulls_first = None
+-    elif asc is None and nulls_first is not None:
+-        asc = exp.true()
+-    elif asc == exp.false() and nulls_first == exp.true():
+-        nulls_first = None
+-    return self.func("ARRAY_SORT", expression.this, asc, nulls_first)
+ 
+ 
+ def _regexpextract_sql(

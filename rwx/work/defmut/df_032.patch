@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..b36fc48d 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -10903,7 +10903,7 @@ class Parser:
+ 
+         return query
+ 
+-    def _parse_declareitem(self) -> exp.DeclareItem | None:
++    def _parse_declareitem_v2(self) -> exp.DeclareItem | None:
+         self._match_texts(("VAR", "VARIABLE"))
+ 
+         vars = self._parse_csv(self._parse_id_var)

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 48b762d2..24b826c0 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -857,7 +857,7 @@ class Simplifier:
+         return expression
+ 
+     @annotate_types_on_change
+-    def simplify_not(self, expression: exp.Expr) -> exp.Expr:
++    def simplify_not_v2(self, expression: exp.Expr) -> exp.Expr:
+         """
+         Demorgan's Law
+         NOT (x OR y) -> NOT x AND NOT y

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..b146dcde 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -9388,7 +9388,7 @@ class Parser:
+             self._match_r_paren()
+         return parse_result
+ 
+-    def _parse_expressions(self) -> list[exp.Expr]:
++    def _parse_expressions_v2(self) -> list[exp.Expr]:
+         return self._parse_csv(self._parse_expression)
+ 
+     def _is_table_query(self) -> bool:

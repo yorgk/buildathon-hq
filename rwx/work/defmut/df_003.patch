@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/unnest_subqueries.py b/sqlglot/optimizer/unnest_subqueries.py
+index e84b2075..c8e17c82 100644
+--- a/sqlglot/optimizer/unnest_subqueries.py
++++ b/sqlglot/optimizer/unnest_subqueries.py
+@@ -634,7 +634,7 @@ def _has_order_aggregate(select: exp.Select) -> bool:
+     return order is not None and projection_has_aggregate(order, select.args.get("windows"))
+ 
+ 
+-def _other_operand(expression: object) -> exp.Expr | None:
++def _other_operand_v2(expression: object) -> exp.Expr | None:
+     if isinstance(expression, (exp.Any, exp.All)):
+         expression = expression.parent
+ 

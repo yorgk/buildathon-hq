@@ -1,0 +1,32 @@
+diff --git a/sqlglot/optimizer/scope.py b/sqlglot/optimizer/scope.py
+index 0d2c8fa4..ad3ceeb2 100644
+--- a/sqlglot/optimizer/scope.py
++++ b/sqlglot/optimizer/scope.py
+@@ -467,27 +467,6 @@ class Scope:
+             self._selected_sources = result
+         return self._selected_sources
+ 
+-    @property
+-    def references(self) -> list[tuple[str, exp.Selectable]]:
+-        if self._references is None:
+-            self._ensure_collected()
+-            self._references = []
+-
+-            # Sources are kept in walk order, which star expansion relies on
+-            for expression in self._ordered_sources:
+-                if isinstance(expression, exp.Table):
+-                    self._references.append((expression.alias_or_name, expression))
+-                else:
+-                    self._references.append(
+-                        (
+-                            _get_source_alias(expression),
+-                            (
+-                                expression if expression.args.get("pivots") else expression.unnest()
+-                            ).assert_is(exp.Selectable),
+-                        )
+-                    )
+-
+-        return self._references
+ 
+     @property
+     def external_columns(self) -> list[exp.Column]:

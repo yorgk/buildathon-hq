@@ -1,0 +1,13 @@
+diff --git a/sqlglot/serde.py b/sqlglot/serde.py
+index 4c6afe4f..a0e39551 100644
+--- a/sqlglot/serde.py
++++ b/sqlglot/serde.py
+@@ -15,7 +15,7 @@ IS_ARRAY = "a"
+ CLASS = "c"
+ TYPE = "t"
+ COMMENTS = "o"
+-META = "m"
++META_V2 = "m"
+ VALUE = "v"
+ DATA_TYPE = "DataType.Type"
+ 

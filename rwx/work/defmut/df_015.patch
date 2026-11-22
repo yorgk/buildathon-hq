@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..bfdba30a 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -42,7 +42,6 @@ OPTIONS_TYPE = dict[str, Sequence[t.Union[Sequence[str], str]]]
+ 
+ # Excludes bare strings, which are also collections of strings, so that a single keyword
+ # can't accidentally be matched with substring semantics (e.g. _match_texts("FOO"))
+-TEXTS_TYPE = t.Union[tuple[str, ...], list[str], t.AbstractSet[str], t.Mapping[str, t.Any]]
+ 
+ # Used to detect alphabetical characters and +/- in timestamp literals
+ TIME_ZONE_RE: Pattern[str] = re.compile(r":.*?[a-zA-Z\+\-]")

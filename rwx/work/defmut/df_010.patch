@@ -1,0 +1,25 @@
+diff --git a/sqlglot/optimizer/merge_subqueries.py b/sqlglot/optimizer/merge_subqueries.py
+index a3ecb08b..9885ca3d 100644
+--- a/sqlglot/optimizer/merge_subqueries.py
++++ b/sqlglot/optimizer/merge_subqueries.py
+@@ -821,20 +821,3 @@ def _merge_hints(outer_scope: Scope, inner_scope: Scope) -> None:
+         outer_scope.expression.set("hint", inner_scope_hint)
+ 
+ 
+-def _pop_cte(inner_scope: Scope) -> None:
+-    """
+-    Remove CTE from the AST.
+-
+-    Args:
+-        inner_scope (sqlglot.optimizer.scope.Scope)
+-    """
+-    cte = inner_scope.expression.parent
+-    if not cte:
+-        return
+-    with_ = cte.parent
+-    if not with_:
+-        return
+-    if len(with_.expressions) == 1:
+-        with_.pop()
+-    else:
+-        cte.pop()

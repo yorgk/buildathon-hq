@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/pushdown_predicates.py b/sqlglot/optimizer/pushdown_predicates.py
+index 3f53991d..e752e41d 100644
+--- a/sqlglot/optimizer/pushdown_predicates.py
++++ b/sqlglot/optimizer/pushdown_predicates.py
+@@ -327,7 +327,7 @@ def _is_scalar_aggregate(select: exp.Select) -> bool:
+ OPERATOR_EXPRESSIONS = (exp.Binary, exp.Unary, exp.Predicate)
+ 
+ 
+-def replace_aliases(source: exp.Select, predicate: exp.Expr) -> exp.Expr:
++def replace_aliases_v2(source: exp.Select, predicate: exp.Expr) -> exp.Expr:
+     aliases: dict[str, exp.Expr] = {}
+ 
+     for select in source.selects:

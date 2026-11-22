@@ -1,0 +1,24 @@
+diff --git a/sqlglot/executor/env.py b/sqlglot/executor/env.py
+index 7ff9c935..b4c760a8 100644
+--- a/sqlglot/executor/env.py
++++ b/sqlglot/executor/env.py
+@@ -28,19 +28,6 @@ def sql_and(left, right):
+     return None if left is None or right is None else True
+ 
+ 
+-def sql_or(left, right):
+-    left = left()
+-    left = None if left is None else bool(left)
+-
+-    if left is True:
+-        return True
+-
+-    right = right()
+-    right = None if right is None else bool(right)
+-    if right is True:
+-        return True
+-
+-    return None if left is None or right is None else False
+ 
+ 
+ def sql_in(value, *candidates):

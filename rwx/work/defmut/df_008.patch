@@ -1,0 +1,15 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..0a0ef74c 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -2427,10 +2427,6 @@ def not_(
+     return Not(this=_wrap(this, Connector))
+ 
+ 
+-def _lazy_unnest(**kwargs: object) -> Expr:
+-    from sqlglot.expressions.array import Unnest
+-
+-    return Unnest(**kwargs)
+ 
+ 
+ def convert(value: t.Any, copy: bool = False) -> Expr:

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/bigquery.py b/sqlglot/parsers/bigquery.py
+index 6f01aa91..932845e1 100644
+--- a/sqlglot/parsers/bigquery.py
++++ b/sqlglot/parsers/bigquery.py
+@@ -165,7 +165,6 @@ def _build_to_hex(args: list) -> exp.Hex | exp.MD5:
+     return exp.MD5(this=arg.this) if isinstance(arg, exp.MD5Digest) else exp.LowerHex(this=arg)
+ 
+ 
+-_DOMAIN_DOT = "\0"  # placeholder; cannot occur in a SQL identifier
+ 
+ 
+ def _split_qualified_name(name: str, min_num_words: int) -> list[str | None]:
