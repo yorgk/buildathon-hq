@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/functions.py b/sqlglot/expressions/functions.py
+index 8607ab2e..6a43e4c7 100644
+--- a/sqlglot/expressions/functions.py
++++ b/sqlglot/expressions/functions.py
+@@ -149,7 +149,7 @@ class Least(Expression, Func):
+     is_var_len_args = True
+ 
+ 
+-class Nullif(Expression, Func):
++class NullifRenamed(Expression, Func):
+     arg_types = {"this": True, "expression": True}
+ 
+ 

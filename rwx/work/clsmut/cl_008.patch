@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/math.py b/sqlglot/expressions/math.py
+index 0c60cfcf..477c4f3c 100644
+--- a/sqlglot/expressions/math.py
++++ b/sqlglot/expressions/math.py
+@@ -60,8 +60,6 @@ class Csch(Expression, Func):
+     pass
+ 
+ 
+-class Degrees(Expression, Func):
+-    pass
+ 
+ 
+ class Radians(Expression, Func):

@@ -1,0 +1,23 @@
+diff --git a/sqlglot/_typing.py b/sqlglot/_typing.py
+index eb8d9e82..afe4f4bb 100644
+--- a/sqlglot/_typing.py
++++ b/sqlglot/_typing.py
+@@ -45,18 +45,6 @@ class ParserArgs(ParserNoDialectArgs, _DialectArg, total=False):
+     pass
+ 
+ 
+-class GeneratorNoDialectArgs(t.TypedDict, total=False):
+-    pretty: bool | int | None
+-    identify: str | bool
+-    normalize: bool
+-    pad: int
+-    indent: int
+-    normalize_functions: str | bool | None
+-    unsupported_level: ErrorLevel
+-    max_unsupported: int
+-    leading_comma: bool
+-    max_text_width: int
+-    comments: bool
+ 
+ 
+ class GeneratorArgs(GeneratorNoDialectArgs, _DialectArg, total=False):

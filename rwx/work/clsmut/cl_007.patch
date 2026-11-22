@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/temporal.py b/sqlglot/expressions/temporal.py
+index 7418c0e5..5e677ace 100644
+--- a/sqlglot/expressions/temporal.py
++++ b/sqlglot/expressions/temporal.py
+@@ -274,8 +274,6 @@ class ToDays(Expression, Func):
+     pass
+ 
+ 
+-class Week(Expression, Func):
+-    arg_types = {"this": True, "mode": False}
+ 
+ 
+ class WeekOfYear(Expression, Func):

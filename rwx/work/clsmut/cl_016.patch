@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/functions.py b/sqlglot/expressions/functions.py
+index 8607ab2e..b5470b8a 100644
+--- a/sqlglot/expressions/functions.py
++++ b/sqlglot/expressions/functions.py
+@@ -310,8 +310,6 @@ class CurrentUser(Expression, Func):
+     arg_types = {"this": False}
+ 
+ 
+-class CurrentUserId(Expression, Func):
+-    arg_types = {}
+ 
+ 
+ class CurrentVersion(Expression, Func):
