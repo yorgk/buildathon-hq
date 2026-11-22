@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_redshift.py::TestRedshift::test_create_table_like", "tests/dialects/test_redshift.py::TestRedshift::test_identity"], "collerr": [], "exit": 1, "ntests": -1}
