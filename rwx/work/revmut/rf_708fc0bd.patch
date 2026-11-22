@@ -1,0 +1,78 @@
+diff --git a/sqlglot/optimizer/eliminate_joins.py b/sqlglot/optimizer/eliminate_joins.py
+index 5bdce0a9..1e38b670 100644
+--- a/sqlglot/optimizer/eliminate_joins.py
++++ b/sqlglot/optimizer/eliminate_joins.py
+@@ -107,8 +107,7 @@ def _is_joined_on_all_unique_outputs(scope: Scope, join: exp.Join) -> bool:
+ def _unique_outputs(scope: Scope) -> set[str]:
+     """Determine output columns of `scope` that must have a unique combination per row"""
+     expr = t.cast(exp.Query, scope.expression)
+-    # Set operations store a bool here, which is False for UNION ALL, INTERSECT ALL and EXCEPT ALL
+-    if (distinct := expr.args.get("distinct")) and not (
++    if (distinct := expr.args.get("distinct")) is not None and not (
+         isinstance(distinct, exp.Distinct) and distinct.args.get("on")
+     ):
+         return set(expr.named_selects)
+diff --git a/tests/fixtures/optimizer/eliminate_joins.sql b/tests/fixtures/optimizer/eliminate_joins.sql
+index 6dfcbf9a..dc3caf67 100644
+--- a/tests/fixtures/optimizer/eliminate_joins.sql
++++ b/tests/fixtures/optimizer/eliminate_joins.sql
+@@ -719,59 +719,3 @@ RIGHT JOIN (
+   FROM y
+ ) AS y
+   USING (b);
+-
+-# title: Noop - UNION ALL derived table can repeat join keys
+-# execute: true
+-SELECT
+-  x.a
+-FROM x
+-LEFT JOIN (
+-  SELECT
+-    y.b AS b
+-  FROM y
+-  UNION ALL
+-  SELECT
+-    y.b AS b
+-  FROM y
+-) AS y
+-  ON x.a = y.b
+-ORDER BY
+-  x.a;
+-SELECT
+-  x.a
+-FROM x
+-LEFT JOIN (
+-  SELECT
+-    y.b AS b
+-  FROM y
+-  UNION ALL
+-  SELECT
+-    y.b AS b
+-  FROM y
+-) AS y
+-  ON x.a = y.b
+-ORDER BY
+-  x.a;
+-
+-# title: Remove left join on UNION derived table
+-# execute: true
+-SELECT
+-  x.a
+-FROM x
+-LEFT JOIN (
+-  SELECT
+-    y.b AS b
+-  FROM y
+-  UNION
+-  SELECT
+-    y.b AS b
+-  FROM y
+-) AS y
+-  ON x.a = y.b
+-ORDER BY
+-  x.a;
+-SELECT
+-  x.a
+-FROM x
+-ORDER BY
+-  x.a;

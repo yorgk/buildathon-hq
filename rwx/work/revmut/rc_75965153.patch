@@ -1,0 +1,77 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..43efc0e3 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -2101,13 +2101,7 @@ class Generator:
+         return f"{this} FILTER({where})"
+ 
+     def per_sql(self, expression: exp.Per) -> str:
+-        keys = ", ".join(
+-            f"{self.sql(key, 'this')} {self.sql(key, 'with_fill')}"
+-            if isinstance(key, exp.Ordered) and key.args.get("with_fill")
+-            else self.sql(key)
+-            for key in expression.expressions
+-        )
+-        return f"{self.sql(expression, 'this')} PER ({keys})"
++        return f"{self.sql(expression, 'this')} PER ({self.expressions(expression, flat=True)})"
+ 
+     def hint_sql(self, expression: exp.Hint) -> str:
+         if not self.QUERY_HINTS:
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..2ba67ea8 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -5966,22 +5966,20 @@ class Parser:
+         ):
+             nulls_first = True
+ 
+-        return self.expression(
+-            exp.Ordered(
+-                this=this, desc=desc, nulls_first=nulls_first, with_fill=self._parse_with_fill()
++        if self._match_text_seq("WITH", "FILL"):
++            with_fill = self.expression(
++                exp.WithFill(
++                    from_=self._match(TokenType.FROM) and self._parse_bitwise(),
++                    to=self._match_text_seq("TO") and self._parse_bitwise(),
++                    step=self._match_text_seq("STEP") and self._parse_bitwise(),
++                    interpolate=self._parse_interpolate(),
++                )
+             )
+-        )
++        else:
++            with_fill = None
+ 
+-    def _parse_with_fill(self) -> exp.WithFill | None:
+-        if not self._match_text_seq("WITH", "FILL"):
+-            return None
+         return self.expression(
+-            exp.WithFill(
+-                from_=self._match(TokenType.FROM) and self._parse_bitwise(),
+-                to=self._match_text_seq("TO") and self._parse_bitwise(),
+-                step=self._match_text_seq("STEP") and self._parse_bitwise(),
+-                interpolate=self._parse_interpolate(),
+-            )
++            exp.Ordered(this=this, desc=desc, nulls_first=nulls_first, with_fill=with_fill)
+         )
+ 
+     def _parse_limit_options(self) -> exp.LimitOptions | None:
+@@ -9056,18 +9054,11 @@ class Parser:
+     def _parse_per(self, this: exp.Expr | None) -> exp.Expr | None:
+         if self._next.token_type == TokenType.L_PAREN and self._match_text_seq("PER"):
+             return self.expression(
+-                exp.Per(this=this, expressions=self._parse_wrapped_csv(self._parse_per_key))
++                exp.Per(this=this, expressions=self._parse_wrapped_csv(self._parse_disjunction))
+             )
+ 
+         return this
+ 
+-    def _parse_per_key(self) -> exp.Expr | None:
+-        this = self._parse_disjunction()
+-        with_fill = self._parse_with_fill() if this else None
+-        if with_fill is None:
+-            return this
+-        return self.expression(exp.Ordered(this=this, nulls_first=False, with_fill=with_fill))
+-
+     def _parse_window(self, this: exp.Expr | None, alias: bool = False) -> exp.Expr | None:
+         func = this
+         comments = func.comments if isinstance(func, exp.Expr) else None

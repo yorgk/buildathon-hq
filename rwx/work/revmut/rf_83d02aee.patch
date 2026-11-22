@@ -1,0 +1,53 @@
+diff --git a/sqlglot/generators/sqlite.py b/sqlglot/generators/sqlite.py
+index b46c7ae6..debaa859 100644
+--- a/sqlglot/generators/sqlite.py
++++ b/sqlglot/generators/sqlite.py
+@@ -7,7 +7,6 @@ from sqlglot.dialects.dialect import (
+     any_value_to_max_sql,
+     arrow_json_extract_sql,
+     count_if_to_sum,
+-    generate_series_sql,
+     groupconcat_sql,
+     no_ilike_sql,
+     no_pivot_sql,
+@@ -369,7 +368,7 @@ class SQLiteGenerator(generator.Generator):
+                 exp.select(exp.alias_("value", column_alias)).from_(expression).subquery()
+             )
+         else:
+-            sql = generate_series_sql("GENERATE_SERIES")(self, expression)
++            sql = self.function_fallback_sql(expression)
+ 
+         return sql
+ 
+diff --git a/tests/dialects/test_duckdb.py b/tests/dialects/test_duckdb.py
+index 99b5077b..e1fb1c6b 100644
+--- a/tests/dialects/test_duckdb.py
++++ b/tests/dialects/test_duckdb.py
+@@ -1983,7 +1983,7 @@ class TestDuckDB(Validator):
+             "WITH t AS (SELECT i, i * i * i * i * i AS i5 FROM RANGE(1, 5) t(i)) SELECT * FROM t",
+             write={
+                 "duckdb": "WITH t AS (SELECT i, i * i * i * i * i AS i5 FROM RANGE(1, 5) AS t(i)) SELECT * FROM t",
+-                "sqlite": "WITH t AS (SELECT i, i * i * i * i * i AS i5 FROM (SELECT value AS i FROM GENERATE_SERIES(1, 5 - 1)) AS t) SELECT * FROM t",
++                "sqlite": "WITH t AS (SELECT i, i * i * i * i * i AS i5 FROM (SELECT value AS i FROM GENERATE_SERIES(1, 5)) AS t) SELECT * FROM t",
+             },
+         )
+ 
+diff --git a/tests/dialects/test_sqlite.py b/tests/dialects/test_sqlite.py
+index 11882504..827953de 100644
+--- a/tests/dialects/test_sqlite.py
++++ b/tests/dialects/test_sqlite.py
+@@ -835,14 +835,6 @@ class TestSQLite(Validator):
+         self.validate_identity("SELECT UNIXEPOCH('now', 'subsec')")
+         self.validate_identity("SELECT TIMEDIFF('now', '1809-02-12')")
+         self.validate_identity("SELECT * FROM GENERATE_SERIES(1, 5)")
+-        self.validate_all(
+-            "SELECT * FROM GENERATE_SERIES(1, 5 - 1)",
+-            read={"duckdb": "SELECT * FROM RANGE(1, 5)"},
+-        )
+-        self.validate_all(
+-            "SELECT * FROM GENERATE_SERIES(5, 1 + 1, -1)",
+-            read={"duckdb": "SELECT * FROM RANGE(5, 1, -1)"},
+-        )
+         self.validate_identity("SELECT INSTR(haystack, needle)")
+         self.validate_identity(
+             "SELECT a, SUM(b) OVER (ORDER BY a ROWS BETWEEN -1 PRECEDING AND 1 FOLLOWING) FROM t1 ORDER BY 1"

@@ -1,0 +1,116 @@
+diff --git a/sqlglot/generators/clickhouse.py b/sqlglot/generators/clickhouse.py
+index e4335f01..09acf898 100644
+--- a/sqlglot/generators/clickhouse.py
++++ b/sqlglot/generators/clickhouse.py
+@@ -385,9 +385,9 @@ class ClickHouseGenerator(generator.Generator):
+         exp.Xor: lambda self, e: self.func("xor", e.this, e.expression),
+         exp.MD5Digest: rename_func("MD5"),
+         exp.MD5: lambda self, e: self.func("LOWER", self.func("HEX", self.func("MD5", e.this))),
+-        exp.SHA: lambda self, e: self.func("LOWER", self.func("HEX", self.func("SHA1", e.this))),
++        exp.SHA: rename_func("SHA1"),
+         exp.SHA1Digest: rename_func("SHA1"),
+-        exp.SHA2: lambda self, e: self.func("LOWER", self.func("HEX", sha256_sql(self, e))),
++        exp.SHA2: sha256_sql,
+         exp.SHA2Digest: sha2_digest_sql,
+         exp.Split: lambda self, e: self.func(
+             "splitByString", e.args.get("expression"), e.this, e.args.get("limit")
+diff --git a/sqlglot/generators/spark2.py b/sqlglot/generators/spark2.py
+index 1871ca77..2c0a375d 100644
+--- a/sqlglot/generators/spark2.py
++++ b/sqlglot/generators/spark2.py
+@@ -212,12 +212,8 @@ class Spark2Generator(HiveGenerator):
+                     transforms.any_to_exists,
+                 ]
+             ),
+-            exp.SHA1Digest: lambda self, e: self.func("UNHEX", self.func("SHA", e.this)),
+-            exp.SHA2: lambda self, e: self.func(
+-                "SHA2", e.this, e.args.get("length") or exp.Literal.number(256)
+-            ),
+             exp.SHA2Digest: lambda self, e: self.func(
+-                "UNHEX", self.func("SHA2", e.this, e.args.get("length") or exp.Literal.number(256))
++                "SHA2", e.this, e.args.get("length") or exp.Literal.number(256)
+             ),
+             exp.StrToDate: _str_to_date,
+             exp.StrToTime: lambda self, e: self.func("TO_TIMESTAMP", e.this, self.format_time(e)),
+diff --git a/sqlglot/generators/tsql.py b/sqlglot/generators/tsql.py
+index b905a0b3..9448195d 100644
+--- a/sqlglot/generators/tsql.py
++++ b/sqlglot/generators/tsql.py
+@@ -52,14 +52,6 @@ def _format_sql(self: TSQLGenerator, expression: exp.NumberToStr | exp.TimeToStr
+     return self.func("FORMAT", expression.this, fmt_sql, expression.args.get("culture"))
+ 
+ 
+-def _sha2_sql(self: TSQLGenerator, expression: exp.SHA2 | exp.SHA2Digest) -> str:
+-    return self.func(
+-        "HASHBYTES",
+-        exp.Literal.string(f"SHA2_{expression.args.get('length', 256)}"),
+-        expression.this,
+-    )
+-
+-
+ def _string_agg_sql(self: TSQLGenerator, expression: exp.GroupConcat) -> str:
+     this = expression.this
+     distinct = find_in_scope(expression, exp.Distinct)
+@@ -260,8 +252,9 @@ class TSQLGenerator(generator.Generator):
+         exp.Subquery: transforms.preprocess([qualify_derived_table_outputs]),
+         exp.SHA: lambda self, e: self.func("HASHBYTES", exp.Literal.string("SHA1"), e.this),
+         exp.SHA1Digest: lambda self, e: self.func("HASHBYTES", exp.Literal.string("SHA1"), e.this),
+-        exp.SHA2: _sha2_sql,
+-        exp.SHA2Digest: _sha2_sql,
++        exp.SHA2: lambda self, e: self.func(
++            "HASHBYTES", exp.Literal.string(f"SHA2_{e.args.get('length', 256)}"), e.this
++        ),
+         exp.TemporaryProperty: lambda self, e: "",
+         exp.TimeStrToTime: _timestrtotime_sql,
+         exp.TimeToStr: _format_sql,
+diff --git a/sqlglot/parsers/clickhouse.py b/sqlglot/parsers/clickhouse.py
+index 57d36b98..e7d2d975 100644
+--- a/sqlglot/parsers/clickhouse.py
++++ b/sqlglot/parsers/clickhouse.py
+@@ -352,13 +352,8 @@ class ClickHouseParser(parser.Parser):
+         "TOMONDAY": _build_timestamp_trunc("WEEK"),
+         "UNIQ": exp.ApproxDistinct.from_arg_list,
+         "MD5": exp.MD5Digest.from_arg_list,
+-        "SHA1": exp.SHA1Digest.from_arg_list,
+-        "SHA256": lambda args: exp.SHA2Digest(
+-            this=seq_get(args, 0), length=exp.Literal.number(256)
+-        ),
+-        "SHA512": lambda args: exp.SHA2Digest(
+-            this=seq_get(args, 0), length=exp.Literal.number(512)
+-        ),
++        "SHA256": lambda args: exp.SHA2(this=seq_get(args, 0), length=exp.Literal.number(256)),
++        "SHA512": lambda args: exp.SHA2(this=seq_get(args, 0), length=exp.Literal.number(512)),
+         "SPLITBYCHAR": _build_split_by_char,
+         "SPLITBYREGEXP": _build_split(exp.RegexpSplit),
+         "SPLITBYSTRING": _build_split(exp.Split),
+diff --git a/sqlglot/parsers/presto.py b/sqlglot/parsers/presto.py
+index 21e37536..21373ff4 100644
+--- a/sqlglot/parsers/presto.py
++++ b/sqlglot/parsers/presto.py
+@@ -177,7 +177,6 @@ class PrestoParser(parser.Parser):
+             this=seq_get(args, 0), charset=exp.Literal.string("utf-8")
+         ),
+         "MD5": exp.MD5Digest.from_arg_list,
+-        "SHA1": exp.SHA1Digest.from_arg_list,
+         "SHA256": lambda args: exp.SHA2Digest(
+             this=seq_get(args, 0), length=exp.Literal.number(256)
+         ),
+diff --git a/sqlglot/parsers/tsql.py b/sqlglot/parsers/tsql.py
+index 0900aca9..04bb681e 100644
+--- a/sqlglot/parsers/tsql.py
++++ b/sqlglot/parsers/tsql.py
+@@ -196,11 +196,11 @@ def _build_hashbytes(args: list) -> exp.Expr:
+         return exp.MD5(this=data)
+     if kind in ("SHA", "SHA1"):
+         args.pop(0)
+-        return exp.SHA1Digest(this=data)
++        return exp.SHA(this=data)
+     if kind == "SHA2_256":
+-        return exp.SHA2Digest(this=data, length=exp.Literal.number(256))
++        return exp.SHA2(this=data, length=exp.Literal.number(256))
+     if kind == "SHA2_512":
+-        return exp.SHA2Digest(this=data, length=exp.Literal.number(512))
++        return exp.SHA2(this=data, length=exp.Literal.number(512))
+ 
+     return exp.func("HASHBYTES", *args)
+ 

@@ -1,0 +1,47 @@
+diff --git a/sqlglot/expressions/string.py b/sqlglot/expressions/string.py
+index b5e1e20b..7e5d6b70 100644
+--- a/sqlglot/expressions/string.py
++++ b/sqlglot/expressions/string.py
+@@ -255,7 +255,7 @@ class Trim(Expression, Func):
+ 
+ 
+ class Unicode(Expression, Func):
+-    arg_types = {"this": True, "empty_is_zero": False, "empty_is_null": False}
++    arg_types = {"this": True, "empty_is_zero": False}
+ 
+ 
+ class Upper(Expression, Func):
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..48cdef73 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -2988,9 +2988,6 @@ class DuckDBGenerator(generator.Generator):
+         return self.func("JSON", arg)
+ 
+     def unicode_sql(self, expression: exp.Unicode) -> str:
+-        if expression.args.get("empty_is_null"):
+-            return self.func("NULLIF", self.func("UNICODE", expression.this), "-1")
+-
+         if expression.args.get("empty_is_zero"):
+             return self.sql(
+                 exp.case()
+diff --git a/sqlglot/parsers/sqlite.py b/sqlglot/parsers/sqlite.py
+index 7ce5673c..b34c3115 100644
+--- a/sqlglot/parsers/sqlite.py
++++ b/sqlglot/parsers/sqlite.py
+@@ -3,7 +3,6 @@ from __future__ import annotations
+ import typing as t
+ 
+ from sqlglot import exp, parser
+-from sqlglot.helper import seq_get
+ from sqlglot.parser import IsPredicatePrecedence, binary_range_parser
+ from sqlglot.tokens import Token, TokenType
+ 
+@@ -124,7 +123,6 @@ class SQLiteParser(parser.Parser):
+         "STRFTIME": _build_strftime,
+         "SQLITE_VERSION": exp.CurrentVersion.from_arg_list,
+         "TIME": lambda args: exp.Anonymous(this="TIME", expressions=args),
+-        "UNICODE": lambda args: exp.Unicode(this=seq_get(args, 0), empty_is_null=True),
+     }
+ 
+     FUNCTION_PARSERS = {

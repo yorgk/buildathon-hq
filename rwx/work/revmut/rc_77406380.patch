@@ -1,0 +1,17 @@
+diff --git a/sqlglot/schema.py b/sqlglot/schema.py
+index 0e8716a3..03b224ea 100644
+--- a/sqlglot/schema.py
++++ b/sqlglot/schema.py
+@@ -423,10 +423,8 @@ class MappingSchema(AbstractMappingSchema, Schema):
+ 
+         nested_set(self.mapping, tuple(reversed(parts)), normalized_column_mapping)
+         new_trie([parts], self.mapping_trie)
+-
+-        # A new table can change how partially-qualified names resolve (or make them ambiguous),
+-        # so any cached lookup may be stale, not just the one for this table's full path
+-        self._find_cache.clear()
++        self._find_cache.pop((normalized_table, True), None)
++        self._find_cache.pop((normalized_table, False), None)
+ 
+     def column_names(
+         self,

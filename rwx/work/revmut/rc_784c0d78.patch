@@ -1,0 +1,26 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index fed01b2c..06c70184 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -2511,7 +2511,7 @@ def weekstart_unit_to_str(
+ def unit_to_var(expression: exp.Expr, default: str = "DAY") -> exp.Expr | None:
+     unit = expression.args.get("unit")
+ 
+-    if unit and not isinstance(unit, exp.Literal):
++    if isinstance(unit, (exp.Var, exp.Placeholder, exp.WeekStart, exp.Column)):
+         return unit
+ 
+     value = unit.name if unit else default
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..559a4075 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -1077,7 +1077,7 @@ def _cast_to_bit(arg: exp.Expr) -> exp.Expr:
+     if not _is_binary(arg):
+         return arg
+ 
+-    if isinstance(arg, exp.HexString):
++    if isinstance(arg, exp.HexString) and not arg.args.get("is_character"):
+         arg = exp.Unhex(this=exp.Literal.string(arg.this))
+ 
+     return exp.cast(arg, exp.DType.BIT)

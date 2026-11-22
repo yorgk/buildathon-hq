@@ -1,0 +1,75 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..79a4e8f1 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -2310,8 +2310,7 @@ class AtIndex(Expression):
+ 
+ 
+ class AtTimeZone(Expression):
+-    # session_zone: a zoneless operand is read in the session time zone (e.g. Presto, Trino)
+-    arg_types = {"this": True, "zone": True, "session_zone": False}
++    arg_types = {"this": True, "zone": True}
+ 
+ 
+ class FromTimeZone(Expression):
+diff --git a/sqlglot/generators/bigquery.py b/sqlglot/generators/bigquery.py
+index bb1a4c1f..5b2c2f26 100644
+--- a/sqlglot/generators/bigquery.py
++++ b/sqlglot/generators/bigquery.py
+@@ -889,13 +889,9 @@ class BigQueryGenerator(generator.Generator):
+         # BigQuery allows CAST(.. AS {STRING|TIMESTAMP} [FORMAT <fmt> [AT TIME ZONE <tz>]]).
+         # Only the TIMESTAMP one should use the below conversion, when AT TIME ZONE is included.
+         if not isinstance(parent, exp.Cast) or not parent.to.is_type("text"):
+-            this = expression.this
+-            if expression.args.get("session_zone"):
+-                # DATETIME(<ts>, <zone>) only accepts a TIMESTAMP and BigQuery reads a DATETIME
+-                # cast to TIMESTAMP as UTC, so this assumes the source session time zone is UTC
+-                this = exp.cast(this, exp.DType.TIMESTAMPTZ)
+-
+-            return self.func("TIMESTAMP", self.func("DATETIME", this, expression.args.get("zone")))
++            return self.func(
++                "TIMESTAMP", self.func("DATETIME", expression.this, expression.args.get("zone"))
++            )
+ 
+         return super().attimezone_sql(expression)
+ 
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..41645ec0 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1992,9 +1992,6 @@ class Parser:
+     # Whether TIMESTAMP <literal> can produce a zone-aware timestamp
+     ZONE_AWARE_TIMESTAMP_CONSTRUCTOR: t.ClassVar = False
+ 
+-    # Whether a zoneless operand of AT TIME ZONE is read in the session time zone
+-    AT_TIME_ZONE_READS_SESSION_ZONE: t.ClassVar = False
+-
+     # Whether map literals support arbitrary expressions as keys.
+     # When True, allows complex keys like arrays or literals: {[1, 2]: 3}, {1: 2} (e.g. DuckDB).
+     # When False, keys are typically restricted to identifiers.
+@@ -7181,10 +7178,9 @@ class Parser:
+     def _parse_at_time_zone(self, this: exp.Expr | None) -> exp.Expr | None:
+         if not self._match_text_seq("AT", "TIME", "ZONE"):
+             return this
+-        at_time_zone = self.expression(exp.AtTimeZone(this=this, zone=self._parse_unary()))
+-        if self.AT_TIME_ZONE_READS_SESSION_ZONE:
+-            at_time_zone.set("session_zone", True)
+-        return self._parse_at_time_zone(at_time_zone)
++        return self._parse_at_time_zone(
++            self.expression(exp.AtTimeZone(this=this, zone=self._parse_unary()))
++        )
+ 
+     def _parse_atom(self) -> exp.Expr | None:
+         if (
+diff --git a/sqlglot/parsers/presto.py b/sqlglot/parsers/presto.py
+index 21e37536..b5f6ab13 100644
+--- a/sqlglot/parsers/presto.py
++++ b/sqlglot/parsers/presto.py
+@@ -99,7 +99,6 @@ class PrestoParser(parser.Parser):
+ 
+     VALUES_FOLLOWED_BY_PAREN = False
+     ZONE_AWARE_TIMESTAMP_CONSTRUCTOR = True
+-    AT_TIME_ZONE_READS_SESSION_ZONE = True
+ 
+     NO_PAREN_FUNCTIONS = {
+         **parser.Parser.NO_PAREN_FUNCTIONS,

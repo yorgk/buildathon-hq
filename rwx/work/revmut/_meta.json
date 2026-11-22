@@ -1,0 +1,728 @@
+{
+"rc_3721a79d": {
+"kind": "rc",
+"sub": [
+"fix(parser): preserve comments after dots in table names (#9"
+]
+},
+"rc_48871a3b": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): preserve character length across dialects (#918"
+]
+},
+"rc_2f73bdbc": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): preserve fractional seconds in strftime formats"
+]
+},
+"rc_f3251b8d": {
+"kind": "rc",
+"sub": [
+"revert: remove unannotated SQLite division handling"
+]
+},
+"rf_f3251b8d": {
+"kind": "rf",
+"sub": [
+"revert: remove unannotated SQLite division handling"
+]
+},
+"rc_0936dbe9": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): preserve scalar subqueries in predicates [CO"
+]
+},
+"rc_88972576": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): apply star REPLACE / RENAME to USING join co"
+]
+},
+"rc_b9688a13": {
+"kind": "rc",
+"sub": [
+"fix(duckdb): distinguish printf and brace formatting [CODEX]"
+]
+},
+"rc_1a6309ad": {
+"kind": "rc",
+"sub": [
+"refactor(databricks): inherit Optimize argument defaults"
+]
+},
+"rc_30e99f7b": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): preserve correlated column references when m"
+]
+},
+"rc_c521a7cc": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): respect join ordering during predicate pushd"
+]
+},
+"rc_0142578d": {
+"kind": "rc",
+"sub": [
+"fix(hive): map SSS to milliseconds in Hive/Spark time format"
+]
+},
+"rf_0142578d": {
+"kind": "rf",
+"sub": [
+"fix(hive): map SSS to milliseconds in Hive/Spark time format"
+]
+},
+"rc_2a2d341d": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): preserve empty UNICODE results in DuckDB (#9175"
+]
+},
+"rc_4d1409c3": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): use DATETIME for sub-day DATE_ADD/DATE_SUB unit"
+]
+},
+"rc_c86e6050": {
+"kind": "rc",
+"sub": [
+"feat(Databricks): Infer type for Databricks Date_TRUNC, SEQU"
+]
+},
+"rc_3ac233c5": {
+"kind": "rc",
+"sub": [
+"feat(presto): parse FORMAT_DATETIME Joda formats into TimeTo"
+]
+},
+"rc_80c71376": {
+"kind": "rc",
+"sub": [
+"feat(bigquery): infer POWER results from numeric operand typ"
+]
+},
+"rc_fe09eb5c": {
+"kind": "rc",
+"sub": [
+"fix(clickhouse)!: treat SHA1/SHA256/SHA512 as binary digests"
+]
+},
+"rf_fe09eb5c": {
+"kind": "rf",
+"sub": [
+"fix(clickhouse)!: treat SHA1/SHA256/SHA512 as binary digests"
+]
+},
+"rc_31599646": {
+"kind": "rc",
+"sub": [
+"fix(postgres): generate CARDINALITY for ArraySize without a "
+]
+},
+"rc_3194cf84": {
+"kind": "rc",
+"sub": [
+"fix(duckdb): honor binary POSITION start offsets [CODEX] (#9"
+]
+},
+"rc_b9c408ba": {
+"kind": "rc",
+"sub": [
+"chore(optimizer): drop redundant SAFE_TO_REPLACE_UNWRAPPED c"
+]
+},
+"rc_798a1d77": {
+"kind": "rc",
+"sub": [
+"fix(redshift): preserve date unit expressions"
+]
+},
+"rc_34ac3788": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): preserve NULL semantics when decorrelating I"
+]
+},
+"rc_2bb2dca4": {
+"kind": "rc",
+"sub": [
+"Oops"
+]
+},
+"rc_834f4946": {
+"kind": "rc",
+"sub": [
+"feat(teradata): parse XCV hexadecimal character literals [CO"
+]
+},
+"rf_834f4946": {
+"kind": "rf",
+"sub": [
+"feat(teradata): parse XCV hexadecimal character literals [CO"
+]
+},
+"rc_152f69da": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): retain conditional CROSS JOIN predicates [CO"
+]
+},
+"rc_8c0dcfe6": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): omit default separator for DISTINCT aggregates "
+]
+},
+"rc_fccb2380": {
+"kind": "rc",
+"sub": [
+"fix: stop walking into udtf for walk_in_scope  (#9099)"
+]
+},
+"rc_997b7cfe": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): preserve BETWEEN SYMMETRIC semantics [CODEX]"
+]
+},
+"rc_8802c5a7": {
+"kind": "rc",
+"sub": [
+"fix(generator): keep the lambda of Spark's EXISTS(array, lam"
+]
+},
+"rc_ae3d0139": {
+"kind": "rc",
+"sub": [
+"fix(bigquery): cast zoneless Presto/Trino AT TIME ZONE opera"
+]
+},
+"rc_e31d209e": {
+"kind": "rc",
+"sub": [
+"fix(bigquery): rewrite LIKE ... ESCAPE literal patterns to b"
+]
+},
+"rc_35916abf": {
+"kind": "rc",
+"sub": [
+"fix(clickhouse): preserve escaped time format specifiers"
+]
+},
+"rc_708fc0bd": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): keep LEFT JOINs onto UNION ALL derived table"
+]
+},
+"rf_708fc0bd": {
+"kind": "rf",
+"sub": [
+"fix(optimizer): keep LEFT JOINs onto UNION ALL derived table"
+]
+},
+"rc_d78ad66c": {
+"kind": "rc",
+"sub": [
+"fix(bigquery): stabilize INFORMATION_SCHEMA round trips [COD"
+]
+},
+"rc_df4496e4": {
+"kind": "rc",
+"sub": [
+"fix(duckdb): keep NULL and empty arrays for LATERAL VIEW OUT"
+]
+},
+"rc_b385119d": {
+"kind": "rc",
+"sub": [
+"fix: preserve property comments and refine SQLite JSON cast "
+]
+},
+"rc_361f8081": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): keep parentheses for reversed DATE_TRUNC com"
+]
+},
+"rf_361f8081": {
+"kind": "rf",
+"sub": [
+"fix(optimizer): keep parentheses for reversed DATE_TRUNC com"
+]
+},
+"rc_1a9c2d06": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): map JSON and JSONB casts to JSON function (#911"
+]
+},
+"rc_83d02aee": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): keep the exclusive end of RANGE in GENERATE_SER"
+]
+},
+"rf_83d02aee": {
+"kind": "rf",
+"sub": [
+"fix(sqlite): keep the exclusive end of RANGE in GENERATE_SER"
+]
+},
+"rc_ab10a79f": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): preserve parentheses under unary plus"
+]
+},
+"rf_ab10a79f": {
+"kind": "rf",
+"sub": [
+"fix(optimizer): preserve parentheses under unary plus"
+]
+},
+"rc_a97d8d63": {
+"kind": "rc",
+"sub": [
+"fix(parser): validate missing date arithmetic arguments"
+]
+},
+"rc_0f48d148": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): don't decorrelate EXISTS predicates that use"
+]
+},
+"rf_0f48d148": {
+"kind": "rf",
+"sub": [
+"fix(optimizer): don't decorrelate EXISTS predicates that use"
+]
+},
+"rc_913be7db": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): preserve unary plus affinity (#9126)"
+]
+},
+"rc_cf168659": {
+"kind": "rc",
+"sub": [
+"fix(tsql): coerce boolean casts in predicate positions [CODE"
+]
+},
+"rc_784c0d78": {
+"kind": "rc",
+"sub": [
+"fix(teradata): simplify XC literal handling (#9125)"
+]
+},
+"rc_3a25325d": {
+"kind": "rc",
+"sub": [
+"fix(clickhouse): raise ParseError for empty XOR calls [CODEX"
+]
+},
+"rc_b294f7fa": {
+"kind": "rc",
+"sub": [
+"fix(parser): keep comments inside multi-word keywords (#9004"
+]
+},
+"rc_b476d29f": {
+"kind": "rc",
+"sub": [
+"fix(sqlite): preserve quoted PRAGMA identifiers [CODEX] (#90"
+]
+},
+"rc_06d6bcc5": {
+"kind": "rc",
+"sub": [
+"fix(presto): mark the third SLICE argument as a length [CLAU"
+]
+},
+"rc_036030a4": {
+"kind": "rc",
+"sub": [
+"fix(generator): preserve original variance function names"
+]
+},
+"rc_19651830": {
+"kind": "rc",
+"sub": [
+"fix(generator): add ORDER BY to window functions that requir"
+]
+},
+"rc_38437a3b": {
+"kind": "rc",
+"sub": [
+"fix(clickhouse): preserve logical aggregate null and numeric"
+]
+},
+"rf_38437a3b": {
+"kind": "rf",
+"sub": [
+"fix(clickhouse): preserve logical aggregate null and numeric"
+]
+},
+"rc_968314ba": {
+"kind": "rc",
+"sub": [
+"fix(redshift): infer AT TIME ZONE types for DATE and TIMETZ "
+]
+},
+"rc_91c120c0": {
+"kind": "rc",
+"sub": [
+"fix(postgres): preserve date and interval arithmetic result "
+]
+},
+"rc_4c0e538f": {
+"kind": "rc",
+"sub": [
+"fix(oracle): eliminate SEMI/ANTI joins, map VAR_POP and APPR"
+]
+},
+"rc_f3dcc52c": {
+"kind": "rc",
+"sub": [
+"cleanup"
+]
+},
+"rc_3c55eacc": {
+"kind": "rc",
+"sub": [
+"fix(duckdb): preserve timestamp difference overload semantic"
+]
+},
+"rc_c226be91": {
+"kind": "rc",
+"sub": [
+"feat(Bigquery): Add fix for BQ Extract DATETIME type (#9048)"
+]
+},
+"rc_f7e901a6": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): preserve single-row joins with USING, NATURA"
+]
+},
+"rc_0d2f459b": {
+"kind": "rc",
+"sub": [
+"fix(parser): parse qualified file format names in COPY INTO "
+]
+},
+"rf_0d2f459b": {
+"kind": "rf",
+"sub": [
+"fix(parser): parse qualified file format names in COPY INTO "
+]
+},
+"rc_0f950e86": {
+"kind": "rc",
+"sub": [
+"fix(teradata): generate native DAYOFWEEK [CODEX] (#9064)"
+]
+},
+"rc_61f63f02": {
+"kind": "rc",
+"sub": [
+"fix(teradata): recognize CURTIME alias [CODEX] (#9059)"
+]
+},
+"rc_e7e7f6c4": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): preserve semi and anti join aliases in ON cl"
+]
+},
+"rc_0cac0071": {
+"kind": "rc",
+"sub": [
+"fix(teradata): omit empty parentheses from CURRENT_TIME [COD"
+]
+},
+"rc_f7fe08ce": {
+"kind": "rc",
+"sub": [
+"annotation for redshift STRTOL and TO_HEX (#9049)"
+]
+},
+"rc_1b1ce5f0": {
+"kind": "rc",
+"sub": [
+"added distinct and except to EXPRESSION_METADATA (#9046)"
+]
+},
+"rc_7dbf610a": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): prevent predicate pushdown through DISTINCT "
+]
+},
+"rc_3f22a0ee": {
+"kind": "rc",
+"sub": [
+"fix(postgres): preserve generate_series step semantics [CODE"
+]
+},
+"rc_5c473b24": {
+"kind": "rc",
+"sub": [
+"fix(teradata): preserve BYTEINT type identity [CODEX] (#9030"
+]
+},
+"rc_c7be595d": {
+"kind": "rc",
+"sub": [
+"fix: preserve Snowflake ASOF join semantics when transpiling"
+]
+},
+"rc_3463d9ec": {
+"kind": "rc",
+"sub": [
+"fix(postgres): parse CONVERT as charset conversion (#9024)"
+]
+},
+"rc_c111d0e8": {
+"kind": "rc",
+"sub": [
+"fix(databricks): preserve UNNEST join semantics (#9025)"
+]
+},
+"rc_8e9f43a9": {
+"kind": "rc",
+"sub": [
+"fix(postgres): avoid duplicate function parameter modes (#90"
+]
+},
+"rc_fc7ef77f": {
+"kind": "rc",
+"sub": [
+"fix tests, simplify guard"
+]
+},
+"rc_28a6e3af": {
+"kind": "rc",
+"sub": [
+"infer correct pivot column name for DATE value (#9007)"
+]
+},
+"rc_6332eff5": {
+"kind": "rc",
+"sub": [
+"perf(expressions): shallow-copy immutable meta in deepcopy ["
+]
+},
+"rc_9d77c912": {
+"kind": "rc",
+"sub": [
+"fix(mysql): flag @> and <@ array operators as unsupported [C"
+]
+},
+"rf_9d77c912": {
+"kind": "rf",
+"sub": [
+"fix(mysql): flag @> and <@ array operators as unsupported [C"
+]
+},
+"rc_539d7b94": {
+"kind": "rc",
+"sub": [
+"feat(Snowflake): Handle Snowflake IS_ARRAY boolean type corr"
+]
+},
+"rc_0fcfc119": {
+"kind": "rc",
+"sub": [
+"fix(schema): avoid retaining queries in schema caches (#8999"
+]
+},
+"rc_3b3a82d5": {
+"kind": "rc",
+"sub": [
+"Fix BigQuery mixed STRUCT/tuple arrays for cross-dialect tra"
+]
+},
+"rc_600e73b0": {
+"kind": "rc",
+"sub": [
+"fix(duckdb): preserve correlated ALL semantics (#8991)"
+]
+},
+"rc_931b4fb4": {
+"kind": "rc",
+"sub": [
+"feat(teradata): parse NAMED aliases (#8978)"
+]
+},
+"rc_14f79fe8": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): preserve merged keys in chained USING joins "
+]
+},
+"rc_c4130f48": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): guard string range simplification by column "
+]
+},
+"rc_4a6fad30": {
+"kind": "rc",
+"sub": [
+"fix(mysql, spark): return an empty string for a negative LEF"
+]
+},
+"rf_4a6fad30": {
+"kind": "rf",
+"sub": [
+"fix(mysql, spark): return an empty string for a negative LEF"
+]
+},
+"rc_466a6443": {
+"kind": "rc",
+"sub": [
+"feat(Snowflake): Fix type for Snowflake TO_VARIANT (#8979)"
+]
+},
+"rc_447a8a89": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): resolve outer columns before inner table ali"
+]
+},
+"rf_447a8a89": {
+"kind": "rf",
+"sub": [
+"fix(optimizer): resolve outer columns before inner table ali"
+]
+},
+"rc_4f6e8d87": {
+"kind": "rc",
+"sub": [
+"feat(Snowflake): Support Snowflake TO_JSON varchar type (#89"
+]
+},
+"rc_77406380": {
+"kind": "rc",
+"sub": [
+"fix(schema): invalidate all cached lookups in MappingSchema."
+]
+},
+"rc_547fee89": {
+"kind": "rc",
+"sub": [
+"fix(optimizer): don't simplify zoned DATE_TRUNC/TIMESTAMP_TR"
+]
+},
+"rf_547fee89": {
+"kind": "rf",
+"sub": [
+"fix(optimizer): don't simplify zoned DATE_TRUNC/TIMESTAMP_TR"
+]
+},
+"rc_e0a63855": {
+"kind": "rc",
+"sub": [
+"perf(optimizer): skip comparison pairs that can never combin"
+]
+},
+"rf_e0a63855": {
+"kind": "rf",
+"sub": [
+"perf(optimizer): skip comparison pairs that can never combin"
+]
+},
+"rc_69220135": {
+"kind": "rc",
+"sub": [
+"fix(postgres): preserve omitted REGEXP_REPLACE replacement ["
+]
+},
+"rc_eb88a8b3": {
+"kind": "rc",
+"sub": [
+"fix: PER precedence (#8964)"
+]
+},
+"rf_eb88a8b3": {
+"kind": "rf",
+"sub": [
+"fix: PER precedence (#8964)"
+]
+},
+"rc_e3963f55": {
+"kind": "rc",
+"sub": [
+"fix(spark): handle a 0 start and a negative length in SUBSTR"
+]
+},
+"rf_e3963f55": {
+"kind": "rf",
+"sub": [
+"fix(spark): handle a 0 start and a negative length in SUBSTR"
+]
+},
+"rc_0503702e": {
+"kind": "rc",
+"sub": [
+"fix(duckdb): parse generated INITCAP SQL with the DuckDB dia"
+]
+},
+"rf_0503702e": {
+"kind": "rf",
+"sub": [
+"fix(duckdb): parse generated INITCAP SQL with the DuckDB dia"
+]
+},
+"rc_75965153": {
+"kind": "rc",
+"sub": [
+"feat: PER keys WITH FILL (#8957)"
+]
+},
+"rc_1ddb63b0": {
+"kind": "rc",
+"sub": [
+"feat(Bigquery): Preserve struct type inside array in bigquer"
+]
+},
+"rc_5a8f4686": {
+"kind": "rc",
+"sub": [
+"fix: preserve safe division guards for typed integers (#8950"
+]
+},
+"rc_1300a99f": {
+"kind": "rc",
+"sub": [
+"fix: handle omitted REGEXP_REPLACE replacement (#8952)"
+]
+},
+"rc_c534cec6": {
+"kind": "rc",
+"sub": [
+"fixup"
+]
+},
+"rc_2ddc750f": {
+"kind": "rc",
+"sub": [
+"fixup"
+]
+},
+"rf_2ddc750f": {
+"kind": "rf",
+"sub": [
+"fixup"
+]
+}
+}

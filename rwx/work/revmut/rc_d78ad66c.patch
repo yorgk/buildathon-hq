@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/bigquery.py b/sqlglot/parsers/bigquery.py
+index 6f01aa91..5f1ceeac 100644
+--- a/sqlglot/parsers/bigquery.py
++++ b/sqlglot/parsers/bigquery.py
+@@ -538,7 +538,6 @@ class BigQueryParser(parser.Parser):
+             table.set("this", new_this)
+             table.set("db", seq_get(table_parts, -3))
+             table.set("catalog", seq_get(table_parts, -4))
+-            table.meta["quoted_table"] = True
+ 
+         return table
+ 

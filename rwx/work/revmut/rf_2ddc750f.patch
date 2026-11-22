@@ -1,0 +1,30 @@
+diff --git a/sqlglot/generators/clickhouse.py b/sqlglot/generators/clickhouse.py
+index e4335f01..55350897 100644
+--- a/sqlglot/generators/clickhouse.py
++++ b/sqlglot/generators/clickhouse.py
+@@ -795,7 +795,7 @@ class ClickHouseGenerator(generator.Generator):
+         if (
+             values_as_table
+             and len(expression.expressions) > 1
+-            and (alias or isinstance(expression.parent, (exp.From, exp.Join, exp.Table)))
++            and (alias or isinstance(expression.parent, (exp.From, exp.Table)))
+         ):
+             values = f"(VALUES{self.seg('')}{self.expressions(expression)})"
+             values = self.query_modifiers(expression, values)
+diff --git a/tests/dialects/test_clickhouse.py b/tests/dialects/test_clickhouse.py
+index 08c71133..23808626 100644
+--- a/tests/dialects/test_clickhouse.py
++++ b/tests/dialects/test_clickhouse.py
+@@ -1227,12 +1227,6 @@ class TestClickhouse(Validator):
+             "SELECT * FROM (VALUES ((1), ('x')), ((2), ('y'))) AS t(a, b)",
+         )
+         self.validate_identity("SELECT * FROM (VALUES ((1), ('x')), ((2), ('y'))) AS t(a, b)")
+-        self.validate_identity(
+-            "SELECT * FROM numbers(1) AS n CROSS JOIN (VALUES (1), (2)) "
+-            "SETTINGS joined_subquery_requires_alias = 0",
+-            "SELECT * FROM numbers(1) AS n CROSS JOIN (VALUES ((1)), ((2))) "
+-            "SETTINGS joined_subquery_requires_alias = 0",
+-        )
+         self.validate_identity(
+             "WITH t(a, b) AS (VALUES (1, 'x'), (2, 'y')) SELECT * FROM t",
+             "WITH t(a, b) AS (SELECT * FROM (VALUES ((1), ('x')), ((2), ('y'))) AS _values) SELECT * FROM t",

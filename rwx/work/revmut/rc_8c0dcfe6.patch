@@ -1,0 +1,20 @@
+diff --git a/sqlglot/generators/sqlite.py b/sqlglot/generators/sqlite.py
+index b46c7ae6..4040f37a 100644
+--- a/sqlglot/generators/sqlite.py
++++ b/sqlglot/generators/sqlite.py
+@@ -414,15 +414,6 @@ class SQLiteGenerator(generator.Generator):
+             )
+             expression.set("this", expression.this.this)
+ 
+-        this = expression.this
+-        if isinstance(this, exp.Order):
+-            this = this.this
+-        if isinstance(this, exp.Distinct) and expression.args.get(
+-            "separator"
+-        ) == exp.Literal.string(","):
+-            # DISTINCT aggregates accept one argument; SQLite already defaults to a comma separator.
+-            expression.set("separator", None)
+-
+         return groupconcat_sql(
+             self, expression, func_name="GROUP_CONCAT", sep=None, within_group=False
+         )

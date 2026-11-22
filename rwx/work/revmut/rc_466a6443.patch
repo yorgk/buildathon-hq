@@ -1,0 +1,17 @@
+diff --git a/sqlglot/typing/__init__.py b/sqlglot/typing/__init__.py
+index 38db8a17..69861212 100644
+--- a/sqlglot/typing/__init__.py
++++ b/sqlglot/typing/__init__.py
+@@ -306,12 +306,6 @@ EXPRESSION_METADATA: ExprMetadataType = {
+             exp.Upper,
+         }
+     },
+-    **{
+-        expr_type: {"returns": exp.DType.VARIANT}
+-        for expr_type in {
+-            exp.ToVariant,
+-        }
+-    },
+     **{
+         expr_type: {"annotator": annotate_by_numeric_arg}
+         for expr_type in {

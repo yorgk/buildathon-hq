@@ -1,0 +1,101 @@
+diff --git a/sqlglot/expressions/temporal.py b/sqlglot/expressions/temporal.py
+index 7418c0e5..abd55399 100644
+--- a/sqlglot/expressions/temporal.py
++++ b/sqlglot/expressions/temporal.py
+@@ -135,7 +135,7 @@ class TimestampAdd(Expression, Func, TimeUnit):
+ 
+ class TimestampDiff(Expression, Func, TimeUnit):
+     _sql_names = ["TIMESTAMPDIFF", "TIMESTAMP_DIFF"]
+-    arg_types = {"this": True, "expression": True, "unit": False, "boundary_for_date": False}
++    arg_types = {"this": True, "expression": True, "unit": False}
+ 
+ 
+ class TimestampSub(Expression, Func, TimeUnit):
+diff --git a/sqlglot/generators/bigquery.py b/sqlglot/generators/bigquery.py
+index bb1a4c1f..b68b9579 100644
+--- a/sqlglot/generators/bigquery.py
++++ b/sqlglot/generators/bigquery.py
+@@ -531,9 +531,7 @@ class BigQueryGenerator(generator.Generator):
+         exp.TimestampFromParts: rename_func("DATETIME"),
+         exp.TimeSub: date_add_interval_sql("TIME", "SUB"),
+         exp.TimestampAdd: date_add_interval_sql("TIMESTAMP", "ADD"),
+-        exp.TimestampDiff: lambda self, e: self.func(
+-            "TIMESTAMP_DIFF", e.this, e.expression, e.unit
+-        ),
++        exp.TimestampDiff: rename_func("TIMESTAMP_DIFF"),
+         exp.TimestampSub: date_add_interval_sql("TIMESTAMP", "SUB"),
+         exp.TimeStrToTime: timestrtotime_sql,
+         exp.Transaction: lambda *_: "BEGIN TRANSACTION",
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..edbacd85 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -4799,18 +4799,15 @@ class DuckDBGenerator(generator.Generator):
+ 
+         unit_str = unit.name.upper() if isinstance(unit, (exp.Var, exp.Literal)) else ""
+ 
+-        if expression.args.get("boundary_for_date") and all(
+-            arg.is_type(exp.DType.DATE, exp.DType.DATETIME, exp.DType.TIMESTAMP)
+-            for arg in (expression.this, expression.expression)
++        # BigQuery DATETIME (DType.TIMESTAMP) uses boundary-crossing like DATE_DIFF
++        if expression.this.is_type(exp.DType.TIMESTAMP) and expression.expression.is_type(
++            exp.DType.TIMESTAMP
+         ):
+-            return _date_diff_sql(
+-                self,
+-                exp.DateDiff(
+-                    this=expression.this,
+-                    expression=expression.expression,
+-                    unit=unit,
+-                    date_part_boundary=True,
+-                ),
++            return self.func(
++                "DATE_DIFF",
++                exp.Literal.string(unit_str or "DAY"),
++                expression.expression,
++                expression.this,
+             )
+ 
+         # Cast untyped args (bare NULLs, string literals) so DuckDB can resolve the overload
+@@ -4826,12 +4823,19 @@ class DuckDBGenerator(generator.Generator):
+         )
+ 
+         if unit_str == "DAY":
+-            date_sub = exp.func(
+-                "DATE_SUB", exp.Literal.string("HOUR"), expr, this, dialect="duckdb"
++            # We need Anonymous for DATE_SUB because exp.DateSub transforms into an interval subtraction
++            date_sub = exp.Anonymous(
++                this="DATE_SUB",
++                expressions=[exp.Literal.string("HOUR"), expr, this],
+             )
+             return self.sql(exp.IntDiv(this=date_sub, expression=exp.Literal.number(24)))
+ 
+-        return self.func("DATE_SUB", unit_to_str(expression), expr, this)
++        return self.sql(
++            exp.Anonymous(
++                this="DATE_SUB",
++                expressions=[exp.Literal.string(unit_str or "DAY"), expr, this],
++            )
++        )
+ 
+     def trim_sql(self, expression: exp.Trim) -> str:
+         expression.this.replace(_cast_to_varchar(expression.this))
+diff --git a/sqlglot/parsers/bigquery.py b/sqlglot/parsers/bigquery.py
+index 6f01aa91..666149f7 100644
+--- a/sqlglot/parsers/bigquery.py
++++ b/sqlglot/parsers/bigquery.py
+@@ -303,14 +303,6 @@ class BigQueryParser(parser.Parser):
+         "TIME_SUB": build_date_delta_with_interval(exp.TimeSub),
+         "TIMESTAMP": _build_timestamp,
+         "TIMESTAMP_ADD": build_date_delta_with_interval(exp.TimestampAdd),
+-        "TIMESTAMP_DIFF": lambda args: _normalize_bare_week(
+-            exp.TimestampDiff(
+-                this=seq_get(args, 0),
+-                expression=seq_get(args, 1),
+-                unit=seq_get(args, 2),
+-                boundary_for_date=True,
+-            )
+-        ),
+         "TIMESTAMP_SUB": build_date_delta_with_interval(exp.TimestampSub),
+         "TIMESTAMP_MICROS": lambda args: exp.UnixToTime(
+             this=seq_get(args, 0), scale=exp.UnixToTime.MICROS

@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_databricks.py::TestDatabricks::test_optimize_comment_order", "tests/dialects/test_databricks.py::TestDatabricks::test_optimize_comments", "tests/test_parser.py::TestParser::test_comments_table_parts"], "collerr": [], "exit": 1, "ntests": -1}

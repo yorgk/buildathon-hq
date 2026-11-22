@@ -1,0 +1,101 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..bf09dfc4 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -303,9 +303,6 @@ class Generator:
+     # Window functions that support NULLS FIRST/LAST
+     WINDOW_FUNCS_WITH_NULL_ORDERING: t.ClassVar[tuple[type[exp.Expression], ...]] = ()
+ 
+-    # Window functions that require an ORDER BY in their window specification
+-    WINDOW_FUNCS_REQUIRING_ORDER: t.ClassVar[tuple[type[exp.Expression], ...]] = ()
+-
+     # Whether ignore nulls is inside the agg or outside.
+     # FIRST(x IGNORE NULLS) OVER vs FIRST (x) IGNORE NULLS OVER
+     IGNORE_NULLS_IN_FUNC = False
+@@ -3778,17 +3775,6 @@ class Generator:
+         this = self.sql(expression, "this")
+         partition = self.partition_by_sql(expression)
+         order = expression.args.get("order")
+-        if not order and self.WINDOW_FUNCS_REQUIRING_ORDER and not expression.args.get("alias"):
+-            func = expression.this
+-            if isinstance(func, (exp.IgnoreNulls, exp.RespectNulls)):
+-                func = func.this
+-            if isinstance(func, self.WINDOW_FUNCS_REQUIRING_ORDER):
+-                # Without an ordering all rows of a partition are peers, which is
+-                # also the case when ordering by the partition keys themselves
+-                partition_by = expression.args.get("partition_by")
+-                order = exp.Order(
+-                    expressions=[e.copy() for e in partition_by] if partition_by else [exp.null()]
+-                )
+         order = self.order_sql(order, flat=True) if order else ""
+         spec = self.sql(expression, "spec")
+         alias = self.sql(expression, "alias")
+diff --git a/sqlglot/generators/bigquery.py b/sqlglot/generators/bigquery.py
+index bb1a4c1f..9b84d029 100644
+--- a/sqlglot/generators/bigquery.py
++++ b/sqlglot/generators/bigquery.py
+@@ -371,17 +371,6 @@ class BigQueryGenerator(generator.Generator):
+ 
+     SAFE_JSON_PATH_KEY_RE = re.compile(r"^[\-\w]*$")
+ 
+-    WINDOW_FUNCS_REQUIRING_ORDER = (
+-        exp.CumeDist,
+-        exp.DenseRank,
+-        exp.FirstValue,
+-        exp.LastValue,
+-        exp.NthValue,
+-        exp.Ntile,
+-        exp.PercentRank,
+-        exp.Rank,
+-    )
+-
+     WINDOW_FUNCS_WITH_NULL_ORDERING = (
+         exp.CumeDist,
+         exp.DenseRank,
+diff --git a/sqlglot/generators/databricks.py b/sqlglot/generators/databricks.py
+index 015c3720..cc47c1e9 100644
+--- a/sqlglot/generators/databricks.py
++++ b/sqlglot/generators/databricks.py
+@@ -31,19 +31,6 @@ class DatabricksGenerator(SparkGenerator):
+     PARSE_JSON_NAME: str | None = "PARSE_JSON"
+     SUPPORTS_TEMPORAL_PRECISION = True
+ 
+-    # Known limitation: with no partition keys to order by, CUME_DIST() OVER () becomes
+-    # CUME_DIST() OVER (ORDER BY NULL), which Databricks still rejects with
+-    # "EvalBatch not supported for window function"
+-    WINDOW_FUNCS_REQUIRING_ORDER = (
+-        exp.CumeDist,
+-        exp.DenseRank,
+-        exp.NthValue,
+-        exp.Ntile,
+-        exp.PercentRank,
+-        exp.Rank,
+-        exp.RowNumber,
+-    )
+-
+     TRANSFORMS = {
+         k: v
+         for k, v in {
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index c224f5ff..d2f40708 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -671,18 +671,6 @@ class SnowflakeGenerator(generator.Generator):
+ 
+     RESPECT_IGNORE_NULLS_UNSUPPORTED_EXPRESSIONS = (exp.ArrayAgg,)
+ 
+-    WINDOW_FUNCS_REQUIRING_ORDER = (
+-        exp.CumeDist,
+-        exp.DenseRank,
+-        exp.FirstValue,
+-        exp.LastValue,
+-        exp.NthValue,
+-        exp.Ntile,
+-        exp.PercentRank,
+-        exp.Rank,
+-        exp.RowNumber,
+-    )
+-
+     def with_properties(self, properties: exp.Properties) -> str:
+         return self.properties(properties, wrapped=False, prefix=self.sep(""), sep=" ")
+ 

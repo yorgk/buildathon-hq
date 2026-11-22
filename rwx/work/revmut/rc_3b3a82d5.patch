@@ -1,0 +1,91 @@
+diff --git a/sqlglot/optimizer/resolver.py b/sqlglot/optimizer/resolver.py
+index 53dba11a..e5ae9e69 100644
+--- a/sqlglot/optimizer/resolver.py
++++ b/sqlglot/optimizer/resolver.py
+@@ -243,12 +243,6 @@ class Resolver:
+                                     source_expr.type = element_types[0].copy()
+                             elif col_type:
+                                 source_expr.type = col_type.copy()
+-                        elif isinstance(unnest_expr, exp.Array):
+-                            first_elem = seq_get(unnest_expr.expressions, 0)
+-                            if isinstance(first_elem, exp.Struct) and all(
+-                                isinstance(f, exp.PropertyEQ) for f in first_elem.expressions
+-                            ):
+-                                columns.extend(f.name for f in first_elem.expressions)
+ 
+                     columns.extend(self._struct_field_names(source_expr.type))
+                 elif isinstance(source_expr, exp.Lateral) and isinstance(
+diff --git a/sqlglot/transforms.py b/sqlglot/transforms.py
+index 030d48d6..0e03ee34 100644
+--- a/sqlglot/transforms.py
++++ b/sqlglot/transforms.py
+@@ -1117,30 +1117,25 @@ def inherit_struct_field_names(expression: exp.Expr) -> exp.Expr:
+     ):
+         field_names: list[exp.Identifier] = [fld.this for fld in first_item.expressions]
+ 
+-        # Apply field names to subsequent structs/tuples that don't have them
+-        for item in expression.expressions[1:]:
+-            named_fields: list[exp.PropertyEQ] = []
+-
+-            if isinstance(item, exp.Tuple) and len(item.expressions) == len(field_names):
+-                for j, val in enumerate(item.expressions):
+-                    property_eq = exp.PropertyEQ(this=field_names[j].copy(), expression=val)
+-                    property_eq.type = val.type
+-                    named_fields.append(property_eq)
+-                new_struct = exp.Struct(expressions=named_fields)
+-                new_struct.type = item.type
+-                item.replace(new_struct)
+-            elif isinstance(item, exp.Struct) and len(item.expressions) == len(field_names):
+-                for j, expr in enumerate(item.expressions):
+-                    if not isinstance(expr, exp.PropertyEQ):
+-                        property_eq = exp.PropertyEQ(
+-                            this=field_names[j].copy(),
+-                            expression=expr,
+-                        )
+-                        property_eq.type = expr.type
+-                        named_fields.append(property_eq)
+-                    else:
+-                        named_fields.append(expr)
++        # Apply field names to subsequent structs that don't have them
++        for struct in expression.expressions[1:]:
++            if not isinstance(struct, exp.Struct) or len(struct.expressions) != len(field_names):
++                continue
++
++            # Convert unnamed expressions to PropertyEQ with inherited names
++            new_expressions: list[exp.PropertyEQ] = []
++            for i, expr in enumerate(struct.expressions):
++                if not isinstance(expr, exp.PropertyEQ):
++                    # Create PropertyEQ: field_name := value, preserving the type from the inner expression
++                    property_eq = exp.PropertyEQ(
++                        this=field_names[i].copy(),
++                        expression=expr,
++                    )
++                    property_eq.type = expr.type
++                    new_expressions.append(property_eq)
++                else:
++                    new_expressions.append(expr)
+ 
+-                item.set("expressions", named_fields)
++            struct.set("expressions", new_expressions)
+ 
+     return expression
+diff --git a/sqlglot/typing/bigquery.py b/sqlglot/typing/bigquery.py
+index 94d2284e..aaef200d 100644
+--- a/sqlglot/typing/bigquery.py
++++ b/sqlglot/typing/bigquery.py
+@@ -230,15 +230,6 @@ def _annotate_array(self: TypeAnnotator, expression: exp.Array) -> exp.Array:
+             self._set_type(expression, array_type)
+             return expression
+ 
+-    # BigQuery inherits field names from the first STRUCT in a literal array
+-    first_type = array_args[0].type if array_args else None
+-    if first_type and first_type.is_type(exp.DType.STRUCT) and first_type.expressions:
+-        self._set_type(
+-            expression,
+-            exp.DataType(this=exp.DType.ARRAY, expressions=[first_type.copy()], nested=True),
+-        )
+-        return expression
+-
+     return self._annotate_by_args(expression, "expressions", array=True)
+ 
+ 

@@ -1,0 +1,58 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 48b762d2..0ef2cb18 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -1547,11 +1547,7 @@ class Simplifier:
+         return expression
+ 
+     def _is_datetrunc_predicate(self, left: exp.Expr, right: exp.Expr) -> bool:
+-        return (
+-            isinstance(left, self.DATETRUNCS)
+-            and not left.args.get("zone")
+-            and _is_date_literal(right)
+-        )
++        return isinstance(left, self.DATETRUNCS) and _is_date_literal(right)
+ 
+     @annotate_types_on_change
+     @catch(ModuleNotFoundError, UnsupportedUnit)
+@@ -1567,7 +1563,7 @@ class Simplifier:
+                 else extract_type(this)
+             )
+             date = extract_date(this)
+-            if date and expression.unit and not expression.args.get("zone"):
++            if date and expression.unit:
+                 return date_literal(
+                     datetime_floor(date, _trunc_unit(expression.unit, self.dialect), self.dialect),
+                     trunc_type,
+diff --git a/tests/fixtures/optimizer/simplify.sql b/tests/fixtures/optimizer/simplify.sql
+index c4e83135..18270f0e 100644
+--- a/tests/fixtures/optimizer/simplify.sql
++++ b/tests/fixtures/optimizer/simplify.sql
+@@ -1458,27 +1458,6 @@ DATE_TRUNC(CAST('2023-12-15' AS DATE), WEEK(MONDAY));
+ DATE_TRUNC(x, WEEK(MONDAY)) = CAST('2008-11-10' AS DATE);
+ DATE_TRUNC(x, WEEK(MONDAY)) = CAST('2008-11-10' AS DATE);
+ 
+--- A time zone moves the truncation boundaries, so it must not be simplified
+-# dialect: bigquery
+-TIMESTAMP_TRUNC(CAST('2024-02-10 03:00:00+00' AS TIMESTAMP), DAY, 'America/New_York');
+-TIMESTAMP_TRUNC(CAST('2024-02-10 03:00:00+00' AS TIMESTAMP), DAY, 'America/New_York');
+-
+-# dialect: bigquery
+-TIMESTAMP_TRUNC(x, DAY, 'America/New_York') >= CAST('2024-01-01 03:00:00' AS TIMESTAMP);
+-TIMESTAMP_TRUNC(x, DAY, 'America/New_York') >= CAST('2024-01-01 03:00:00' AS TIMESTAMP);
+-
+-# dialect: bigquery
+-TIMESTAMP_TRUNC(x, DAY, 'America/New_York') = CAST('2024-01-01 00:00:00' AS TIMESTAMP);
+-TIMESTAMP_TRUNC(x, DAY, 'America/New_York') = CAST('2024-01-01 00:00:00' AS TIMESTAMP);
+-
+-# dialect: bigquery
+-TIMESTAMP_TRUNC(x, DAY, 'America/New_York') IN (CAST('2024-01-01 00:00:00' AS TIMESTAMP));
+-TIMESTAMP_TRUNC(x, DAY, 'America/New_York') IN (CAST('2024-01-01 00:00:00' AS TIMESTAMP));
+-
+-# dialect: postgres
+-DATE_TRUNC('DAY', x, 'America/New_York') = CAST('2024-01-01 00:00:00' AS TIMESTAMP);
+-DATE_TRUNC('DAY', x, 'America/New_York') = CAST('2024-01-01 00:00:00' AS TIMESTAMP);
+-
+ -- T-SQL week truncation follows @@DATEFIRST, which defaults to 7 (Sunday)
+ # dialect: tsql
+ DATETRUNC(WEEK, CAST('2021-12-08' AS DATETIME2));

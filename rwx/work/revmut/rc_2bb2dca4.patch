@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/sqlite.py b/sqlglot/parsers/sqlite.py
+index 7ce5673c..fc7a6f76 100644
+--- a/sqlglot/parsers/sqlite.py
++++ b/sqlglot/parsers/sqlite.py
+@@ -223,6 +223,7 @@ class SQLiteParser(parser.Parser):
+ 
+     def _parse_string_agg(self) -> exp.GroupConcat:
+         expression = super()._parse_string_agg()
++        separator = expression.args.get("separator")
+         expression.set("null_separator_is_empty", True)
+         return expression
+ 

@@ -1,0 +1,136 @@
+diff --git a/sqlglot/expressions/string.py b/sqlglot/expressions/string.py
+index b5e1e20b..d4ecfd1b 100644
+--- a/sqlglot/expressions/string.py
++++ b/sqlglot/expressions/string.py
+@@ -51,9 +51,7 @@ class EndsWith(Expression, Func):
+ 
+ 
+ class Format(Expression, Func):
+-    """Formats values using printf syntax, or brace syntax when is_fmt is set."""
+-
+-    arg_types = {"this": True, "expressions": False, "is_fmt": False}
++    arg_types = {"this": True, "expressions": False}
+     is_var_len_args = True
+ 
+ 
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..e1657f87 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4116,18 +4116,6 @@ class Generator:
+ 
+         return escaped
+ 
+-    def format_sql(self, expression: exp.Format) -> str:
+-        if (
+-            expression.args.get("is_fmt")
+-            and expression.this.is_string
+-            and not expression.expressions
+-            and not any(c in expression.name for c in "{}")
+-        ):
+-            return self.sql(expression.this)
+-
+-        self._warn_unsupported_arg(expression, "is_fmt")
+-        return self.function_fallback_sql(expression)
+-
+     def formatjson_sql(self, expression: exp.FormatJson) -> str:
+         return f"{self.sql(expression, 'this')} FORMAT JSON"
+ 
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..d4d71765 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -2259,7 +2259,7 @@ class DuckDBGenerator(generator.Generator):
+                 SUBSTR(h, 1, 8) || '-' ||
+                 SUBSTR(h, 9, 4) || '-' ||
+                 '5' || SUBSTR(h, 14, 3) || '-' ||
+-                PRINTF('%02x', CAST('0x' || SUBSTR(h, 17, 2) AS INT) & 63 | 128) || SUBSTR(h, 19, 2) || '-' ||
++                FORMAT('{:02x}', CAST('0x' || SUBSTR(h, 17, 2) AS INT) & 63 | 128) || SUBSTR(h, 19, 2) || '-' ||
+                 SUBSTR(h, 21, 12)
+             )
+         FROM (
+@@ -4679,22 +4679,10 @@ class DuckDBGenerator(generator.Generator):
+         return self.sql(result_expr)
+ 
+     def format_sql(self, expression: exp.Format) -> str:
+-        if expression.args.get("is_fmt"):
+-            return self.func("FORMAT", expression.this, *expression.expressions)
++        if expression.name.lower() == "%s" and len(expression.expressions) == 1:
++            return self.func("FORMAT", "'{}'", expression.expressions[0])
+ 
+-        fmt = expression.name
+-        if expression.this.is_string and fmt == "%S" and len(expression.expressions) == 1:
+-            return self.func(
+-                "UPPER", self.func("FORMAT", exp.Literal.string("{}"), expression.expressions[0])
+-            )
+-
+-        if expression.this.is_string and "%s" in fmt and "%" not in re.sub(r"%%|%s", "", fmt):
+-            # Use brace formatting to support non-string %s arguments, as in PostgreSQL.
+-            fmt = fmt.replace("{", "{{").replace("}", "}}")
+-            fmt = re.sub(r"%%|%s", lambda m: "%" if m[0] == "%%" else "{}", fmt)
+-            return self.func("FORMAT", exp.Literal.string(fmt), *expression.expressions)
+-
+-        return self.func("PRINTF", expression.this, *expression.expressions)
++        return self.function_fallback_sql(expression)
+ 
+     def hexstring_sql(
+         self, expression: exp.HexString, binary_function_repr: str | None = None
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index c224f5ff..bc37ad47 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -1123,9 +1123,6 @@ class SnowflakeGenerator(generator.Generator):
+         return f"{self.sql(expression, 'this')}!{self.sql(expression, 'expression')}"
+ 
+     def format_sql(self, expression: exp.Format) -> str:
+-        if expression.args.get("is_fmt"):
+-            return super().format_sql(expression)
+-
+         if expression.name.lower() == "%s" and len(expression.expressions) == 1:
+             return self.func("TO_CHAR", expression.expressions[0])
+ 
+diff --git a/sqlglot/generators/spark2.py b/sqlglot/generators/spark2.py
+index 1871ca77..a6440262 100644
+--- a/sqlglot/generators/spark2.py
++++ b/sqlglot/generators/spark2.py
+@@ -187,6 +187,7 @@ class Spark2Generator(HiveGenerator):
+             # (DAY_OF_WEEK(datetime) % 7) + 1 is equivalent to DAYOFWEEK_ISO(datetime)
+             exp.DayOfWeekIso: lambda self, e: f"(({self.func('DAYOFWEEK', e.this)} % 7) + 1)",
+             exp.DayOfYear: rename_func("DAYOFYEAR"),
++            exp.Format: rename_func("FORMAT_STRING"),
+             exp.From: transforms.preprocess([_unalias_pivot]),
+             exp.FromTimeZone: lambda self, e: self.func(
+                 "TO_UTC_TIMESTAMP", e.this, e.args.get("zone")
+@@ -239,12 +240,6 @@ class Spark2Generator(HiveGenerator):
+     WRAP_DERIVED_VALUES = False
+     CREATE_FUNCTION_RETURN_AS = False
+ 
+-    def format_sql(self, expression: exp.Format) -> str:
+-        if expression.args.get("is_fmt"):
+-            return super().format_sql(expression)
+-
+-        return self.func("FORMAT_STRING", expression.this, *expression.expressions)
+-
+     def dateadd_sql(self, expression: exp.DateAdd | exp.DateSub) -> str:
+         if expression.text("unit").upper() in (
+             "HOUR",
+diff --git a/sqlglot/parsers/duckdb.py b/sqlglot/parsers/duckdb.py
+index 88a17c4c..0a99b75d 100644
+--- a/sqlglot/parsers/duckdb.py
++++ b/sqlglot/parsers/duckdb.py
+@@ -206,7 +206,6 @@ class DuckDBParser(parser.Parser):
+         ),
+         "EPOCH": exp.TimeToUnix.from_arg_list,
+         "EPOCH_MS": lambda args: exp.UnixToTime(this=seq_get(args, 0), scale=exp.UnixToTime.MILLIS),
+-        "FORMAT": lambda args: exp.Format(this=seq_get(args, 0), expressions=args[1:], is_fmt=True),
+         "FROM_HEX": exp.Unhex.from_arg_list,
+         "GENERATE_SERIES": _build_generate_series(),
+         "GET_CURRENT_TIME": exp.CurrentTime.from_arg_list,
+@@ -239,7 +238,6 @@ class DuckDBParser(parser.Parser):
+         "MAKE_DATE": exp.DateFromParts.from_arg_list,
+         "MAKE_TIME": exp.TimeFromParts.from_arg_list,
+         "MAKE_TIMESTAMP": _build_make_timestamp,
+-        "PRINTF": exp.Format.from_arg_list,
+         "QUANTILE_CONT": exp.PercentileCont.from_arg_list,
+         "QUANTILE_DISC": exp.PercentileDisc.from_arg_list,
+         "RANGE": _build_generate_series(end_exclusive=True),

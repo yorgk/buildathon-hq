@@ -1,0 +1,76 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index fed01b2c..bcc06e45 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -2909,9 +2909,7 @@ def build_regexp_extract(expr_type: Type[E]) -> t.Callable[[BuilderArgs, Dialect
+     return _builder
+ 
+ 
+-def explode_to_unnest_sql(
+-    self: Generator, expression: exp.Lateral, supports_left_join_unnest: bool = True
+-) -> str:
++def explode_to_unnest_sql(self: Generator, expression: exp.Lateral) -> str:
+     this = expression.this
+     alias = expression.args.get("alias")
+ 
+@@ -2944,10 +2942,6 @@ def explode_to_unnest_sql(
+         )
+ 
+     if cross_join_expr:
+-        if expression.args.get("outer") or isinstance(this, exp.ExplodeOuter):
+-            if supports_left_join_unnest:
+-                return self.sql(exp.Join(this=cross_join_expr, side="LEFT", on=exp.true()))
+-            self.unsupported("LEFT JOIN UNNEST is not supported, NULL or empty arrays are dropped")
+         return self.sql(exp.Join(this=cross_join_expr, kind="cross"))
+ 
+     return self.lateral_sql(expression)
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..f07ab41d 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -1555,9 +1555,6 @@ def _explode_to_unnest_sql(self: DuckDBGenerator, expression: exp.Lateral) -> st
+             alias_expr.set("this", exp.to_identifier(f"_u_{expression.index}"))
+ 
+         transformed_lateral_expr = exp.Lateral(this=select_expr, alias=alias_expr)
+-        if expression.args.get("outer"):
+-            return self.sql(exp.Join(this=transformed_lateral_expr, side="LEFT", on=exp.true()))
+-
+         cross_join_lateral_expr = exp.Join(this=transformed_lateral_expr, kind="CROSS")
+ 
+         return self.sql(cross_join_lateral_expr)
+diff --git a/sqlglot/generators/presto.py b/sqlglot/generators/presto.py
+index 5a0872a6..29fcb1eb 100644
+--- a/sqlglot/generators/presto.py
++++ b/sqlglot/generators/presto.py
+@@ -231,9 +231,7 @@ def _explode_to_unnest_sql(self: PrestoGenerator, expression: exp.Lateral) -> st
+     elif isinstance(explode, exp.Inline):
+         explode.replace(exp.Explode(this=explode.this.copy()))
+ 
+-    return explode_to_unnest_sql(
+-        self, expression, supports_left_join_unnest=self.SUPPORTS_LEFT_JOIN_UNNEST
+-    )
++    return explode_to_unnest_sql(self, expression)
+ 
+ 
+ def amend_exploded_column_table(expression: exp.Expr) -> exp.Expr:
+@@ -269,8 +267,6 @@ class PrestoGenerator(generator.Generator):
+     SUPPORTS_DECODE_CASE = False
+     SUPPORTS_MULTI_ARG_CHR = False
+     SUPPORTS_TEMPORAL_PRECISION = False
+-    # https://github.com/prestodb/presto/issues/8200
+-    SUPPORTS_LEFT_JOIN_UNNEST = False
+ 
+     AFTER_HAVING_MODIFIER_TRANSFORMS = generator.AFTER_HAVING_MODIFIER_TRANSFORMS
+ 
+diff --git a/sqlglot/generators/trino.py b/sqlglot/generators/trino.py
+index ab26886a..00aeca79 100644
+--- a/sqlglot/generators/trino.py
++++ b/sqlglot/generators/trino.py
+@@ -13,7 +13,6 @@ from sqlglot.generators.presto import PrestoGenerator, amend_exploded_column_tab
+ 
+ class TrinoGenerator(PrestoGenerator):
+     SUPPORTS_TEMPORAL_PRECISION = True
+-    SUPPORTS_LEFT_JOIN_UNNEST = True
+     EXCEPT_INTERSECT_SUPPORT_ALL_CLAUSE = True
+     DECLARE_DEFAULT_ASSIGNMENT = "DEFAULT"
+     PROPERTIES_LOCATION = {

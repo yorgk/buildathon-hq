@@ -1,0 +1,37 @@
+diff --git a/sqlglot/dialects/teradata.py b/sqlglot/dialects/teradata.py
+index bb9749c7..ca568ab5 100644
+--- a/sqlglot/dialects/teradata.py
++++ b/sqlglot/dialects/teradata.py
+@@ -52,7 +52,7 @@ class Teradata(Dialect):
+             **tokens.Tokenizer.KEYWORDS,
+             "**": TokenType.DSTAR,
+             "^=": TokenType.NEQ,
+-            "BYTEINT": TokenType.TINYINT,
++            "BYTEINT": TokenType.SMALLINT,
+             "COLLECT": TokenType.COMMAND,
+             "DEL": TokenType.DELETE,
+             "EQ": TokenType.EQ,
+diff --git a/sqlglot/generators/teradata.py b/sqlglot/generators/teradata.py
+index 6dbbf677..f8da0c02 100644
+--- a/sqlglot/generators/teradata.py
++++ b/sqlglot/generators/teradata.py
+@@ -64,7 +64,6 @@ class TeradataGenerator(generator.Generator):
+         **generator.Generator.TYPE_MAPPING,
+         exp.DType.GEOMETRY: "ST_GEOMETRY",
+         exp.DType.DOUBLE: "DOUBLE PRECISION",
+-        exp.DType.TINYINT: "BYTEINT",
+         exp.DType.TIMESTAMPTZ: "TIMESTAMP",
+     }
+ 
+diff --git a/sqlglot/generators/tsql.py b/sqlglot/generators/tsql.py
+index b905a0b3..e128f9ca 100644
+--- a/sqlglot/generators/tsql.py
++++ b/sqlglot/generators/tsql.py
+@@ -209,7 +209,6 @@ class TSQLGenerator(generator.Generator):
+         exp.DType.TIMESTAMPNTZ: "DATETIME2",
+         exp.DType.TIMESTAMPTZ: "DATETIMEOFFSET",
+         exp.DType.SMALLDATETIME: "SMALLDATETIME",
+-        exp.DType.TINYINT: "SMALLINT",
+         exp.DType.UTINYINT: "TINYINT",
+         exp.DType.VARIANT: "SQL_VARIANT",
+         exp.DType.UUID: "UNIQUEIDENTIFIER",
