@@ -94,6 +94,9 @@ The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
 | v11 | 3bc699730b24c60d6bbca3985d7058b3ebe6cd82 | Sat 5:07 PM (BB-5F1CBFD4) | 154.3 s (149.134 sim + 5.2 CPU) | 0 | executor/planner edits: exact tpcds check or keep (validation: sampling wrongly dropped tpcds on 1 of 6 executor edits). Practice +21.45 s sim = one executor-edit commit now keeps tpcds |
 | v12 | fc75b8dda86412b49024e4bbb0eda1f000ca9cb0 | Sat 5:57 PM (BB-5702569D) | 154.4 s (149.134 sim + 5.27 CPU) | 0 | **FINAL PICK (set by Yorg, confirmed entered)**. Fixes a miss present since v5: edit inside a lambda in a class table (FUNCTIONS entry) -> also tests that look that key up. Fresh 40 mutants: v6 1 miss, v11 1 miss, v12 0 |
 
+| v12r | 3d20c67773819a701d6c175592690512ebb0ebc0 | (to submit Sat ~8 PM) | | | selector identical to v12; own README naming third-party libraries and starter-kit files (rules: "If your track takes a repository, name them in its README"; Sat 6:23 PM reuse rule). Pick as final in place of v12 |
+| probe 3 | 2cee7e2602f008353801ef89703e496dcfe766ae | (to submit after v12r) | | | MEASUREMENT ONLY, never final: v12r, but commits that only edit entries of class/module dict/set tables select nothing. Entry cost on practice = 154.4 - (score - 300*misses). Local: sample 3/30 such commits (v12 7.0 s vs ideal 2.0), mutant sets 35/249 (v12 425 s vs ideal 119 s) |
+
 - Final-pick rule: lowest expected FINAL score, not practice rank. v9 (139.5 practice) has two known final risks
   (executor sampling, lambda-in-table miss); v12 has none found. Done: 34 class-table/module/registry mutants
   labeled with the full suite (24 break something): v12 0 misses (sim 253.9 s, ideal 104.6 s).
