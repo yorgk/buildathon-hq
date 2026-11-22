@@ -112,7 +112,10 @@ The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
 
 | v17 | 29776f14984a0526a5b3d589092e5ca04c0a3abf | Sun 9:24 AM (BB-A7C0B925) | 154.6 s (149.134 sim + 5.48 CPU) | 0 | v16 + deleted/renamed module-level functions are removed names (importers fail at import); tpcds check exact for deleted functions, always runs one query through the test's duckdb path, and both in-container checks import their test file's collection-time modules first. Definition delete/rename batch (34 labeled): v14 8 missed, v16 3 missed, v17 0. All sets 0 misses; docker sample 107.166. RECOMMENDED FINAL |
 
-| v18 | 2b5411aa67d1a29642fa7bd9f4e2f62380165717 | (to submit Sun ~9:50 AM) | | | v17 + fixes 3 misses found by a fresh-eyes review agent: method renamed onto an inherited/earlier name (overrides it), __slots__ entry removed. Broadening only. Labeled: v17 3/3 missed, v18 0/3; all sets 0 misses; docker sample 107.166. FINAL |
+| v18 | 2b5411aa67d1a29642fa7bd9f4e2f62380165717 | Sun 9:49 AM (BB-0382D513) | 154.2 s (149.134 sim + 5.04 CPU) | 0 | v17 + fixes 3 misses found by a fresh-eyes review agent: method renamed onto an inherited/earlier name (overrides it), __slots__ entry removed. Broadening only. Labeled: v17 3/3 missed, v18 0/3; all sets 0 misses; docker sample 107.166. FINAL |
+
+| v19 | 3be410cb3cc8b0e6e175dd73870c88592a5f6c53 | | | | v18 + removed module-level names in test modules select importers' closure (tests/helpers.is_compiled rename: ~890 dialect tests missed by v18) |
+| v20 | b0d51cd2aafdb0242aa07610a91315ea58b14145 | (to submit Sun ~10:15 AM) | | | v19 + new class members also select tests that ran the class's code (Scope.__len__ etc.); new defs shadowing a bound name select its readers. Found by 3 parallel fresh-eyes reviewer agents (fixtures/test-side, module-level, class/function semantics). Broadening only; all sets 0 misses; docker sample 107.166. FINAL if it scores 149.134/0 |
 
 - Final-pick rule: lowest expected FINAL score, not practice rank. v9 (139.5 practice) has two known final risks
   (executor sampling, lambda-in-table miss); v12 has none found. Done: 34 class-table/module/registry mutants
