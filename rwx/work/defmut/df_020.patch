@@ -1,0 +1,13 @@
+diff --git a/sqlglot/tokenizer_core.py b/sqlglot/tokenizer_core.py
+index b5f08289..d2f62c2f 100644
+--- a/sqlglot/tokenizer_core.py
++++ b/sqlglot/tokenizer_core.py
+@@ -9,7 +9,7 @@ from sqlglot.errors import TokenError
+ _CHAR_UPPER: dict[str, str] = {chr(i): chr(i).upper() for i in range(97, 123)}
+ _DIGIT_CHARS: frozenset[str] = frozenset("0123456789")
+ _DIGIT_VALUES: dict[str, int] = {c: int(c, 16) for c in "0123456789abcdefABCDEF"}
+-_OCTAL_CHARS: frozenset[str] = frozenset("01234567")
++_OCTAL_CHARS_V2: frozenset[str] = frozenset("01234567")
+ 
+ 
+ class TokenType(IntEnum):

@@ -1,0 +1,48 @@
+diff --git a/sqlglot/planner.py b/sqlglot/planner.py
+index cdf8bbda..feb89757 100644
+--- a/sqlglot/planner.py
++++ b/sqlglot/planner.py
+@@ -458,43 +458,3 @@ class Sort(Step):
+         return lines
+ 
+ 
+-class SetOperation(Step):
+-    def __init__(self, op: type[exp.Expr], left: str, right: str, distinct: bool = False) -> None:
+-        super().__init__()
+-        self.op: type[exp.Expr] = op
+-        self.left: str = left
+-        self.right: str = right
+-        self.distinct: bool = distinct
+-
+-    @classmethod
+-    def from_expression(
+-        cls, expression: exp.Expr, ctes: dict[str, Step] | None = None
+-    ) -> SetOperation:
+-        assert isinstance(expression, exp.SetOperation)
+-
+-        left = Step.from_expression(expression.left, ctes)
+-        # SELECT 1 UNION SELECT 2  <-- these subqueries don't have names
+-        left.name = left.name or "left"
+-        right = Step.from_expression(expression.right, ctes)
+-        right.name = right.name or "right"
+-        step = cls(
+-            op=expression.__class__,
+-            left=left.name,
+-            right=right.name,
+-            distinct=bool(expression.args.get("distinct")),
+-        )
+-
+-        step.add_dependency(left)
+-        step.add_dependency(right)
+-
+-        return step
+-
+-    def _to_s(self, indent: str) -> list[str]:
+-        lines: list[str] = []
+-        if self.distinct:
+-            lines.append(f"{indent}Distinct: {self.distinct}")
+-        return lines
+-
+-    @property
+-    def type_name(self) -> str:
+-        return self.op.__name__

@@ -1,0 +1,15 @@
+diff --git a/sqlglot/expressions/dml.py b/sqlglot/expressions/dml.py
+index 49d386a3..b6239e10 100644
+--- a/sqlglot/expressions/dml.py
++++ b/sqlglot/expressions/dml.py
+@@ -82,6 +82,10 @@ class Delete(Expression, DML):
+         "hint": False,
+     }
+ 
++    @staticmethod
++    def _br_helper_492817(x: int = 1) -> int:
++        return 1
++
+     def delete(
+         self,
+         table: ExpOrStr,

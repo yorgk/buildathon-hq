@@ -1,0 +1,15 @@
+diff --git a/sqlglot/dialects/duckdb.py b/sqlglot/dialects/duckdb.py
+index 9b28e54e..96f08dab 100644
+--- a/sqlglot/dialects/duckdb.py
++++ b/sqlglot/dialects/duckdb.py
+@@ -77,6 +77,10 @@ class DuckDB(Dialect):
+                 expression = expression.this
+         return super().column_alias_precedence(clause, expression)
+ 
++    @property
++    def _br_helper_186309(self) -> int:
++        return 1
++
+     def to_json_path(self, path: exp.Expr | None) -> exp.Expr | None:
+         if isinstance(path, exp.Literal):
+             # DuckDB also supports the JSON pointer syntax, where every path starts with a `/`.

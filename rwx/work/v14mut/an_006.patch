@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/singlestore.py b/sqlglot/parsers/singlestore.py
+index fa1b84c9..fe5f09c4 100644
+--- a/sqlglot/parsers/singlestore.py
++++ b/sqlglot/parsers/singlestore.py
+@@ -243,7 +243,7 @@ class SingleStoreParser(MySQLParser):
+         ),
+     }
+ 
+-    def _parse_vector_expressions(self, expressions: list[exp.Expr]) -> list[exp.Expr]:
++    def _parse_vector_expressions(self, expressions: list[exp.Expr]) -> NotARealType:
+         type_name = expressions[1].name.upper()
+         if type_name in self.dialect.VECTOR_TYPE_ALIASES:
+             type_name = self.dialect.VECTOR_TYPE_ALIASES[type_name]

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1414,7 +1414,6 @@
+         "PARTITION BY": lambda self: self._parse_partitioned_by(),
+         "PARTITIONED BY": lambda self: self._parse_partitioned_by(),
+         "PARTITIONED_BY": lambda self: self._parse_partitioned_by(),
+-        "PRIMARY KEY": lambda self: self._parse_primary_key(in_props=True),
+         "RANGE": lambda self: self._parse_dict_range(this="RANGE"),
+         "READS": lambda self: self._parse_reads_property(),
+         "REMOTE": lambda self: self._parse_remote_with_connection(),

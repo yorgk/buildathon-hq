@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 48b762d2..d46abed8 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -1810,7 +1810,7 @@ class Gen:
+             )
+         )
+ 
+-    def column_sql(self, e: exp.Column) -> None:
++    def column_sql(self, e: exp.Column) -> int:
+         for p in reversed(e.parts):
+             self.stack.extend((p, "."))
+         self.stack.pop()

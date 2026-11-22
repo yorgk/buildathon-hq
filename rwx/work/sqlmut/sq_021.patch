@@ -1,0 +1,19 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..57ed2a47 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -4032,14 +4032,6 @@ class DuckDBGenerator(generator.Generator):
+             .else_(hex_expr)
+         )
+ 
+-    def replace_sql(self, expression: exp.Replace) -> str:
+-        result_sql = self.func(
+-            "REPLACE",
+-            _cast_to_varchar(expression.this),
+-            _cast_to_varchar(expression.expression),
+-            _cast_to_varchar(expression.args.get("replacement")),
+-        )
+-        return _gen_with_cast_to_blob(self, expression, result_sql)
+ 
+     def _bitwise_op(self, expression: exp.Binary, op: str) -> str:
+         _prepare_binary_bitwise_args(expression)

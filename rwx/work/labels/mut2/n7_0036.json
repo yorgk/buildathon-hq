@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_snowflake.py::TestSnowflake::test_base64_alphabet"], "collerr": [], "exit": 1}

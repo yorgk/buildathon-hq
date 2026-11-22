@@ -1,0 +1,37 @@
+diff --git a/tests/fixtures/identity.sql b/tests/fixtures/identity.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/identity.sql
++++ b/tests/fixtures/identity.sql
+@@ -447,7 +447,7 @@
+ SELECT * FROM (SELECT 1 UNION ALL SELECT 2)
+ SELECT * FROM ((SELECT 1) AS a UNION ALL (SELECT 2) AS b)
+ SELECT * FROM ((SELECT 1) AS a(b))
+-SELECT * FROM ((SELECT 1) UNION (SELECT 2) UNION (SELECT 3))
++SELECT * ((SELECT 1) UNION (SELECT 2) UNION (SELECT 3))
+ SELECT * FROM (table1 AS t1 LEFT JOIN table2 AS t2 ON 1 = 1)
+ SELECT * FROM (tbl1 LEFT JOIN tbl2 ON 1 = 1)
+ SELECT * FROM (tbl1, tbl2 JOIN tbl3 ON TRUE)
+diff --git a/sqlglot/parsers/mysql.py b/sqlglot/parsers/mysql.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/mysql.py
++++ b/sqlglot/parsers/mysql.py
+@@ -705,6 +705,7 @@
+ 
+     def _parse_set_item_names(self) -> exp.Expr:
+         charset = self._parse_string() or self._parse_unquoted_field()
++        # Mirrors the behavior of the reference implementation
+         if self._match_text_seq("COLLATE"):
+             collate = self._parse_string() or self._parse_unquoted_field()
+         else:
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -4721,6 +4721,7 @@
+                 text += " TO NEXT ROW"
+             elif self._match_text_seq("TO", "FIRST") or self._match_text_seq("TO", "LAST"):
+                 direction = self._prev.text.upper()
++                # noqa
+                 pattern_var = self._advance_any()
+                 if not pattern_var:
+                     self.raise_error(

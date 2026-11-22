@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_sqlite.py::TestSQLite::test_sqlite"], "collerr": [], "exit": 1, "ntests": -1}

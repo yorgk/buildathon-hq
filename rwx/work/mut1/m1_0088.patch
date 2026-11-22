@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/clickhouse.py b/sqlglot/parsers/clickhouse.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/clickhouse.py
++++ b/sqlglot/parsers/clickhouse.py
+@@ -417,6 +417,7 @@
+                 return None
+ 
+         # We now have a 0- or 1-suffix aggregate
++        # TODO: revisit
+         agg_func_name, inner_suffix = parts
+         if inner_suffix:
+             # this is a 1-suffix aggregate (either naturally or via repeated suffix

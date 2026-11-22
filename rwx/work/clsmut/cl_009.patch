@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/ddl.py b/sqlglot/expressions/ddl.py
+index cadf4244..0c8b8c79 100644
+--- a/sqlglot/expressions/ddl.py
++++ b/sqlglot/expressions/ddl.py
+@@ -247,7 +247,7 @@ class CharacterSet(Expression):
+     arg_types = {"this": True, "default": False}
+ 
+ 
+-class AlterColumn(Expression):
++class AlterColumnRenamed(Expression):
+     arg_types = {
+         "this": True,
+         "dtype": False,

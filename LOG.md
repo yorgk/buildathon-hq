@@ -70,9 +70,92 @@ Machina refers the **top 3** teams for interviews.
 |---|---|---|---|---|---|
 | v1 | 5209ba38f8f8cba2f3994baf144a837d8d324ee6 | Fri 7:58 PM | 210.0 s | 0 | 1 miss on a labeled mutant (import-time edit) |
 | v2 | e92e1631283c4d2e336473c51f3d4ffa2c5c4017 | Fri 9:00 PM | 747.4 s | **2** | insertion bug, **never pick** |
-| v5 | **5a92b470b444008102b6591cc4cdb3e0546ca3b4** | Fri 10:02 PM | **174.5 s** | 0 | **current final** (best score, auto-entered); 0 misses on 165 labeled mutants |
+| v5 | **5a92b470b444008102b6591cc4cdb3e0546ca3b4** | Fri 10:02 PM | **174.5 s** | 0 | final until v6 is picked; 0 misses on 165 labeled mutants |
+| v6 | 33552a1355fb3bb6e5e384f7aa4dc3dc91e65677 | Sat 11:58 AM (BB-7529EBA7) | **170.3 s** (169.154 sim + 1.19 CPU) | 0 | **best; entered in final** | local: sample 107.2 s (v5 173.6), 0 misses; labeled mutants 0/175 misses (mut1 438.5 / mut2 679.7 / mut3 342.7 vs v5 447.1 / 1123.5 / 418.5); 70 profile-claimed harmless operator swaps run for real: 0 failures; 5/8 positive controls fail as expected |
 
 **Board Sat ~11 AM: 278 teams; leader Aqua 126.1, 3rd fortnite pirate token 134.3, top 10 ≤ ~145; us 174.5 (48th).**
 
 Board (Fri 11:09 PM, stale): SophiaOmri 153.7, fortnite pirate token 156.8, Larp 165.5, Flare 166.9, ND 172.0, **us 174.5 (6th of 126)**.
-The RWX session's labeled mutants + tools were sent to Yorg as `rwx-work.tgz` (98 KB); commit it to `rwx/work/` here tomorrow.
+The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
+
+| probe 1 | c4d3b44bcc98fffb560420a24821520279d4f5ec | (Sat ~1 PM) | | | MEASUREMENT ONLY, never final: v6 but commits whose selection costs >= 10 s print nothing. Expensive-selection seconds E = 169.154 - (sim - 300*misses); misses = expensive commits that really break |
+
+| probe 1 result | c4d3b44 | Sat 12:58 PM (BB-1EC1D51F) | 995.3 s (994.05 sim) | 3 | cheap commits cost 94.05 s; expensive (>=10 s) commits 75.1 s, 3 of them break |
+| probe 2 | d35cd7e53bfe33c5318a44a724f924b78dd6fbee | Sat 2:01 PM (BB-2DAFBA71) | 413.5 s (412.341 sim) | 1 | v6 minus max_nodes/tpcds/gen_memory: those 3 tests cost 56.8 s of v6's practice score and fail in only 1 commit |
+| v7 | a0da634d22335af1713776146c44e9e3a0ca50df | (Sat 3:01 PM slot) | | | v6 + B1 + scaled in-container test_max_nodes check (same assertions at 1/100 width on the patched code; kept on any doubt). Local: sample 107.2, mut1 389.1, mut2 650.2, mut3 328.0, 0 misses; 6/6 control mutants agree with the real 28.8 s test |
+
+| v7 result | a0da634 | Sat 3:07 PM (BB-492799E2) | 170.5 s (169.154 sim + 1.30-1.37 CPU) | 0 | identical sim to v6: test_max_nodes is never selected on practice, B1 changes nothing there -> the 56.8 s heavy cost is test_execute_tpcds (+ generator_memory) |
+| v8 | 8a81501d9b72a421645d3837a3e87f0ff446678e | (Sat ~4:07 PM slot) | | | v7 + in-container tpcds check (parse+pickle all 99 queries; run the reached executed queries, or the 8 cheapest, on the patched code; compare with duckdb like the test). Local sim+CPU: sample 111.1 (v7 107.9), mut1 342.5 (393.5), mut2 584.1 (657.5), mut3 318.3 (331.6); 0 misses everywhere; per-query reproduction agrees with all 20 labeled tpcds outcomes |
+
+| v8 result | 8a81501 | Sat 4:07 PM (BB-DAE74558) | 155.1 s (147.7 sim + 7.4 CPU) | 0 | one tpcds dropped (-21.45 s sim), ~3 checks (+6.2 s CPU) |
+| v9 | 182dd75643183b84956032526752647ad6c61a34 | Sat 4:15 PM (BB-AB022CF1) | **139.5 s** (127.68 sim + 11.8 CPU) | 0 | tpcds check also for commits touching other tests/fixtures and tpc-ds.sql edits. Entered in final. |
+| v10 | 1b9877394fb6f03d621ae65d242996b489173b56 | (5:07 PM slot) | | | v9 + build-time TPC-DS tables / duckdb answers (identical-SQL reuse): same decisions, ~40% less CPU per check |
+
+| v10 | 1b98773 | (not submitted; folded into v11) | | | cached TPC-DS tables / duckdb answers |
+| v11 | 3bc699730b24c60d6bbca3985d7058b3ebe6cd82 | Sat 5:07 PM (BB-5F1CBFD4) | 154.3 s (149.134 sim + 5.2 CPU) | 0 | executor/planner edits: exact tpcds check or keep (validation: sampling wrongly dropped tpcds on 1 of 6 executor edits). Practice +21.45 s sim = one executor-edit commit now keeps tpcds |
+| v12 | fc75b8dda86412b49024e4bbb0eda1f000ca9cb0 | Sat 5:57 PM (BB-5702569D) | 154.4 s (149.134 sim + 5.27 CPU) | 0 | **FINAL PICK (set by Yorg, confirmed entered)**. Fixes a miss present since v5: edit inside a lambda in a class table (FUNCTIONS entry) -> also tests that look that key up. Fresh 40 mutants: v6 1 miss, v11 1 miss, v12 0 |
+
+| v12r | 3d20c67773819a701d6c175592690512ebb0ebc0 | Sat 7:55 PM (BB-BBF9BD91) | 154.4 s (149.134 sim + 5.24 CPU) | 0 | final pick Sat 8-9 PM, replaced by v12s. selector identical to v12; own README naming third-party libraries and starter-kit files (rules: "If your track takes a repository, name them in its README"; Sat 6:23 PM reuse rule). Pick as final in place of v12 |
+| probe 3 | 2cee7e2602f008353801ef89703e496dcfe766ae | Sat 7:58 PM (BB-E60D3E26) | 143.6 s (138.555 sim + 5.06 CPU) | 0 | RESULT: table-entry-only commits cost 10.6 s sim on practice and none breaks -> v13 (narrowing them) gains <= 10.6 s practice; not worth the miss risk. MEASUREMENT ONLY, never final: v12r, but commits that only edit entries of class/module dict/set tables select nothing. Entry cost on practice = 154.4 - (score - 300*misses). Local: sample 3/30 such commits (v12 7.0 s vs ideal 2.0), mutant sets 35/249 (v12 425 s vs ideal 119 s) |
+
+| v12s | 2f8594d8746b3946a9fe94c04587762c96483772 | Sat 8:57 PM (BB-E39FEC62) | 155.5 s (149.134 sim + 6.35 CPU; runs 7.10/6.35/5.28 CPU = scorer noise) | 0 | **FINAL PICK (Yorg, Sat ~9 PM)**. v12r + new-file guards (top-level .py shadows imports -> all; new sqlglot/typing/ module -> test_typing) + encoding-declaration guard (a 'comment' edit to a coding cookie in lines 1-2, or non-UTF-8 bytes, re-decodes the file; track page: "a change that only adds a comment is not promised to be harmless"). All local sets identical to v12. Multi-file batch 14/40 labeled, 0 misses |
+
+| v14 | 1ad0c905ad04155399352a442b01d3666d576f9d | Sat 10:06 PM (BB-A3BD731D) | 154.3 s (149.134 sim + 5.2 CPU) | 0 | **FINAL PICK (Yorg, Sat 10:10 PM)**. Repo made private after (allowed: organizers keep scored copies; make public again to submit). signature annotations harmless under future annotations; brand-new unreachable methods -> 0; import-only edits verified by importing the patched copy in fresh interpreters (same module load order + same bindings), else old rule; import-time readers of module names -> module users. Local: all practice-style sets identical to v12s, 0 misses; multi-file 40: 560.5 vs 563.0; real reverted upstream commits 121 (labeled by 4 sessions): v14 1691.6 vs v12s 1942.7, both 0 misses; docker sample 107.166. Validation batches done: v14mut 40 (1 breaks: circular import, caught) v14 103.8 vs v12s 440.8; v14mut2 40 (3 break: import-breaking, caught) v14 283.8 vs v12s 591.7; 0 misses everywhere. RECOMMENDED FINAL if practice shows 149.134 sim, 0 misses |
+
+| v15 (candidate, not submitted) | a8fa4f0 | | | | v14 + deleted methods nothing could call (name only in own def, never run) -> 0 (applies to 5 methods in all sqlglot); _sunder_ names excluded from both method rules (Enum calls _missing_/_generate_next_value_: a hole in v14's new-method rule, practically unreachable). All sets identical, 0 misses. Hold unless bundled with something bigger. |
+
+### RWX re-evaluation (Sat 10:30 PM)
+- Method confirmed: never-miss + precise selection. In-container test runs (net ~0, env risk), ML/probe-calibration (overfits practice), sampled tpcds on executor edits (1/6 wrong) all rejected with numbers.
+- Practice gap to leaders (~50 s) = tpcds kept on an executor edit (21.45 s, unsafe to drop: exact check costs 34 s CPU) + table-entry edits (10.6 s, none break; sample shows they are already key-level, v15-narrowing worth ~3-5 s, dropped) + zero-failure code mutations at 2-3 s each (irreducible without gambling). Sample: fixture/multi/comment kinds are at ideal; code excess 12.8 s.
+- New kinds measured on v14: annotation/new method/import-only/docstring/blank/comment/new function/new class/new test/test edits/error messages cheap; expensive: dict entry reorder (correctly ALL), new key in a dialect FUNCTIONS table (ALL via consumer propagation, deep), deleted dead method (fixed in v15).
+
+| v16 | 2c177f81377561d46f5fc9cf1dcfe200c86b4581 | (to submit Sun ~2:30 AM) | | | v14 + FIXES MISS HOLES found overnight: (1) deleted/renamed class with no own attributes (exp.Pos) -> also whoever ran code naming it; (2) a module-level name that disappears makes every `from M import name` site fail at import -> users of those modules (rebinding rule had hidden it); (3) modules that cannot import -> also test files loading them at collection (maps/collect.json.gz, lazy `from sqlglot.dialects import Snowflake`) or at run time (maps/runload.json.gz, imports inside functions, importlib over sqlglot/typing). Class delete/rename batches: v14 13/15 + 22/30 MISSED, v16 0/15 + 0/30. Plus: deleted *_sql handlers -> tests that ran them (40 labeled: 124.7 vs v14 587.0), dead methods deleted -> 0, files outside sqlglot/tests -> exact-name mentions (15 labeled: 4.2 vs 95.9), import check bounded 15 s, sunder names excluded. All sets 0 misses; sample identical; docker sample 107.166 |
+
+| v17 | 29776f14984a0526a5b3d589092e5ca04c0a3abf | Sun 9:24 AM (BB-A7C0B925) | 154.6 s (149.134 sim + 5.48 CPU) | 0 | v16 + deleted/renamed module-level functions are removed names (importers fail at import); tpcds check exact for deleted functions, always runs one query through the test's duckdb path, and both in-container checks import their test file's collection-time modules first. Definition delete/rename batch (34 labeled): v14 8 missed, v16 3 missed, v17 0. All sets 0 misses; docker sample 107.166. RECOMMENDED FINAL |
+
+| v18 | 2b5411aa67d1a29642fa7bd9f4e2f62380165717 | Sun 9:49 AM (BB-0382D513) | 154.2 s (149.134 sim + 5.04 CPU) | 0 | v17 + fixes 3 misses found by a fresh-eyes review agent: method renamed onto an inherited/earlier name (overrides it), __slots__ entry removed. Broadening only. Labeled: v17 3/3 missed, v18 0/3; all sets 0 misses; docker sample 107.166. FINAL |
+
+| v19 | 3be410cb3cc8b0e6e175dd73870c88592a5f6c53 | Sun 10:09 AM (BB-F327D610) | 154.6 s (149.134 sim + 5.42 CPU) | 0 | v18 + removed module-level names in test modules select importers' closure (tests/helpers.is_compiled rename: ~890 dialect tests missed by v18) |
+| v20 | b0d51cd2aafdb0242aa07610a91315ea58b14145 | Sun 10:12 AM (BB-6842F641) | 154.6 s (149.134 sim + 5.50 CPU) | 0 | final pick 10:15-10:45, replaced by v21. v19 + new class members also select tests that ran the class's code (Scope.__len__ etc.); new defs shadowing a bound name select its readers. Found by 3 parallel fresh-eyes reviewer agents (fixtures/test-side, module-level, class/function semantics). Broadening only; all sets 0 misses; docker sample 107.166. FINAL if it scores 149.134/0 |
+
+| v21 | fcc97eac6eb058d8a8ab69b8b9124d94b0233e81 | Sun 10:43 AM (BB-EF5E91A0) | 154.6 s (149.134 sim + 5.47 CPU) | 0 | **FINAL ENTRY (entered at cutoff)**. v20 + renamed data files, module-shadowing new packages, .pytest.ini/pytest.toml, class-attribute writes (state leaking across tests). Broadening only. |
+
+- Final-pick rule: lowest expected FINAL score, not practice rank. v9 (139.5 practice) has two known final risks
+  (executor sampling, lambda-in-table miss); v12 has none found. Done: 34 class-table/module/registry mutants
+  labeled with the full suite (24 break something): v12 0 misses (sim 253.9 s, ideal 104.6 s).
+  v12 totals: 205 labeled + 40 fresh + 34 new = 0 misses; 60 tpcds-code mutants 0 wrong drops; 70 harmless swaps 0 failures.
+
+- Quotas raised to 2/hour (Sat 4:06 PM). Board Sat 4:30 PM: 1212 114.6, RoboM 118.8, 67 125.6, Aqua 126.1; us 139.5 (~20th).
+- Goal reminder (Yorg): the final is unseen commits incl. new kinds; miss = 300 s. Choose the final by expected final
+  score, not practice rank. Running: tpcds-check false-pass experiment on 60 new mutants in executor/optimizer/
+  generator code (v9 drops tpcds on 17 of 26 selections; ground truth = all 99 queries on each patched tree).
+
+- Option C (per-query coverage of test_execute_tpcds) researched and dropped: typical changes reach 50-57 of the 57
+  executed queries, so tpcds cannot be pruned soundly and running its queries costs more than it saves.
+
+### RWX research after v6 practice (Sat noon)
+- v6 practice 169.154 s sim vs v5 173.307: only -4.2 s although the sample dropped 66 s. The sample is NOT
+  representative of practice (v5 matching on both was coincidence; v1 was 171.6 sample vs 208.5 practice).
+- Inference from the four practice scores (v1 208.454, v2 146.337 + 2 misses, v5 173.307, v6 169.154) vs every
+  version re-run on 205 local labeled commits: practice has real statement insertions (~27 s under v5/v6, 2 of
+  them break; they are not pass/no-op style, or v6 would have zeroed them) and class-table / module-level edits
+  that v1 over-selected (v1 -> v2 narrowing).
+- v6 excess on local sets: select-everything fallbacks 80/176/66 s (mut1/2/3), tpcds selected but not failing
+  78/57/13 s, other 54/73/81 s. Dropping the 5 heavy tests blindly would miss 19 of 205 commits.
+- B1 done locally (87be232, not submitted): class settings nobody reads -> tests covering the lines naming them
+  (mut1 438.5 -> 403.8 s, 0 misses everywhere).
+
+### RWX research, Sat 21 Nov (where v5's ~48 s gap to the leader went)
+- Board Sat: v5 174.5 s = 48th of 278; leader Aqua 126.1; top 10 <= 145.
+- v5 on the sample: 173.6 s vs 94.4 s perfect. 63 s of the 79 s excess was 3 commits that break nothing:
+  2haz (`is` -> `==` on an enum, 25.5 s), 66ks (`is None` -> `== None`, 24.8 s), 4d63 (a Snowflake
+  NUMERIC_ESCAPES value, 12.7 s). The first two select `test_execute_tpcds` (21.5 s) by coverage. The rest
+  is the 2 s per-worker floor on 6 untested mutants (~14 s).
+- `test_max_nodes` (28.8 s) and `test_generator_memory` (6.7 s) were selected 28 times in 205 labeled commits
+  and never failed; `test_execute_tpcds` drove the cost of 36 commits and failed in 15.
+- Running tests in the container does not pay: CPU is charged for the sum of test times (selection pays only
+  the busiest worker), and per-run overhead is 0.75-0.9 s for one dialect file, 6 s CPU for one optimizer test
+  (module setup). Simulated net gain on the four sets: -8 to +6 s. Dropped.
+- Packing (LPT over 1-8 workers) is already near optimal; the costs are in selection.
+- What worked (v6): a comparison-outcome profile of the pinned suite (weak-mutation analysis) proves operator
+  swaps harmless; no-op edits; module-name imports; receiver-class map for import-time reads.

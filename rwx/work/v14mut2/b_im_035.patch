@@ -1,0 +1,12 @@
+diff --git a/sqlglot/expressions/__init__.py b/sqlglot/expressions/__init__.py
+index 00feba57..4c365d32 100644
+--- a/sqlglot/expressions/__init__.py
++++ b/sqlglot/expressions/__init__.py
+@@ -45,6 +45,7 @@ from sqlglot.expressions.dml import DML  # noqa: F401,E402
+ from sqlglot.expressions.array import _ExplodeOuter  # noqa: F401,E402
+ 
+ from sqlglot.helper import subclasses
++from sqlglot.errors import ParseError  # noqa: F401
+ 
+ ALL_FUNCTIONS = subclasses(__name__, Func, {AggFunc, Anonymous, Func})
+ FUNCTION_BY_NAME = {name: func for func in ALL_FUNCTIONS for name in func.sql_names()}

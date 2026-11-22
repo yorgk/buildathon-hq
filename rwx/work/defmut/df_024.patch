@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/query.py b/sqlglot/expressions/query.py
+index 9f28e1ce..dd4dcc67 100644
+--- a/sqlglot/expressions/query.py
++++ b/sqlglot/expressions/query.py
+@@ -1304,7 +1304,7 @@ class Select(Expression, Query):
+             **opts,
+         )
+ 
+-    def sort_by(
++    def sort_by_v2(
+         self,
+         *expressions: ExpOrStr | None,
+         append: bool = True,

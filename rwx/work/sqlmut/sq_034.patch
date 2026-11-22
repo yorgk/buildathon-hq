@@ -1,0 +1,33 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..19d1e851 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -3231,28 +3231,6 @@ class Generator:
+     def pragma_sql(self, expression: exp.Pragma) -> str:
+         return f"PRAGMA {self.sql(expression, 'this')}"
+ 
+-    def lock_sql(self, expression: exp.Lock) -> str:
+-        if not self.LOCKING_READS_SUPPORTED:
+-            self.unsupported("Locking reads using 'FOR UPDATE/SHARE' are not supported")
+-            return ""
+-
+-        update = expression.args["update"]
+-        key = expression.args.get("key")
+-        if update:
+-            lock_type = "FOR NO KEY UPDATE" if key else "FOR UPDATE"
+-        else:
+-            lock_type = "FOR KEY SHARE" if key else "FOR SHARE"
+-        expressions = self.expressions(expression, flat=True)
+-        expressions = f" OF {expressions}" if expressions else ""
+-        wait = expression.args.get("wait")
+-
+-        if wait is not None:
+-            if isinstance(wait, exp.Literal):
+-                wait = f" WAIT {self.sql(wait)}"
+-            else:
+-                wait = " NOWAIT" if wait else " SKIP LOCKED"
+-
+-        return f"{lock_type}{expressions}{wait or ''}"
+ 
+     def literal_sql(self, expression: exp.Literal) -> str:
+         text = expression.this or ""

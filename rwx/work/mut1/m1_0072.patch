@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -1938,7 +1938,7 @@
+ 
+     # Whether a chain of colon extractions (x:y:z) is a single extraction with a merged
+     # path (x:y.z, e.g. Snowflake) or each colon extracts from the previous result (e.g. Databricks)
+-    COLON_CHAIN_IS_SINGLE_EXTRACT: t.ClassVar = True
++    COLON_CHAIN_IS_SINGLE_EXTRACT: t.ClassVar = False
+ 
+     # Whether or not a VALUES keyword needs to be followed by '(' to form a VALUES clause.
+     # If this is True and '(' is not found, the keyword will be treated as an identifier

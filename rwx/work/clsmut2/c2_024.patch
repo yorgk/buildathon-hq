@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/functions.py b/sqlglot/expressions/functions.py
+index 8607ab2e..38dc0702 100644
+--- a/sqlglot/expressions/functions.py
++++ b/sqlglot/expressions/functions.py
+@@ -195,7 +195,7 @@ class Float64(Expression, Func):
+     arg_types = {"this": True, "expression": False}
+ 
+ 
+-class Int64(Expression, Func):
++class Int64V2(Expression, Func):
+     pass
+ 
+ 

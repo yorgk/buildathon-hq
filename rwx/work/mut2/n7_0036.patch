@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -109,7 +109,7 @@
+ def _apply_base64_alphabet_replacements(
+     result: exp.Expr,
+     alphabet: exp.Expr | None,
+-    reverse: bool = False,
++    reverse: bool = True,
+ ) -> exp.Expr:
+     """
+     Translate base64 alphabet characters without cascading replacements.

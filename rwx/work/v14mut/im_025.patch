@@ -1,0 +1,13 @@
+diff --git a/sqlglot/typing/clickhouse.py b/sqlglot/typing/clickhouse.py
+index 5e048ff0..4b381f75 100644
+--- a/sqlglot/typing/clickhouse.py
++++ b/sqlglot/typing/clickhouse.py
+@@ -1,7 +1,7 @@
+ from __future__ import annotations
+ 
+-from sqlglot import exp
+ from sqlglot.typing import EXPRESSION_METADATA
++from sqlglot import exp
+ 
+ EXPRESSION_METADATA = {
+     **EXPRESSION_METADATA,

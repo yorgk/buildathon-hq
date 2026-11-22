@@ -1,0 +1,15 @@
+diff --git a/sqlglot/generators/drill.py b/sqlglot/generators/drill.py
+index e39f4085..ca0dccb1 100644
+--- a/sqlglot/generators/drill.py
++++ b/sqlglot/generators/drill.py
+@@ -106,6 +106,10 @@ class DrillGenerator(generator.Generator):
+         ),
+     }
+ 
++    @staticmethod
++    def _br_helper_742192(x: int = 1) -> int:
++        return 1
++
+     def bytestring_sql(self, expression: exp.ByteString) -> str:
+         if expression.args.get("is_bytes"):
+             return super().bytestring_sql(expression)

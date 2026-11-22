@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_exasol.py::TestExasol::test_number_functions", "tests/dialects/test_oracle.py::TestOracle::test_datetrunc", "tests/dialects/test_oracle.py::TestOracle::test_trunc", "tests/dialects/test_teradata.py::TestTeradata::test_trunc"], "collerr": [], "exit": 1}

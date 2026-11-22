@@ -1,0 +1,12 @@
+diff --git a/sqlglot/executor/python.py b/sqlglot/executor/python.py
+index 0000000..1111111 100644
+--- a/sqlglot/executor/python.py
++++ b/sqlglot/executor/python.py
+@@ -421,6 +421,7 @@
+ 
+     def aggregate(self, step, context):
+         group_by = self.generate_tuple(step.group.values())
++        # Cheap check first
+         aggregations = self.generate_tuple(step.aggregations)
+         operands = self.generate_tuple(step.operands)
+ 

@@ -1,0 +1,46 @@
+diff --git a/sqlglot/generators/postgres.py b/sqlglot/generators/postgres.py
+index 1db4172c..c9c0a1a3 100644
+--- a/sqlglot/generators/postgres.py
++++ b/sqlglot/generators/postgres.py
+@@ -362,9 +362,6 @@ class PostgresGenerator(generator.Generator):
+         exp.BitwiseXor: lambda self, e: self.binary(e, "#"),
+         exp.BitwiseXorAgg: rename_func("BIT_XOR"),
+         exp.ColumnDef: transforms.preprocess([_auto_increment_to_serial, _serial_to_generated]),
+-        exp.ConvertToCharset: lambda self, e: self.func(
+-            "CONVERT", e.this, e.args.get("source"), e.args["dest"]
+-        ),
+         exp.CurrentDate: no_paren_current_date_sql,
+         exp.CurrentTimestamp: lambda *_: "CURRENT_TIMESTAMP",
+         exp.CurrentUser: lambda *_: "CURRENT_USER",
+diff --git a/sqlglot/parsers/postgres.py b/sqlglot/parsers/postgres.py
+index eba62eab..ccc0d9d0 100644
+--- a/sqlglot/parsers/postgres.py
++++ b/sqlglot/parsers/postgres.py
+@@ -370,15 +370,6 @@ class PostgresParser(parser.Parser):
+ 
+         return self.expression(exp.Extract(this=part, expression=value))
+ 
+-    def _parse_convert(self, strict: bool, safe: bool | None = None) -> exp.Expr | None:
+-        args = self._parse_csv(self._parse_assignment)
+-        return self.validate_expression(
+-            exp.ConvertToCharset(
+-                this=seq_get(args, 0), source=seq_get(args, 1), dest=seq_get(args, 2)
+-            ),
+-            args,
+-        )
+-
+     def _parse_unique(self) -> exp.UniqueColumnConstraint:
+         return self.expression(
+             exp.UniqueColumnConstraint(
+diff --git a/sqlglot/typing/postgres.py b/sqlglot/typing/postgres.py
+index 18fd7680..1a0ae4de 100644
+--- a/sqlglot/typing/postgres.py
++++ b/sqlglot/typing/postgres.py
+@@ -60,7 +60,6 @@ EXPRESSION_METADATA = {
+     **{
+         expr_type: {"returns": exp.DType.VARBINARY}
+         for expr_type in {
+-            exp.ConvertToCharset,
+             exp.Decode,
+         }
+     },

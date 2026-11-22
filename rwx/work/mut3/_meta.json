@@ -1,0 +1,452 @@
+{
+ "r11_0000": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/tokenizer_core.py"
+  ]
+ },
+ "r11_0001": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "r11_0002": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "r11_0003": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/generators/bigquery.py"
+  ]
+ },
+ "r11_0004": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ]
+ },
+ "r11_0005": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "r11_0006": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/generators/clickhouse.py"
+  ]
+ },
+ "r11_0007": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ]
+ },
+ "r11_0008": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generators/mysql.py"
+  ]
+ },
+ "r11_0009": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/generators/clickhouse.py"
+  ]
+ },
+ "r11_0010": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generators/presto.py"
+  ]
+ },
+ "r11_0011": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/parsers/trino.py"
+  ]
+ },
+ "r11_0012": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/lineage.py"
+  ]
+ },
+ "r11_0013": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/dialects/dremio.py"
+  ]
+ },
+ "r11_0014": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generators/spark.py"
+  ]
+ },
+ "r11_0015": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/parsers/risingwave.py"
+  ]
+ },
+ "r11_0016": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/tokens.py"
+  ]
+ },
+ "r11_0017": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ]
+ },
+ "r11_0018": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/expressions/query.py"
+  ]
+ },
+ "r11_0019": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/lineage.py"
+  ]
+ },
+ "r11_0020": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "r11_0021": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ]
+ },
+ "r11_0022": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ]
+ },
+ "r11_0023": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/lineage.py"
+  ]
+ },
+ "r11_0024": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/dialects/hive.py"
+  ]
+ },
+ "r11_0025": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/parsers/mysql.py"
+  ]
+ },
+ "r11_0026": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "r11_0027": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ]
+ },
+ "r11_0028": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/expressions/query.py"
+  ]
+ },
+ "r11_0029": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/optimizer/scope.py"
+  ]
+ },
+ "r11_0030": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "r11_0031": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "r11_0032": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "r11_0033": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/dialects/bigquery.py"
+  ]
+ },
+ "r11_0034": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "r11_0035": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "r11_0036": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "r11_0037": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/parsers/clickhouse.py"
+  ]
+ },
+ "r11_0038": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/optimizer/simplify.py"
+  ]
+ },
+ "r11_0039": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/dialects/mysql.py"
+  ]
+ },
+ "r11_0040": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "r11_0041": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/parsers/doris.py"
+  ]
+ },
+ "r11_0042": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generators/clickhouse.py"
+  ]
+ },
+ "r11_0043": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/planner.py"
+  ]
+ },
+ "r11_0044": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/generators/clickhouse.py"
+  ]
+ },
+ "r11_0045": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/dialects/dialect.py"
+  ]
+ },
+ "r11_0046": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/parsers/hive.py"
+  ]
+ },
+ "r11_0047": {
+  "kind": "rename",
+  "sub": [
+   "rename"
+  ],
+  "files": [
+   "sqlglot/generators/mysql.py"
+  ]
+ },
+ "r11_0048": {
+  "kind": "decorator",
+  "sub": [
+   "decorator"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "r11_0049": {
+  "kind": "registry",
+  "sub": [
+   "registry"
+  ],
+  "files": [
+   "sqlglot/generators/hive.py"
+  ]
+ }
+}

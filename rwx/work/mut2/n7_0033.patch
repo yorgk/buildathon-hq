@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -4160,6 +4160,7 @@
+         if consume_pipe and self._match(TokenType.PIPE_GT, advance=False):
+             if isinstance(query, exp.Query):
+                 query = self._parse_pipe_syntax_query(query)
++                query = self._parse_pipe_syntax_query(query)
+                 query = query.subquery(copy=False) if query and table else query
+ 
+         return query

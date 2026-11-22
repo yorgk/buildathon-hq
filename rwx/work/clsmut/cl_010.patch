@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/temporal.py b/sqlglot/expressions/temporal.py
+index 7418c0e5..77505afc 100644
+--- a/sqlglot/expressions/temporal.py
++++ b/sqlglot/expressions/temporal.py
+@@ -540,8 +540,6 @@ class TsOrDsToTimestamp(Expression, Func):
+     pass
+ 
+ 
+-class UnixDate(Expression, Func):
+-    pass
+ 
+ 
+ class UnixMicros(Expression, Func):

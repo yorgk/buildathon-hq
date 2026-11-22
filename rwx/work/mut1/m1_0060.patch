@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -2808,7 +2808,7 @@
+     inst = maybe_copy(instance, copy)
+ 
+     existing = inst.args.get(arg)
+-    if append and existing is not None:
++    if append and existing is None:
+         filtered = [existing.this if into else existing] + filtered
+ 
+     node = and_(*filtered, dialect=dialect, copy=copy, **opts)

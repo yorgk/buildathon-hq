@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -9849,7 +9849,7 @@
+                 kind = f"{kind} {self._prev.text.upper()}"
+                 tables = self._parse_table(schema=True, is_db_reference=True)
+         elif self._match_text_seq("DATABASE"):
+-            tables = self._parse_table(schema=True, is_db_reference=True)
++            tables = self._parse_table(schema=True, is_db_reference=False)
+         elif self._match_text_seq("CLUSTER"):
+             tables = self._parse_table()
+         # Try matching inner expr keywords before fallback to parse table.

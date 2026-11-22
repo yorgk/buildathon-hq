@@ -1,0 +1,15 @@
+diff --git a/sqlglot/parsers/databricks.py b/sqlglot/parsers/databricks.py
+index ff179dab..1b877ccb 100644
+--- a/sqlglot/parsers/databricks.py
++++ b/sqlglot/parsers/databricks.py
+@@ -81,6 +81,10 @@ class DatabricksParser(SparkParser):
+         command.set("this", start.text.upper())
+         return self.expression(command)
+ 
++    @staticmethod
++    def _br_helper_793919(x: int = 1) -> int:
++        return 1
++
+     def _parse_curdate(self) -> exp.CurrentDate:
+         # CURDATE, an alias for CURRENT_DATE, has optional parentheses
+         if self._match(TokenType.L_PAREN):

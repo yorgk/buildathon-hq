@@ -1,0 +1,28 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..47b033a0 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -1655,23 +1655,6 @@ class Generator:
+ 
+         return f"{alias_sql}{key_expressions} AS {materialized or ''}{self.wrap(expression)}"
+ 
+-    def tablealias_sql(self, expression: exp.TableAlias) -> str:
+-        alias = self.sql(expression, "this")
+-        columns = self.expressions(expression, key="columns", flat=True)
+-        columns = f"({columns})" if columns else ""
+-
+-        if (
+-            columns
+-            and not self.SUPPORTS_TABLE_ALIAS_COLUMNS
+-            and not (self.SUPPORTS_NAMED_CTE_COLUMNS and isinstance(expression.parent, exp.CTE))
+-        ):
+-            columns = ""
+-            self.unsupported("Named columns are not supported in table alias.")
+-
+-        if not alias and not self.dialect.UNNEST_COLUMN_ONLY:
+-            alias = self._next_name()
+-
+-        return f"{alias}{columns}"
+ 
+     def bitstring_sql(self, expression: exp.BitString) -> str:
+         this = self.sql(expression, "this")

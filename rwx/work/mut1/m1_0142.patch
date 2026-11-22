@@ -1,0 +1,12 @@
+diff --git a/sqlglot/typing/hive.py b/sqlglot/typing/hive.py
+index 0000000..1111111 100644
+--- a/sqlglot/typing/hive.py
++++ b/sqlglot/typing/hive.py
+@@ -17,7 +17,6 @@
+         or expression.this.unnest().is_number
+     ):
+         return self._set_type(expression, exp.DType.UNKNOWN)
+-    return self._set_type(expression, exp.DType.BIGINT)
+ 
+ 
+ EXPRESSION_METADATA = {

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -3239,7 +3239,6 @@
+         timestamp = rename_func("MAKE_TIMESTAMP")(self, expression)
+         return f"CAST({timestamp} AS TIMESTAMPTZ)"
+ 
+-    @unsupported_args("nano")
+     def timestamptzfromparts_sql(self, expression: exp.TimestampTzFromParts) -> str:
+         # Extract zone before popping
+         zone = expression.args.get("zone")

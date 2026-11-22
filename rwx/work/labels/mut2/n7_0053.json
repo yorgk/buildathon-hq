@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_starrocks.py::TestStarrocks::test_generate_date_array", "tests/dialects/test_starrocks.py::TestStarrocks::test_unnest"], "collerr": [], "exit": 1}

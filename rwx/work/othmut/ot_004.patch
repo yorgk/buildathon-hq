@@ -1,0 +1,10 @@
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 6cbca8be..9f5df222 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -107,3 +107,5 @@ By contributing, you agree that your contributions will be licensed under its MI
+ ## References
+ 
+ This document was adapted from [briandk's template](https://gist.github.com/briandk/3d2e8b3ec8daf5a27a62).
++
++Thanks!

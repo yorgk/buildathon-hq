@@ -1,0 +1,15 @@
+diff --git a/sqlglot/parsers/athena.py b/sqlglot/parsers/athena.py
+index b1a71140..cbcc76c9 100644
+--- a/sqlglot/parsers/athena.py
++++ b/sqlglot/parsers/athena.py
+@@ -21,6 +21,10 @@ class AthenaTrinoParser(TrinoParser):
+ 
+     DDL_SELECT_TOKENS = {*TrinoParser.DDL_SELECT_TOKENS, TokenType.USING}
+ 
++    @property
++    def _br_helper_479545(self) -> int:
++        return 1
++
+     def _parse_ddl_select(self) -> exp.Expr | None:
+         if self._match(TokenType.USING):
+             return self._parse_as_command(self._prev)

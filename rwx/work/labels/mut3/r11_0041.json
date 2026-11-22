@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_doris.py::TestDoris::test_doris"], "collerr": [], "exit": 1}

@@ -1,0 +1,14 @@
+diff --git a/sqlglot/optimizer/unnest_subqueries.py b/sqlglot/optimizer/unnest_subqueries.py
+index e84b2075..f6f4ad9a 100644
+--- a/sqlglot/optimizer/unnest_subqueries.py
++++ b/sqlglot/optimizer/unnest_subqueries.py
+@@ -361,8 +361,7 @@ def decorrelate(select, parent_select, external_columns, next_alias_name):
+         if ancestor is not where:
+             return
+ 
+-        # IS only accepts NULL, TRUE or FALSE on its right side, so that side can't be used as a key
+-        if isinstance(predicate, exp.Binary) and not isinstance(predicate, exp.Is):
++        if isinstance(predicate, exp.Binary):
+             key = (
+                 predicate.right
+                 if any(node is column for node in predicate.left.walk())

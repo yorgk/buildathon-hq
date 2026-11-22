@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/spark.py b/sqlglot/generators/spark.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/spark.py
++++ b/sqlglot/generators/spark.py
+@@ -170,7 +170,7 @@
+     def arrayinsert_sql(self, expression: exp.ArrayInsert, index_offset: int = 0) -> str:
+         return super().arrayinsert_sql(expression, index_offset=1)
+ 
+-    def bracket_sql(self, expression: exp.Bracket) -> str:
++    def bracket_sql_old(self, expression: exp.Bracket) -> str:
+         if expression.args.get("safe"):
+             key = seq_get(self.bracket_offset_expressions(expression, index_offset=1), 0)
+             return self.func("TRY_ELEMENT_AT", expression.this, key)

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/tsql.py b/sqlglot/parsers/tsql.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/tsql.py
++++ b/sqlglot/parsers/tsql.py
+@@ -491,7 +491,7 @@
+         if self._match(TokenType.PARAMETER):
+             param = self._parse_parameter()
+             if self._match(TokenType.EQ):
+-                return_status = param
++                pass
+             else:
+                 self._retreat(index)
+ 

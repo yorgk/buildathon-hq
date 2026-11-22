@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..8c1538c3 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -2586,9 +2586,6 @@ class DuckDBGenerator(generator.Generator):
+         self.unsupported("ENCRYPT_RAW is not supported in DuckDB")
+         return self.function_fallback_sql(expression)
+ 
+-    def parseurl_sql(self, expression: exp.ParseUrl) -> str:
+-        self.unsupported("PARSE_URL is not supported in DuckDB")
+-        return self.function_fallback_sql(expression)
+ 
+     def parseip_sql(self, expression: exp.ParseIp) -> str:
+         self.unsupported("PARSE_IP is not supported in DuckDB")

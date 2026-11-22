@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb", "tests/dialects/test_duckdb.py::TestDuckDB::test_format", "tests/dialects/test_duckdb.py::TestDuckDB::test_format_literal"], "collerr": [], "exit": 1}

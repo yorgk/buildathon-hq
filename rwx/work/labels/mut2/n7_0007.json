@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_presto.py::TestPresto::test_cast"], "collerr": [], "exit": 1}

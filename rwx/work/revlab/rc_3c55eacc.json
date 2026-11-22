@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_bigquery.py::TestBigQuery::test_timestamp_diff_date_overloads", "tests/dialects/test_mysql.py::TestMySQL::test_timestampdiff"], "collerr": [], "exit": 1, "ntests": -1}

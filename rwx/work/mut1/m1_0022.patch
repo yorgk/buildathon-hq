@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/hive.py b/sqlglot/parsers/hive.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/hive.py
++++ b/sqlglot/parsers/hive.py
+@@ -193,7 +193,7 @@
+             return None
+ 
+         args = self._parse_wrapped_csv(self._parse_lambda)
+-        row_format_before = self._parse_row_format(match_row=True)
++        row_format_before = self._parse_row_format(match_row=False)
+ 
+         record_writer = None
+         if self._match_text_seq("RECORDWRITER"):

@@ -1,0 +1,13 @@
+diff --git a/tests/dialects/test_mysql.py b/tests/dialects/test_mysql.py
+index 0000000..1111111 100644
+--- a/tests/dialects/test_mysql.py
++++ b/tests/dialects/test_mysql.py
+@@ -1775,7 +1775,7 @@
+             "GROUP_CONCAT(DISTINCT a, b, c SEPARATOR '')",
+             write={
+                 "mysql": "GROUP_CONCAT(DISTINCT CONCAT(a, b, c) SEPARATOR '')",
+-                "sqlite": "GROUP_CONCAT(DISTINCT a || b || c, '')",
++                "sqlite": "a || b || c, '')",
+                 "tsql": "STRING_AGG(a + b + c, '')",
+                 "databricks": "LISTAGG(DISTINCT CONCAT(a, b, c), '')",
+                 "postgres": "STRING_AGG(DISTINCT a || b || c, '')",

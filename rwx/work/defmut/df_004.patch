@@ -1,0 +1,16 @@
+diff --git a/sqlglot/generators/spark2.py b/sqlglot/generators/spark2.py
+index 1871ca77..e6408243 100644
+--- a/sqlglot/generators/spark2.py
++++ b/sqlglot/generators/spark2.py
+@@ -72,11 +72,6 @@ def _map_sql(self: Spark2Generator, expression: exp.Map) -> str:
+     return self.func("MAP_FROM_ARRAYS", keys, values)
+ 
+ 
+-def _str_to_date(self: Spark2Generator, expression: exp.StrToDate) -> str:
+-    time_format = self.format_time(expression)
+-    if time_format == HIVE_DATE_FORMAT:
+-        return self.func("TO_DATE", expression.this)
+-    return self.func("TO_DATE", expression.this, time_format)
+ 
+ 
+ def _unix_to_time_sql(self: Spark2Generator, expression: exp.UnixToTime) -> str:

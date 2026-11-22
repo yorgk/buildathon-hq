@@ -1,0 +1,40 @@
+diff --git a/sqlglot/generators/mysql.py b/sqlglot/generators/mysql.py
+index 91c1fef1..b1801686 100644
+--- a/sqlglot/generators/mysql.py
++++ b/sqlglot/generators/mysql.py
+@@ -150,13 +150,7 @@ class MySQLGenerator(generator.Generator):
+     )
+ 
+     TRANSFORMS = {
+-        # The base Postgres-style array operators (@>, <@) don't exist in MySQL, so drop
+-        # them to let arraycontainsall_sql / arraycontainedby_sql flag them as unsupported
+-        **{
+-            k: v
+-            for k, v in generator.Generator.TRANSFORMS.items()
+-            if k not in {exp.ArrayContainsAll, exp.ArrayContainedBy}
+-        },
++        **generator.Generator.TRANSFORMS,
+         exp.ArrayAgg: rename_func("GROUP_CONCAT"),
+         exp.BitwiseAndAgg: rename_func("BIT_AND"),
+         exp.BitwiseOrAgg: rename_func("BIT_OR"),
+diff --git a/tests/dialects/test_postgres.py b/tests/dialects/test_postgres.py
+index deafcb2f..b3dc866c 100644
+--- a/tests/dialects/test_postgres.py
++++ b/tests/dialects/test_postgres.py
+@@ -938,16 +938,6 @@ FROM json_data, field_ids""",
+                 "postgres": "SELECT ARRAY[1, 2, 3] @> ARRAY[1, 2]",
+             },
+         )
+-        self.validate_all(
+-            "SELECT a @> b, a <@ b",
+-            write={
+-                "doris": UnsupportedError,
+-                "mysql": UnsupportedError,
+-                "postgres": "SELECT a @> b, a <@ b",
+-                "singlestore": UnsupportedError,
+-                "starrocks": "SELECT ARRAY_CONTAINS_ALL(a, b), ARRAY_CONTAINS_ALL(b, a)",
+-            },
+-        )
+         self.validate_all(
+             "SELECT REGEXP_REPLACE('mr .', '[^a-zA-Z]', '', 'g')",
+             write={

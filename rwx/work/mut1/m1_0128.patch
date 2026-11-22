@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -2731,7 +2731,7 @@
+         step = len(columns) // len(in_exprs)
+ 
+         suffix = ""
+-        if len(expression.expressions) != 1 or expression.expressions[0].alias:
++        if len(expression.expressions) != 1 or expression.expressions[1].alias:
+             # Derive the per-value suffix from the first stored column vs the first IN-list value.
+             # This correctly handles dialects (e.g. Spark single-agg) that ignore agg aliases.
+             first_base = (

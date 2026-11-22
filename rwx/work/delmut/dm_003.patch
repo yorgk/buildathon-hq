@@ -1,0 +1,17 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..8af24743 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -9318,12 +9318,6 @@ class Parser:
+             return self.PRIMARY_PARSERS[TokenType.NULL](self, self._prev)
+         return self._parse_placeholder()
+ 
+-    def _parse_boolean(self) -> exp.Expr | None:
+-        if self._match(TokenType.TRUE):
+-            return self.PRIMARY_PARSERS[TokenType.TRUE](self, self._prev)
+-        if self._match(TokenType.FALSE):
+-            return self.PRIMARY_PARSERS[TokenType.FALSE](self, self._prev)
+-        return self._parse_placeholder()
+ 
+     def _parse_star(self) -> exp.Expr | None:
+         if self._match(TokenType.STAR):

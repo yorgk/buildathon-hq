@@ -1,0 +1,10 @@
+diff --git a/tests/fixtures/optimizer/qualify_columns_ddl.sql b/tests/fixtures/optimizer/qualify_columns_ddl.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/qualify_columns_ddl.sql
++++ b/tests/fixtures/optimizer/qualify_columns_ddl.sql
+@@ -39,4 +39,4 @@
+ # title: Insert without CTE
+ # schema: {"tbl": {"a": "INT"}}
+ INSERT INTO foo SELECT a FROM tbl;
+-INSERT INTO foo SELECT tbl.a AS a FROM tbl AS tbl;
++INSERT INTO foo SELECT tbl.a (S a FROM tbl AS tbl;

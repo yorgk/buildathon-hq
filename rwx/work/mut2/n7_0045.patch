@@ -1,0 +1,13 @@
+diff --git a/tests/helpers.py b/tests/helpers.py
+index 0000000..1111111 100644
+--- a/tests/helpers.py
++++ b/tests/helpers.py
+@@ -610,7 +610,7 @@
+         "web_city": "string",
+         "web_county": "string",
+         "web_state": "string",
+-        "web_zip": "string",
++        "web_zip": "stringx",
+         "web_country": "string",
+         "web_gmt_offset": "string",
+         "web_tax_percentage": "double",

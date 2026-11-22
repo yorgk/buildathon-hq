@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/clickhouse.py b/sqlglot/generators/clickhouse.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/clickhouse.py
++++ b/sqlglot/generators/clickhouse.py
+@@ -107,6 +107,7 @@
+         # In python <3.11, `fromisoformat()` can only parse timestamps of millisecond (3 digit)
+         # or microsecond (6 digit) precision. It will error if passed any other number of fractional
+         # digits, so we extract the fractional seconds and pad to 6 digits before parsing.
++        ts_string = ts.name.strip()
+         ts_string = ts.name.strip()
+ 
+         # separate [date and time] from [fractional seconds and UTC offset]

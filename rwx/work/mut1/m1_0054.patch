@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/identity.sql b/tests/fixtures/identity.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/identity.sql
++++ b/tests/fixtures/identity.sql
+@@ -973,7 +973,7 @@
+ CREATE INDEX i ON t(c "nulls")
+ GRANT SELECT ON TABLE t TO "role"
+ ANALYZE "verbose"
+-ANALYZE "tables"
++ANALYZE "ta1les"
+ ANALYZE "database"
+ CREATE TABLE t (a INT, UNIQUE "key" (a))
+ USE "role"

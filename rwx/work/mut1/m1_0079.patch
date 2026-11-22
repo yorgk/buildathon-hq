@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/qualify_columns.py b/sqlglot/optimizer/qualify_columns.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/qualify_columns.py
++++ b/sqlglot/optimizer/qualify_columns.py
+@@ -957,7 +957,7 @@
+         positional_identifier = source_identifier.copy()
+     else:
+         positional_identifier = exp.to_identifier(positional_name)
+-        resolver.dialect.quote_identifier(positional_identifier, identify=False)
++        resolver.dialect.quote_identifier(positional_identifier, identify=True)
+ 
+     column.set("this", positional_identifier)
+ 

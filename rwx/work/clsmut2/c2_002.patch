@@ -1,0 +1,42 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..70f157f5 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -754,10 +754,10 @@ class Expr:
+     def __rmod__(self, other: t.Any) -> Mod:
+         raise NotImplementedError
+ 
+-    def __pow__(self, other: t.Any) -> Pow:
++    def __pow__(self, other: t.Any) -> PowV2:
+         raise NotImplementedError
+ 
+-    def __rpow__(self, other: t.Any) -> Pow:
++    def __rpow__(self, other: t.Any) -> PowV2:
+         raise NotImplementedError
+ 
+     def __and__(self, other: t.Any) -> And:
+@@ -1550,11 +1550,11 @@ class Expression(Expr):
+     def __rmod__(self, other: t.Any) -> Mod:
+         return self._binop(Mod, other, reverse=True)
+ 
+-    def __pow__(self, other: t.Any) -> Pow:
+-        return self._binop(Pow, other)
++    def __pow__(self, other: t.Any) -> PowV2:
++        return self._binop(PowV2, other)
+ 
+-    def __rpow__(self, other: t.Any) -> Pow:
+-        return self._binop(Pow, other, reverse=True)
++    def __rpow__(self, other: t.Any) -> PowV2:
++        return self._binop(PowV2, other, reverse=True)
+ 
+     def __and__(self, other: t.Any) -> And:
+         return self._binop(And, other)
+@@ -2387,7 +2387,7 @@ class Xor(Expression, Connector, Func):
+     arg_types = {"this": True, "expression": True, "round_input": False}
+ 
+ 
+-class Pow(Expression, Binary, Func):
++class PowV2(Expression, Binary, Func):
+     _sql_names = ["POWER", "POW"]
+ 
+ 

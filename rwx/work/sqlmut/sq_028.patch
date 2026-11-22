@@ -1,0 +1,15 @@
+diff --git a/sqlglot/generators/mysql.py b/sqlglot/generators/mysql.py
+index 91c1fef1..aedb22f7 100644
+--- a/sqlglot/generators/mysql.py
++++ b/sqlglot/generators/mysql.py
+@@ -867,10 +867,6 @@ class MySQLGenerator(generator.Generator):
+     def partitionbylistproperty_sql(self, expression: exp.PartitionByListProperty) -> str:
+         return self._partition_by_sql(expression, "LIST")
+ 
+-    def partitionlist_sql(self, expression: exp.PartitionList) -> str:
+-        name = self.sql(expression, "this")
+-        values = self.expressions(expression, flat=True)
+-        return f"PARTITION {name} VALUES IN ({values})"
+ 
+     def partitionrange_sql(self, expression: exp.PartitionRange) -> str:
+         name = self.sql(expression, "this")

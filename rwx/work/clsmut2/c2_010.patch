@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/ddl.py b/sqlglot/expressions/ddl.py
+index cadf4244..29366cf2 100644
+--- a/sqlglot/expressions/ddl.py
++++ b/sqlglot/expressions/ddl.py
+@@ -394,8 +394,6 @@ class Command(Expression):
+     _hash_raw_args = True
+ 
+ 
+-class Transaction(Expression):
+-    arg_types = {"this": False, "modes": False, "mark": False}
+ 
+ 
+ class Commit(Expression):

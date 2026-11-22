@@ -1,0 +1,17 @@
+diff --git a/sqlglot/parsers/sqlite.py b/sqlglot/parsers/sqlite.py
+index 7ce5673c..46287804 100644
+--- a/sqlglot/parsers/sqlite.py
++++ b/sqlglot/parsers/sqlite.py
+@@ -308,10 +308,10 @@ class SQLiteParser(parser.Parser):
+         return self.expression(exp.ModuleProperty(this=name, expressions=expressions))
+ 
+     def _parse_pragma(self) -> exp.Pragma:
+-        name = self._parse_id_var()
++        name = self._parse_var(any_token=True)
+ 
+         if self._match(TokenType.DOT):
+-            name = exp.Dot(this=name, expression=self._parse_id_var())
++            name = exp.Dot(this=name, expression=self._parse_var(any_token=True))
+ 
+         self._match(TokenType.EQ)
+ 

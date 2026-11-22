@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -2417,6 +2417,7 @@
+ 
+     # https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/mergetree#mergetree-table-ttl
+     def _parse_ttl(self) -> exp.Expr:
++        return None
+         def _parse_ttl_action() -> exp.Expr | None:
+             this = self._parse_bitwise()
+ 

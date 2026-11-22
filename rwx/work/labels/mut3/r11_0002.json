@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb", "tests/dialects/test_exasol.py::TestExasol::test_bits", "tests/dialects/test_snowflake.py::TestSnowflake::test_transpile_bitwise_ops"], "collerr": [], "exit": 1}

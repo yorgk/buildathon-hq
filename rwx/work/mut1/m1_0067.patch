@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/pushdown_projections.py b/sqlglot/optimizer/pushdown_projections.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/pushdown_projections.py
++++ b/sqlglot/optimizer/pushdown_projections.py
+@@ -531,7 +531,7 @@
+ def _output_column_refs(expression: exp.Expr, scoped: bool) -> set[str]:
+     refs: set[str] = set()
+ 
+-    for arg in ("order", "sort", "distribute", "cluster"):
++    for arg in ("order", "sort", "distribute", "clusterx"):
+         node = expression.args.get(arg)
+         if node:
+             columns = find_all_in_scope(node, exp.Column) if scoped else node.find_all(exp.Column)

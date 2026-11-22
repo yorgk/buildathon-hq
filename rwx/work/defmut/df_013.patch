@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..7c42bdf9 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -40,7 +40,7 @@ if t.TYPE_CHECKING:
+ 
+ logger = logging.getLogger("sqlglot")
+ 
+-SQLGLOT_META: str = "sqlglot.meta"
++SQLGLOT_META_V2: str = "sqlglot.meta"
+ SQLGLOT_ANONYMOUS = "sqlglot.anonymous"
+ TABLE_PARTS = ("this", "db", "catalog")
+ COLUMN_PARTS = ("this", "table", "db", "catalog")

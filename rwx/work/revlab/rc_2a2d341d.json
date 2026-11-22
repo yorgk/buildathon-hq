@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_sqlite.py::TestSQLite::test_length_null_terminated_text", "tests/dialects/test_sqlite.py::TestSQLite::test_round", "tests/dialects/test_sqlite.py::TestSQLite::test_sqlite", "tests/dialects/test_sqlite.py::TestSQLite::test_unicode"], "collerr": [], "exit": 1, "ntests": -1}

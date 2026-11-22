@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_postgres.py::TestPostgres::test_regexp_replace_omitted_replacement"], "collerr": [], "exit": 1, "ntests": -1}

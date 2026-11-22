@@ -1,0 +1,16 @@
+diff --git a/sqlglot/generators/spark2.py b/sqlglot/generators/spark2.py
+index 1871ca77..e0fc88c1 100644
+--- a/sqlglot/generators/spark2.py
++++ b/sqlglot/generators/spark2.py
+@@ -288,11 +288,6 @@ class Spark2Generator(HiveGenerator):
+ 
+         return super(HiveGenerator, self).cast_sql(expression, safe_prefix=safe_prefix)
+ 
+-    def fileformatproperty_sql(self, expression: exp.FileFormatProperty) -> str:
+-        if expression.args.get("hive_format"):
+-            return super().fileformatproperty_sql(expression)
+-
+-        return f"USING {expression.name.upper()}"
+ 
+     def optionsproperty_sql(self, expression: exp.OptionsProperty) -> str:
+         return f"OPTIONS ({self.expressions(expression, flat=True)})"

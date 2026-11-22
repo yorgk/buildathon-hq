@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -1563,6 +1563,7 @@
+             agg_arg = agg_arg.this
+         else:
+             self.unsupported("Unable to rewrite FILTER into the aggregate's arguments")
++            self.unsupported("Unable to rewrite FILTER into the aggregate's arguments")
+             return self.sql(expression.this)
+ 
+     # Folding the condition into COUNT_IF's predicate avoids an IF that returns a predicate, which

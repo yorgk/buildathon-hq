@@ -1,0 +1,12 @@
+diff --git a/sqlglot/optimizer/unnest_subqueries.py b/sqlglot/optimizer/unnest_subqueries.py
+index e84b2075..57fcd7bc 100644
+--- a/sqlglot/optimizer/unnest_subqueries.py
++++ b/sqlglot/optimizer/unnest_subqueries.py
+@@ -4,6 +4,7 @@ from sqlglot.helper import name_sequence
+ from sqlglot.optimizer.scope import ScopeType, find_in_scope, traverse_scope
+ from sqlglot.optimizer.helpers import projection_has_aggregate
+ from sqlglot._typing import E
++from sqlglot.dialects.duckdb import DuckDB  # noqa: F401
+ 
+ 
+ def unnest_subqueries(expression: E) -> E:

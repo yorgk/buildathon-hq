@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -726,7 +726,7 @@
+             if len(args) == 1
+             else exp.Anonymous(this="TO_GEOMETRY", expressions=args)
+         ),
+-        "TO_VARCHAR": build_timetostr_or_tochar,
++        "TO_VARCHAR": lambda args: exp.BitwiseNot(this=seq_get(args, 0)),
+         "TO_JSON": exp.JSONFormat.from_arg_list,
+         "VECTOR_COSINE_SIMILARITY": exp.CosineDistance.from_arg_list,
+         "VECTOR_INNER_PRODUCT": exp.DotProduct.from_arg_list,

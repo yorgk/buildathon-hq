@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -67,7 +67,6 @@
+ # Whitespace control characters that DuckDB must process with `CHR({val})` calls
+ WS_CONTROL_CHARS_TO_DUCK = {
+     "\u000b": 11,
+-    "\u001c": 28,
+     "\u001d": 29,
+     "\u001e": 30,
+     "\u001f": 31,

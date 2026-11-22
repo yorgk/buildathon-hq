@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_athena.py::TestAthena::test_ddl_quoting", "tests/dialects/test_snowflake.py::TestSnowflake::test_snowflake", "tests/dialects/test_tsql.py::TestTSQL::test_ddl"], "collerr": [], "exit": 1}

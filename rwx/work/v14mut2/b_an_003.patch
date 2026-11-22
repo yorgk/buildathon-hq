@@ -1,0 +1,13 @@
+diff --git a/sqlglot/tokens.py b/sqlglot/tokens.py
+index 7806999a..ba709e4f 100644
+--- a/sqlglot/tokens.py
++++ b/sqlglot/tokens.py
+@@ -81,7 +81,7 @@ class _TokenizerBase:
+     _KEYWORD_TRIE: t.ClassVar[dict[str | int, object]]
+ 
+     @classmethod
+-    def __init_subclass__(cls, **kwargs: t.Any) -> None:
++    def __init_subclass__(cls, **kwargs: t.Any) -> NotARealType:
+         super().__init_subclass__(**kwargs)
+         cls._QUOTES = _convert_quotes(cls.QUOTES)
+         cls._IDENTIFIERS = _convert_quotes(cls.IDENTIFIERS)

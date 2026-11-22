@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/optimizer/tpc-ds/tpc-ds.sql b/tests/fixtures/optimizer/tpc-ds/tpc-ds.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/tpc-ds/tpc-ds.sql
++++ b/tests/fixtures/optimizer/tpc-ds/tpc-ds.sql
+@@ -10984,7 +10984,7 @@
+                 ss_item_sk,
+                 ss_customer_sk,
+                 Sum(ss_quantity)       ss_qty,
+-                Sum(ss_wholesale_cost) ss_wc,
++                Sum(ss_wholesale_cost) ss_w,
+                 Sum(ss_sales_price)    ss_sp
+          FROM   store_sales
+                 LEFT JOIN store_returns

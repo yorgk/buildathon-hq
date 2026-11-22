@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..0c3242d5 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -3098,7 +3098,7 @@ class Parser:
+     def _parse_unquoted_field(self) -> exp.Expr | None:
+         field = self._parse_field()
+         if isinstance(field, exp.Identifier) and not field.quoted:
+-            field = self.expression(exp.var(field), comments=field.comments)
++            field = exp.var(field)
+ 
+         return field
+ 

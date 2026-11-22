@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/starrocks.py b/sqlglot/parsers/starrocks.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/starrocks.py
++++ b/sqlglot/parsers/starrocks.py
+@@ -74,7 +74,7 @@
+         "REGEXP": exp.RegexpLike.from_arg_list,
+         # StarRocks' MAP() is a variadic constructor: MAP(k1, v1, k2, v2, ...)
+         # https://docs.starrocks.io/docs/sql-reference/sql-functions/map-functions/map/
+-        "MAP": parser.build_var_map,
++        "MAPX": parser.build_var_map,
+         # TABLE(<tvf>) wraps a table function invocation whose arguments are constants
+         # https://docs.starrocks.io/docs/sql-reference/sql-functions/table-functions/generate_series/
+         "TABLE": lambda args: exp.TableFromRows(this=seq_get(args, 0)),

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/math.py b/sqlglot/expressions/math.py
+index 0c60cfcf..d08da9b5 100644
+--- a/sqlglot/expressions/math.py
++++ b/sqlglot/expressions/math.py
+@@ -12,7 +12,7 @@ class Acos(Expression, Func):
+     pass
+ 
+ 
+-class Acosh(Expression, Func):
++class AcoshV2(Expression, Func):
+     pass
+ 
+ 

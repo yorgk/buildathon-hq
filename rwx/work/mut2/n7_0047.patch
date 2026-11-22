@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/prql.py b/sqlglot/parsers/prql.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/prql.py
++++ b/sqlglot/parsers/prql.py
+@@ -31,7 +31,6 @@
+ 
+     TRANSFORM_PARSERS: t.ClassVar = {
+         "DERIVE": lambda self, query: self._parse_selection(query),
+-        "SELECT": lambda self, query: self._parse_selection(query, append=False),
+         "TAKE": lambda self, query: self._parse_take(query),
+         "FILTER": lambda self, query: query.where(self._parse_disjunction()),
+         "APPEND": lambda self, query: query.union(

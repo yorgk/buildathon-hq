@@ -1,0 +1,20 @@
+diff --git a/sqlglot/schema.py b/sqlglot/schema.py
+index 0e8716a3..99bd0d72 100644
+--- a/sqlglot/schema.py
++++ b/sqlglot/schema.py
+@@ -340,15 +340,6 @@ class MappingSchema(AbstractMappingSchema, Schema):
+         """Returns the dialect for this mapping schema."""
+         return self._dialect
+ 
+-    @classmethod
+-    def from_mapping_schema(cls, mapping_schema: MappingSchema) -> MappingSchema:
+-        return MappingSchema(
+-            schema=mapping_schema.mapping,
+-            visible=mapping_schema.visible,
+-            dialect=mapping_schema.dialect,
+-            normalize=mapping_schema.normalize,
+-            udf_mapping=mapping_schema.udf_mapping,
+-        )
+ 
+     def _find(
+         self, parts: Sequence[str], raise_on_missing: bool = True, ensure_data_types: bool = False

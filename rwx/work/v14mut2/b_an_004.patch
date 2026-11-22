@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/scope.py b/sqlglot/optimizer/scope.py
+index 0d2c8fa4..469bc73b 100644
+--- a/sqlglot/optimizer/scope.py
++++ b/sqlglot/optimizer/scope.py
+@@ -167,7 +167,7 @@ class Scope:
+         cte_sources: dict[str, exp.Table | Scope] | None = None,
+         lateral_sources: dict[str, exp.Table | Scope] | None = None,
+         outer_columns: list[str] | None = None,
+-    ) -> Scope:
++    ) -> int:
+         """Branch from the current scope to a new, inner scope"""
+         return Scope(
+             expression=expression.unnest(),

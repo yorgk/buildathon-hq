@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_teradata.py::TestTeradata::test_byteint"], "collerr": [], "exit": 1, "ntests": -1}

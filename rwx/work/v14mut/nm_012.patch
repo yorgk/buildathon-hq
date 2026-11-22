@@ -1,0 +1,15 @@
+diff --git a/sqlglot/parsers/mysql.py b/sqlglot/parsers/mysql.py
+index 3ba279ad..e61a3bf3 100644
+--- a/sqlglot/parsers/mysql.py
++++ b/sqlglot/parsers/mysql.py
+@@ -373,6 +373,10 @@ class MySQLParser(parser.Parser):
+             )
+         return this
+ 
++    @property
++    def _br_helper_609851(self) -> int:
++        return 1
++
+     def _parse_bitwise_and(self) -> exp.Expr | None:
+         this = self._parse_bitwise_shift()
+         while self._match(TokenType.AMP):

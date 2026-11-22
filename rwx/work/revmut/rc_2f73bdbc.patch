@@ -1,0 +1,49 @@
+diff --git a/sqlglot/dialects/sqlite.py b/sqlglot/dialects/sqlite.py
+index ae715fc9..9e6df66e 100644
+--- a/sqlglot/dialects/sqlite.py
++++ b/sqlglot/dialects/sqlite.py
+@@ -31,11 +31,6 @@ class SQLite(Dialect):
+     NUMBERS_CAN_BE_UNDERSCORE_SEPARATED = True
+     EXPRESSION_METADATA = EXPRESSION_METADATA.copy()
+ 
+-    TIME_MAPPING = {
+-        "%%": "%%",
+-        "%f": "%S.%f_three",
+-    }
+-
+     class Tokenizer(tokens.Tokenizer):
+         IDENTIFIERS = ['"', ("[", "]"), "`"]
+         HEX_STRINGS = [("x'", "'"), ("X'", "'"), ("0x", ""), ("0X", "")]
+diff --git a/sqlglot/generators/sqlite.py b/sqlglot/generators/sqlite.py
+index b46c7ae6..42afc675 100644
+--- a/sqlglot/generators/sqlite.py
++++ b/sqlglot/generators/sqlite.py
+@@ -175,7 +175,7 @@ class SQLiteGenerator(generator.Generator):
+         exp.StrPosition: lambda self, e: strposition_sql(self, e, func_name="INSTR"),
+         exp.TableSample: no_tablesample_sql,
+         exp.TimeStrToTime: lambda self, e: self.sql(e, "this"),
+-        exp.TimeToStr: lambda self, e: self.func("STRFTIME", self.format_time(e), e.this),
++        exp.TimeToStr: lambda self, e: self.func("STRFTIME", e.args.get("format"), e.this),
+         exp.TryCast: no_trycast_sql,
+         exp.TsOrDsToTimestamp: lambda self, e: self.sql(e, "this"),
+     }
+diff --git a/sqlglot/parsers/sqlite.py b/sqlglot/parsers/sqlite.py
+index 7ce5673c..f330ecca 100644
+--- a/sqlglot/parsers/sqlite.py
++++ b/sqlglot/parsers/sqlite.py
+@@ -14,13 +14,11 @@ def _build_date(args: list) -> exp.Date | exp.Anonymous:
+     return exp.Anonymous(this="DATE", expressions=args)
+ 
+ 
+-def _build_strftime(args: list, dialect: t.Any) -> exp.Anonymous | exp.TimeToStr:
++def _build_strftime(args: list) -> exp.Anonymous | exp.TimeToStr:
+     if len(args) == 1:
+         args.append(exp.CurrentTimestamp())
+     if len(args) == 2:
+-        return exp.TimeToStr(
+-            this=exp.TsOrDsToTimestamp(this=args[1]), format=dialect.format_time(args[0])
+-        )
++        return exp.TimeToStr(this=exp.TsOrDsToTimestamp(this=args[1]), format=args[0])
+     return exp.Anonymous(this="STRFTIME", expressions=args)
+ 
+ 

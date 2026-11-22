@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..403db37f 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -1227,9 +1227,6 @@ class Generator:
+         sql = f"CACHE{lazy} TABLE {table}{options}{sql}"
+         return self.prepend_ctes(expression, sql)
+ 
+-    def characterset_sql(self, expression: exp.CharacterSet) -> str:
+-        default = "DEFAULT " if expression.args.get("default") else ""
+-        return f"{default}CHARACTER SET={self.sql(expression, 'this')}"
+ 
+     def column_parts(self, expression: exp.Column) -> str:
+         if expression.args.get("shadow") and self.dialect.PROJECTION_ALIASES_SHADOW_SOURCE_NAMES:

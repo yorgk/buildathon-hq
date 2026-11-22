@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..c803981f 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -1949,8 +1949,6 @@ class Alias(Expression):
+         return self.alias
+ 
+ 
+-class PivotAlias(Alias):
+-    pass
+ 
+ 
+ class PivotAny(Expression):

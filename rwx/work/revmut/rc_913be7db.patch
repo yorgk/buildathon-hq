@@ -1,0 +1,61 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..ecb4c108 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -2294,10 +2294,6 @@ class Paren(Unary):
+         return self.this.name
+ 
+ 
+-class Pos(Unary):
+-    pass
+-
+-
+ class Neg(Unary):
+     def to_py(self) -> int | Decimal:
+         if self.is_number:
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..66d7582e 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4324,9 +4324,6 @@ class Generator:
+         sql = self.seg(self.indent(self.sql(expression, "this")), sep="")
+         return f"({sql}{self.seg(')', sep='')}"
+ 
+-    def pos_sql(self, expression: exp.Pos) -> str:
+-        return f"+{self.sql(expression, 'this')}"
+-
+     def neg_sql(self, expression: exp.Neg) -> str:
+         # This makes sure we don't convert "- - 5" to "--5", which is a comment
+         this_sql = self.sql(expression, "this")
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 48b762d2..9cb2f463 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -1886,9 +1886,6 @@ class Gen:
+     def mul_sql(self, e: exp.Mul) -> None:
+         self._binary(e, " * ")
+ 
+-    def pos_sql(self, e: exp.Pos) -> None:
+-        self._unary(e, "+")
+-
+     def neg_sql(self, e: exp.Neg) -> None:
+         self._unary(e, "-")
+ 
+diff --git a/sqlglot/parsers/sqlite.py b/sqlglot/parsers/sqlite.py
+index 7ce5673c..f250f479 100644
+--- a/sqlglot/parsers/sqlite.py
++++ b/sqlglot/parsers/sqlite.py
+@@ -60,13 +60,6 @@ def _build_json_extract(args: list, dialect: t.Any) -> exp.JSONExtract | exp.JSO
+ class SQLiteParser(parser.Parser):
+     IS_PREDICATE_PRECEDENCE = IsPredicatePrecedence.EQUALITY
+ 
+-    # Unary + removes SQLite column affinity and must survive SQL generation.
+-    # https://www.sqlite.org/datatype3.html#affinity_of_expressions
+-    UNARY_PARSERS = {
+-        **parser.Parser.UNARY_PARSERS,
+-        TokenType.PLUS: lambda self: self.expression(exp.Pos(this=self._parse_unary())),
+-    }
+-
+     PRIMARY_PARSERS = {
+         **parser.Parser.PRIMARY_PARSERS,
+         TokenType.HEX_STRING: lambda self, token: self._parse_hex_string(token),

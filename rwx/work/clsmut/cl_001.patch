@@ -1,0 +1,19 @@
+diff --git a/sqlglot/expressions/properties.py b/sqlglot/expressions/properties.py
+index 4bc27f4b..a44c176a 100644
+--- a/sqlglot/expressions/properties.py
++++ b/sqlglot/expressions/properties.py
+@@ -606,14 +606,6 @@ class WithSchemaBindingProperty(Property):
+     arg_types = {"this": True}
+ 
+ 
+-class WithSystemVersioningProperty(Property):
+-    arg_types = {
+-        "on": False,
+-        "this": False,
+-        "data_consistency": False,
+-        "retention_period": False,
+-        "with_": True,
+-    }
+ 
+ 
+ class WithProcedureOptions(Property):

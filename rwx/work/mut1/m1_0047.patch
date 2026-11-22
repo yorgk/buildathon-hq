@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/optimizer/annotate_functions.sql b/tests/fixtures/optimizer/annotate_functions.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/annotate_functions.sql
++++ b/tests/fixtures/optimizer/annotate_functions.sql
+@@ -7455,7 +7455,7 @@
+ 
+ # dialect: postgres
+ LEFT(tbl.str_col, tbl.int_col);
+-TEXT;
++TEXT
+ 
+ # dialect: postgres
+ RPAD(tbl.str_col, 10, 'x');

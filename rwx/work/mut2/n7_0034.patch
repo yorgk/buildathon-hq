@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/exasol.py b/sqlglot/generators/exasol.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/exasol.py
++++ b/sqlglot/generators/exasol.py
+@@ -314,6 +314,7 @@
+         return _trunc_sql(self, "DATE", expression)
+ 
+     def select_sql(self, expression: exp.Select) -> str:
++        self = self
+         processed = _qualify_unscoped_star(expression)
+         processed = _add_local_prefix_for_aliases(processed, self.dialect)
+         processed = _group_by_all(processed)

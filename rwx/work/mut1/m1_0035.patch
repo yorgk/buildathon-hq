@@ -1,0 +1,13 @@
+diff --git a/sqlglot/transforms.py b/sqlglot/transforms.py
+index 0000000..1111111 100644
+--- a/sqlglot/transforms.py
++++ b/sqlglot/transforms.py
+@@ -744,7 +744,7 @@
+             continue
+ 
+         if not top_level_with:
+-            top_level_with = inner_with.pop()
++            top_level_with = inner_with.pop()  # Mirrors the behavior of the reference implementation
+             expression.set("with_", top_level_with)
+         else:
+             if inner_with.recursive:

@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_trino.py::TestTrino::test_inline_udf_loop_repeat"], "collerr": [], "exit": 1, "ntests": -1}

@@ -1,0 +1,192 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..55a7dcfa 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -843,7 +843,7 @@ def connect_by_to_recursive_cte(expression: exp.Expr) -> exp.Expr:
+ 
+     # Strip stale source table qualifiers in one pass; CTEs are child scopes so
+     # find_all_in_scope stays within the outer query only.
+-    for col in find_all_in_scope(outer_query, exp.Column, include_udtfs=True):
++    for col in find_all_in_scope(outer_query, exp.Column):
+         col.set("table", None)
+ 
+     return outer_query
+diff --git a/sqlglot/generators/presto.py b/sqlglot/generators/presto.py
+index 5a0872a6..02724680 100644
+--- a/sqlglot/generators/presto.py
++++ b/sqlglot/generators/presto.py
+@@ -253,7 +253,7 @@ def amend_exploded_column_table(expression: exp.Expr) -> exp.Expr:
+ 
+             # When transpiling a LATERAL VIEW EXPLODE Spark query, the exploded fields may be qualified
+             # with the struct column, resulting in invalid Presto references that need to be amended
+-            for column in find_all_in_scope(expression, exp.Column, include_udtfs=True):
++            for column in find_all_in_scope(expression, exp.Column):
+                 if column.db.lower() == old_table:
+                     column.set("table", column.args["db"].pop())
+                 elif column.table.lower() == old_table:
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index c224f5ff..86aa333c 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -354,7 +354,7 @@ def _eliminate_dot_variant_lookup(expression: exp.Expr) -> exp.Expr:
+                 unnest_aliases.add(unnest_alias.columns[0].name)
+ 
+         if unnest_aliases:
+-            for c in find_all_in_scope(expression, exp.Column, include_udtfs=True):
++            for c in find_all_in_scope(expression, exp.Column):
+                 if c.table in unnest_aliases:
+                     bracket_lhs = c.args["table"]
+                     bracket_rhs = exp.Literal.string(c.name)
+diff --git a/sqlglot/optimizer/qualify_columns.py b/sqlglot/optimizer/qualify_columns.py
+index a7a0c013..4760d32f 100644
+--- a/sqlglot/optimizer/qualify_columns.py
++++ b/sqlglot/optimizer/qualify_columns.py
+@@ -852,21 +852,13 @@ def _convert_columns_to_dots(scope: Scope, resolver: Resolver) -> None:
+ 
+             if column_table:
+                 converted = True
+-
+-                # The column becomes the root of the Dots, so other scopes' references to it,
+-                # e.g. a correlated subquery's, stay in the tree
+-                placeholder = exp.Null()
+-                column.replace(exp.Dot.build([placeholder, *parts]))
+-                column.set("catalog", None)
+-                column.set("db", None)
+-                column.set("this", root)
+-                column.set("table", exp.to_identifier(column_table))
++                new_column = exp.column(root, table=column_table)
+ 
+                 if dot_parts:
+                     # Remove the actual column parts from the rest of dot parts
+-                    column.meta["dot_parts"] = dot_parts[2 if was_qualified else 1 :]
++                    new_column.meta["dot_parts"] = dot_parts[2 if was_qualified else 1 :]
+ 
+-                placeholder.replace(column)
++                column.replace(exp.Dot.build([new_column, *parts]))
+ 
+     if converted:
+         # We want to re-aggregate the converted columns, otherwise they'd be skipped in
+diff --git a/sqlglot/optimizer/scope.py b/sqlglot/optimizer/scope.py
+index 0d2c8fa4..5308b84b 100644
+--- a/sqlglot/optimizer/scope.py
++++ b/sqlglot/optimizer/scope.py
+@@ -1074,15 +1074,12 @@ def _traverse_udtfs(scope: Scope) -> Iterator[Scope]:
+             if top is not None:
+                 scope.subquery_scopes.append(top)
+ 
+-    yield from _traverse_subqueries(scope)
+-
+     scope.sources.update(sources)
+ 
+ 
+ def walk_in_scope(
+     expression: exp.Expr,
+     prune: t.Callable[[exp.Expr], bool] | None = None,
+-    include_udtfs: bool = False,
+ ) -> Iterator[exp.Expr]:
+     """
+     Returns a generator object which visits all nodes in the syntrax tree, stopping at
+@@ -1093,8 +1090,6 @@ def walk_in_scope(
+         expression:
+         prune: callable that returns True if
+             the generator should stop traversing this branch of the tree.
+-        include_udtfs: whether to also visit the nodes of the UDTFs in the FROM, e.g.
+-            `UNNEST(x.y)`, which start child scopes of their own.
+ 
+     Yields:
+         exp.Expr: each node in scope
+@@ -1121,15 +1116,7 @@ def walk_in_scope(
+             if isinstance(node, (exp.Subquery, exp.UDTF)):
+                 for key in ("joins", "laterals", "pivots"):
+                     for arg in node.args.get(key) or []:
+-                        yield from walk_in_scope(arg, include_udtfs=include_udtfs)
+-            continue
+-
+-        if (
+-            not include_udtfs
+-            and node is not expression
+-            and isinstance(node, exp.UDTF)
+-            and (type(node) is exp.Lateral or isinstance(node.parent, (exp.From, exp.Join)))
+-        ):
++                        yield from walk_in_scope(arg)
+             continue
+ 
+         if prune and prune(node):
+@@ -1147,7 +1134,6 @@ def walk_in_scope(
+ def find_all_in_scope(
+     expression: exp.Expr,
+     *expression_types: Type[E],
+-    include_udtfs: bool = False,
+ ) -> Iterator[E]:
+     """
+     Returns a generator object which visits all nodes in this scope and only yields those that
+@@ -1158,12 +1144,11 @@ def find_all_in_scope(
+     Args:
+         expression: the expression to search.
+         expression_types: the expression type(s) to match.
+-        include_udtfs: whether to also search the UDTFs in the FROM, e.g. `UNNEST(x.y)`.
+ 
+     Yields:
+         The matching nodes.
+     """
+-    for node in walk_in_scope(expression, include_udtfs=include_udtfs):
++    for node in walk_in_scope(expression):
+         if isinstance(node, expression_types):
+             yield node
+ 
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..03d9ea7b 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -2624,8 +2624,7 @@ class Parser:
+         def extend_props(temp_props: exp.Properties | None) -> None:
+             nonlocal properties
+             if properties and temp_props:
+-                for prop in temp_props.expressions:
+-                    properties.append("expressions", prop)
++                properties.expressions.extend(temp_props.expressions)
+             elif temp_props:
+                 properties = temp_props
+ 
+diff --git a/sqlglot/parsers/exasol.py b/sqlglot/parsers/exasol.py
+index 1231f720..d1922c1a 100644
+--- a/sqlglot/parsers/exasol.py
++++ b/sqlglot/parsers/exasol.py
+@@ -18,13 +18,13 @@ DATE_UNITS = {"DAY", "WEEK", "MONTH", "YEAR", "HOUR", "MINUTE", "SECOND"}
+ # https://docs.exasol.com/db/latest/sql_references/functions/alphabeticallistfunctions/zeroifnull.htm
+ def _build_zeroifnull(args: list) -> exp.If:
+     cond = exp.Is(this=seq_get(args, 0), expression=exp.Null())
+-    return exp.If(this=cond, true=exp.Literal.number(0), false=exp.maybe_copy(seq_get(args, 0)))
++    return exp.If(this=cond, true=exp.Literal.number(0), false=seq_get(args, 0))
+ 
+ 
+ # https://docs.exasol.com/db/latest/sql_references/functions/alphabeticallistfunctions/nullifzero.htm
+ def _build_nullifzero(args: list) -> exp.If:
+     cond = exp.EQ(this=seq_get(args, 0), expression=exp.Literal.number(0))
+-    return exp.If(this=cond, true=exp.Null(), false=exp.maybe_copy(seq_get(args, 0)))
++    return exp.If(this=cond, true=exp.Null(), false=seq_get(args, 0))
+ 
+ 
+ class ExasolParser(parser.Parser):
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 493d1b7a..aff07214 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -182,7 +182,7 @@ def _build_if_from_div0null(args: list) -> exp.If:
+ # https://docs.snowflake.com/en/sql-reference/functions/zeroifnull
+ def _build_if_from_zeroifnull(args: list) -> exp.If:
+     cond = exp.Is(this=seq_get(args, 0), expression=exp.Null())
+-    return exp.If(this=cond, true=exp.Literal.number(0), false=exp.maybe_copy(seq_get(args, 0)))
++    return exp.If(this=cond, true=exp.Literal.number(0), false=seq_get(args, 0))
+ 
+ 
+ def _build_search(args: list) -> exp.Search:
+@@ -197,7 +197,7 @@ def _build_search(args: list) -> exp.Search:
+ # https://docs.snowflake.com/en/sql-reference/functions/zeroifnull
+ def _build_if_from_nullifzero(args: list) -> exp.If:
+     cond = exp.EQ(this=seq_get(args, 0), expression=exp.Literal.number(0))
+-    return exp.If(this=cond, true=exp.Null(), false=exp.maybe_copy(seq_get(args, 0)))
++    return exp.If(this=cond, true=exp.Null(), false=seq_get(args, 0))
+ 
+ 
+ def _build_regexp_replace(args: list) -> exp.RegexpReplace:

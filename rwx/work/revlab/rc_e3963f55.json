@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_spark.py::TestSpark::test_spark"], "collerr": [], "exit": 1, "ntests": -1}

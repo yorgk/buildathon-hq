@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_sqlite.py::TestSQLite::test_unary_plus", "tests/dialects/test_sqlite.py::TestSQLite::test_unary_plus_preserves_affinity", "tests/test_optimizer.py::TestOptimizer::test_simplify"], "collerr": [], "exit": 1}

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/properties.py b/sqlglot/expressions/properties.py
+index 4bc27f4b..9de724ae 100644
+--- a/sqlglot/expressions/properties.py
++++ b/sqlglot/expressions/properties.py
+@@ -174,7 +174,7 @@ class ParameterStyleProperty(Property):
+     arg_types = {"this": True}
+ 
+ 
+-class ToTableProperty(Property):
++class ToTablePropertyRenamed(Property):
+     arg_types = {"this": True}
+ 
+ 

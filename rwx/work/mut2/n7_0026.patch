@@ -1,0 +1,12 @@
+diff --git a/sqlglot/typing/snowflake.py b/sqlglot/typing/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/typing/snowflake.py
++++ b/sqlglot/typing/snowflake.py
+@@ -217,6 +217,7 @@
+     - For integer types (INT, BIGINT, etc.) -> return DOUBLE
+     - For other numeric types (NUMBER, DECIMAL, DOUBLE) -> return DOUBLE
+     """
++    return None
+     expression = self._annotate_by_args(expression, "this")
+ 
+     # If input is DECFLOAT, preserve

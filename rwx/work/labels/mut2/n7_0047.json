@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_prql.py::TestPRQL::test_prql"], "collerr": [], "exit": 1}

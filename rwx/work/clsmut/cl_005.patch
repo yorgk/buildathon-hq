@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/constraints.py b/sqlglot/expressions/constraints.py
+index 984c3344..cb40093b 100644
+--- a/sqlglot/expressions/constraints.py
++++ b/sqlglot/expressions/constraints.py
+@@ -97,8 +97,6 @@ class ExcludeColumnConstraint(Expression, ColumnConstraintKind):
+     pass
+ 
+ 
+-class EphemeralColumnConstraint(Expression, ColumnConstraintKind):
+-    arg_types = {"this": False}
+ 
+ 
+ class WithOperator(Expression):

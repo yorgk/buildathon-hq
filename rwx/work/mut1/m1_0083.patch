@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -5653,7 +5653,7 @@
+             if position.is_int:
+                 value = position.to_py()
+                 if value >= 0:
+-                    position = exp.Literal.number(value + offset)
++                    position = exp.Literal.number(value - offset)
+                 elif offset < 0 and value == -1:
+                     # 1-based -1 appends, which a 0-based position can only express as the size
+                     position = exp.ArraySize(this=this.copy())

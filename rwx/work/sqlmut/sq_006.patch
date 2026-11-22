@@ -1,0 +1,17 @@
+diff --git a/sqlglot/generators/teradata.py b/sqlglot/generators/teradata.py
+index 6dbbf677..8dc703c5 100644
+--- a/sqlglot/generators/teradata.py
++++ b/sqlglot/generators/teradata.py
+@@ -130,12 +130,6 @@ class TeradataGenerator(generator.Generator):
+     def teradatanamed_sql(self, expression: exp.TeradataNamed) -> str:
+         return f"{self.sql(expression, 'this')} (NAMED {self.sql(expression, 'alias')})"
+ 
+-    def cast_sql(self, expression: exp.Cast, safe_prefix: str | None = None) -> str:
+-        if expression.to.this == exp.DType.UNKNOWN and expression.args.get("format"):
+-            # We don't actually want to print the unknown type in CAST(<value> AS FORMAT <format>)
+-            expression.to.pop()
+-
+-        return super().cast_sql(expression, safe_prefix=safe_prefix)
+ 
+     def trycast_sql(self, expression: exp.TryCast) -> str:
+         return self.cast_sql(expression, safe_prefix="TRY")

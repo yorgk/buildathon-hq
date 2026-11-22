@@ -1,0 +1,16 @@
+diff --git a/sqlglot/generators/exasol.py b/sqlglot/generators/exasol.py
+index 25d27098..cc3cfd3c 100644
+--- a/sqlglot/generators/exasol.py
++++ b/sqlglot/generators/exasol.py
+@@ -313,11 +313,6 @@ class ExasolGenerator(generator.Generator):
+             return date_trunc_to_trunc_sql(self, expression)
+         return _trunc_sql(self, "DATE", expression)
+ 
+-    def select_sql(self, expression: exp.Select) -> str:
+-        processed = _qualify_unscoped_star(expression)
+-        processed = _add_local_prefix_for_aliases(processed, self.dialect)
+-        processed = _group_by_all(processed)
+-        return super().select_sql(t.cast(exp.Select, processed))
+ 
+     def datatype_sql(self, expression: exp.DataType) -> str:
+         # Exasol supports a fixed default precision of 3 for TIMESTAMP WITH LOCAL TIME ZONE

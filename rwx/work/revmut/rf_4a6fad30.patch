@@ -1,0 +1,137 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..49124a1f 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -3885,11 +3885,6 @@ class DuckDBGenerator(generator.Generator):
+         length = expression.expression
+         is_binary = _is_binary(arg)
+ 
+-        if expression.args.get("negative_length_returns_empty"):
+-            # A negative length returns an empty string. Clamping it to 0 instead of
+-            # returning '' directly keeps the result NULL when the input is NULL.
+-            length = exp.If(this=length < 0, true=exp.Literal.number(0), false=length)
+-
+         if is_binary:
+             # LEFT/RIGHT(blob, n) becomes UNHEX(LEFT/RIGHT(HEX(blob), n * 2))
+             # Each byte becomes 2 hex chars, so multiply length by 2
+@@ -3901,6 +3896,12 @@ class DuckDBGenerator(generator.Generator):
+         else:
+             result = exp.Anonymous(this=func_name, expressions=[arg, length])
+ 
++        if expression.args.get("negative_length_returns_empty"):
++            empty: exp.Expression = exp.Literal.string("")
++            if is_binary:
++                empty = exp.Unhex(this=empty)
++            result = exp.case().when(length < exp.Literal.number(0), empty).else_(result)
++
+         return self.sql(result)
+ 
+     def left_sql(self, expression: exp.Left) -> str:
+diff --git a/sqlglot/parsers/mysql.py b/sqlglot/parsers/mysql.py
+index 3ba279ad..5b6b60bb 100644
+--- a/sqlglot/parsers/mysql.py
++++ b/sqlglot/parsers/mysql.py
+@@ -141,9 +141,6 @@ class MySQLParser(parser.Parser):
+         "FORMAT": exp.NumberToStr.from_arg_list,
+         "FROM_UNIXTIME": build_formatted_time(exp.UnixToTime),
+         "ISNULL": isnull_to_is_null,
+-        "LEFT": lambda args: exp.Left(
+-            this=seq_get(args, 0), expression=seq_get(args, 1), negative_length_returns_empty=True
+-        ),
+         "LENGTH": lambda args: exp.Length(this=seq_get(args, 0), binary=True),
+         "MAKETIME": exp.TimeFromParts.from_arg_list,
+         "MONTH": lambda args: exp.Month(this=exp.TsOrDsToDate(this=seq_get(args, 0))),
+@@ -151,9 +148,6 @@ class MySQLParser(parser.Parser):
+             this=exp.TsOrDsToDate(this=seq_get(args, 0)),
+             format=exp.Literal.string("%B"),
+         ),
+-        "RIGHT": lambda args: exp.Right(
+-            this=seq_get(args, 0), expression=seq_get(args, 1), negative_length_returns_empty=True
+-        ),
+         "SCHEMA": exp.CurrentSchema.from_arg_list,
+         "DATABASE": exp.CurrentSchema.from_arg_list,
+         "STD": exp.StddevPop.from_arg_list,
+diff --git a/sqlglot/parsers/spark2.py b/sqlglot/parsers/spark2.py
+index 8a8af863..9f974a82 100644
+--- a/sqlglot/parsers/spark2.py
++++ b/sqlglot/parsers/spark2.py
+@@ -72,15 +72,9 @@ class Spark2Parser(HiveParser):
+             ),
+             zone=seq_get(args, 1),
+         ),
+-        "LEFT": lambda args: exp.Left(
+-            this=seq_get(args, 0), expression=seq_get(args, 1), negative_length_returns_empty=True
+-        ),
+         "LTRIM": lambda args: build_trim(args, reverse_args=True),
+         "INT": build_as_cast("int"),
+         "MAP_FROM_ARRAYS": exp.Map.from_arg_list,
+-        "RIGHT": lambda args: exp.Right(
+-            this=seq_get(args, 0), expression=seq_get(args, 1), negative_length_returns_empty=True
+-        ),
+         "RLIKE": exp.RegexpLike.from_arg_list,
+         "RTRIM": lambda args: build_trim(args, is_left=False, reverse_args=True),
+         "SHIFTLEFT": binary_from_function(exp.BitwiseLeftShift),
+diff --git a/tests/dialects/test_mysql.py b/tests/dialects/test_mysql.py
+index 2160b950..a4933194 100644
+--- a/tests/dialects/test_mysql.py
++++ b/tests/dialects/test_mysql.py
+@@ -1018,13 +1018,6 @@ class TestMySQL(Validator):
+ 
+     def test_canonical_functions(self):
+         self.validate_identity("SELECT LEFT('str', 2)", "SELECT LEFT('str', 2)")
+-        self.validate_all(
+-            "SELECT LEFT(x, n), RIGHT(x, -1)",
+-            write={
+-                "duckdb": "SELECT LEFT(x, CASE WHEN n < 0 THEN 0 ELSE n END), RIGHT(x, CASE WHEN -1 < 0 THEN 0 ELSE -1 END)",
+-                "mysql": "SELECT LEFT(x, n), RIGHT(x, -1)",
+-            },
+-        )
+         self.validate_identity("SELECT INSTR('str', 'substr')", "SELECT LOCATE('substr', 'str')")
+         self.validate_identity("SELECT UCASE('foo')", "SELECT UPPER('foo')")
+         self.validate_identity("SELECT LCASE('foo')", "SELECT LOWER('foo')")
+diff --git a/tests/dialects/test_snowflake.py b/tests/dialects/test_snowflake.py
+index c938c961..1838ed44 100644
+--- a/tests/dialects/test_snowflake.py
++++ b/tests/dialects/test_snowflake.py
+@@ -566,14 +566,14 @@ class TestSnowflake(Validator):
+         expr = self.validate_identity("RIGHT('GAJGSKD', 2)")
+         annotated = annotate_types(expr, dialect="snowflake")
+         self.assertEqual(
+-            annotated.sql("duckdb"), "RIGHT('GAJGSKD', CASE WHEN 2 < 0 THEN 0 ELSE 2 END)"
++            annotated.sql("duckdb"), "CASE WHEN 2 < 0 THEN '' ELSE RIGHT('GAJGSKD', 2) END"
+         )
+ 
+         expr = self.validate_identity("RIGHT(TO_BINARY('SNOWIKOPN', 'utf-8'), ABS(-3))")
+         annotated = annotate_types(expr, dialect="snowflake")
+         self.assertEqual(
+             annotated.sql("duckdb"),
+-            "UNHEX(RIGHT(HEX(ENCODE('SNOWIKOPN')), CASE WHEN ABS(-3) < 0 THEN 0 ELSE ABS(-3) END * 2))",
++            "CASE WHEN ABS(-3) < 0 THEN UNHEX('') ELSE UNHEX(RIGHT(HEX(ENCODE('SNOWIKOPN')), ABS(-3) * 2)) END",
+         )
+ 
+         self.validate_all(
+diff --git a/tests/dialects/test_spark.py b/tests/dialects/test_spark.py
+index f2b12e32..6b3f0203 100644
+--- a/tests/dialects/test_spark.py
++++ b/tests/dialects/test_spark.py
+@@ -1154,19 +1154,12 @@ TBLPROPERTIES (
+         self.validate_all(
+             "SELECT LEFT(x, 2), RIGHT(x, 2)",
+             write={
+-                "duckdb": "SELECT LEFT(x, CASE WHEN 2 < 0 THEN 0 ELSE 2 END), RIGHT(x, CASE WHEN 2 < 0 THEN 0 ELSE 2 END)",
++                "duckdb": "SELECT LEFT(x, 2), RIGHT(x, 2)",
+                 "presto": "SELECT SUBSTR(x, 1, 2), SUBSTR(x, LENGTH(x) - (2 - 1))",
+                 "hive": "SELECT SUBSTRING(x, 1, 2), SUBSTRING(x, LENGTH(x) - (2 - 1))",
+                 "spark": "SELECT LEFT(x, 2), RIGHT(x, 2)",
+             },
+         )
+-        self.validate_all(
+-            "SELECT LEFT(x, n), RIGHT(x, -1)",
+-            write={
+-                "duckdb": "SELECT LEFT(x, CASE WHEN n < 0 THEN 0 ELSE n END), RIGHT(x, CASE WHEN -1 < 0 THEN 0 ELSE -1 END)",
+-                "spark": "SELECT LEFT(x, n), RIGHT(x, -1)",
+-            },
+-        )
+         self.validate_identity(
+             "SELECT SUBSTR('Spark' FROM 5 FOR 1)", "SELECT SUBSTRING('Spark', 5, 1)"
+         )

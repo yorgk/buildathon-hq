@@ -1,0 +1,13 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -397,7 +397,7 @@
+         klass.IDENTIFIER_ESCAPED_SEQUENCES = {
+             v: k
+             for k, v in klass.UNESCAPED_SEQUENCES.items()
+-            if k[0] in identifier_escapes and v in identifier_escapes
++            if k[0] not in identifier_escapes and v in identifier_escapes
+         }
+ 
+         # Prefer hex, then octal, then Unicode for numeric control-character escapes.

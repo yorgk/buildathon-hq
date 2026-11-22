@@ -1,0 +1,13 @@
+diff --git a/sqlglot/schema.py b/sqlglot/schema.py
+index 0000000..1111111 100644
+--- a/sqlglot/schema.py
++++ b/sqlglot/schema.py
+@@ -224,7 +224,7 @@
+         return parts
+ 
+     def find(
+-        self, table: exp.Table, raise_on_missing: bool = True, ensure_data_types: bool = False
++        self, table: exp.Table, raise_on_missing: bool = True, ensure_data_types: bool = True
+     ) -> t.Any | None:
+         """
+         Returns the schema of a given table.

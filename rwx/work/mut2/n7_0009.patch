@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/spark.py b/sqlglot/generators/spark.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/spark.py
++++ b/sqlglot/generators/spark.py
+@@ -209,6 +209,7 @@
+     def ifblock_sql(self, expression: exp.IfBlock) -> str:
+         condition = expression.this
+         true_block = expression.args.get("true")
++        true_block = expression.args.get("true")
+ 
+         condition_expr = None
+         if isinstance(condition, exp.Not):

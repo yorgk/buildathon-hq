@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/optimizer/optimizer.sql b/tests/fixtures/optimizer/optimizer.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/optimizer.sql
++++ b/tests/fixtures/optimizer/optimizer.sql
+@@ -118,7 +118,7 @@
+ SELECT
+     a
+ FROM cte1
+-UNION ALL
++UNION ALL ALL
+ SELECT
+     a
+ FROM cte2;

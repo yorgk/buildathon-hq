@@ -1,0 +1,215 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index fed01b2c..b2f5d657 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -693,15 +693,6 @@ class Dialect(metaclass=_Dialect):
+         SELECT t FROM my_table AS t  -- Returns entire row as a struct
+     """
+ 
+-    OUTER_COLUMNS_SHADOW_TABLE_ALIASES = False
+-    """
+-    Whether a column of an outer query takes precedence over a same-named table alias of the
+-    current query, when a table is referenced as a column.
+-
+-    For example, in Postgres the subquery's `x` is the outer column `t.x`, not the row of `x`:
+-        SELECT (SELECT x FROM (SELECT 1 AS y) AS x) FROM (SELECT 2 AS x) AS t
+-    """
+-
+     SUPPORTS_STRUCT_STAR_EXPANSION = False
+     """
+     Whether the dialect supports expanding struct fields using star notation (e.g., struct_col.*).
+diff --git a/sqlglot/dialects/postgres.py b/sqlglot/dialects/postgres.py
+index 92659178..58750f63 100644
+--- a/sqlglot/dialects/postgres.py
++++ b/sqlglot/dialects/postgres.py
+@@ -29,7 +29,6 @@ class Postgres(Dialect):
+     TIME_FORMAT = "'YYYY-MM-DD HH24:MI:SS'"
+     TABLESAMPLE_SIZE_IS_PERCENT = True
+     TABLES_REFERENCEABLE_AS_COLUMNS = True
+-    OUTER_COLUMNS_SHADOW_TABLE_ALIASES = True
+ 
+     DEFAULT_FUNCTIONS_COLUMN_NAMES = {
+         exp.ExplodingGenerateSeries: "generate_series",
+diff --git a/sqlglot/optimizer/qualify_columns.py b/sqlglot/optimizer/qualify_columns.py
+index a7a0c013..d4647b62 100644
+--- a/sqlglot/optimizer/qualify_columns.py
++++ b/sqlglot/optimizer/qualify_columns.py
+@@ -964,43 +964,6 @@ def _qualify_positional_column(
+     return False
+ 
+ 
+-def _get_outer_column_table(column: exp.Column, resolver: Resolver) -> exp.Identifier | None:
+-    column_name = column.name
+-    scope = resolver.scope
+-    shadowing_sources = set(scope.selected_sources)
+-
+-    # Correlated columns can reach this scope from a descendant with shadowing aliases.
+-    if id(column) not in scope.column_index:
+-        column_scope: Scope | None = next(
+-            (inner for inner in scope.traverse() if id(column) in inner.column_index), None
+-        )
+-        while column_scope and column_scope is not scope:
+-            shadowing_sources.update(column_scope.selected_sources)
+-            column_scope = column_scope.parent
+-
+-    for outer_resolver in resolver.outer_resolvers():
+-        source_columns = outer_resolver._get_all_source_columns()
+-        # A LATERAL's scope already holds the preceding sources it can reference.
+-        if scope.is_subquery:
+-            join = scope.expression.find_ancestor(exp.Join, exp.Select)
+-            if (
+-                isinstance(join, exp.Join)
+-                and join.find_ancestor(exp.Select) is outer_resolver.scope.expression
+-            ):
+-                source_columns = outer_resolver._get_available_source_columns(join, join_group=True)
+-
+-            if any(column_name in columns for columns in source_columns.values()):
+-                table = outer_resolver.get_table(column, source_columns)
+-
+-                # A source in between with the same name would capture the qualified column
+-                return table if table and table.name not in shadowing_sources else None
+-
+-        scope = outer_resolver.scope
+-        shadowing_sources.update(source_columns)
+-
+-    return None
+-
+-
+ def _qualify_columns(
+     scope: Scope,
+     resolver: Resolver,
+@@ -1075,16 +1038,8 @@ def _qualify_columns(
+                 and column_name in scope.selected_sources
+                 and not resolver.has_unknown_sources
+             ):
+-                outer_table = (
+-                    _get_outer_column_table(column, resolver)
+-                    if resolver.dialect.OUTER_COLUMNS_SHADOW_TABLE_ALIASES
+-                    else None
+-                )
+-                if outer_table:
+-                    column.set("table", outer_table)
+-                else:
+-                    # BigQuery and Postgres allow tables to be referenced as columns, treating them as structs/records
+-                    scope.replace(column, exp.TableColumn(this=column.this))
++                # BigQuery and Postgres allow tables to be referenced as columns, treating them as structs/records
++                scope.replace(column, exp.TableColumn(this=column.this))
+ 
+     pivots = scope.pivots
+ 
+diff --git a/sqlglot/optimizer/resolver.py b/sqlglot/optimizer/resolver.py
+index 53dba11a..3607c569 100644
+--- a/sqlglot/optimizer/resolver.py
++++ b/sqlglot/optimizer/resolver.py
+@@ -34,31 +34,24 @@ class Resolver:
+         self._outer_resolvers: list[Resolver] | None = None
+         self._select_aliases: set[str] | None = None
+ 
+-    def get_table(
+-        self,
+-        column: exp.Column | exp.Identifier,
+-        source_columns: dict[str, Sequence[str]] | None = None,
+-    ) -> exp.Identifier | None:
++    def get_table(self, column: exp.Column | exp.Identifier) -> exp.Identifier | None:
+         """
+         Get the table for a column or struct root identifier.
+ 
+         Args:
+             column: A column or struct root identifier attached to the query AST, so its
+                 enclosing scope, joins, and aliases are available during resolution.
+-            source_columns: If provided, restrict the lookup to these source columns.
+         Returns:
+             The table name if it can be found/inferred.
+         """
+         column_name = column.name
+ 
+-        join_context = self._get_column_join_context(column) if source_columns is None else None
++        join_context = self._get_column_join_context(column)
+         is_semi_or_anti_join = join_context is not None and join_context.is_semi_or_anti_join
+ 
+         # A SEMI/ANTI join's own table is excluded from the global lookup below, so skip it here
+         table_name = (
+-            None
+-            if is_semi_or_anti_join
+-            else self._get_table_name_from_sources(column_name, source_columns)
++            None if is_semi_or_anti_join else self._get_table_name_from_sources(column_name)
+         )
+ 
+         if not table_name and join_context is not None:
+@@ -74,7 +67,6 @@ class Resolver:
+ 
+         if (
+             not table_name
+-            and source_columns is None
+             and column_name not in self.all_columns
+             and column.find_ancestor(exp.Select) is self.scope.expression
+             and not (
+@@ -318,7 +310,7 @@ class Resolver:
+     def _get_table_name_from_sources(
+         self, column_name: str, source_columns: dict[str, Sequence[str]] | None = None
+     ) -> str | None:
+-        if source_columns is None:
++        if not source_columns:
+             # If not supplied, get all sources to calculate unambiguous columns
+             if self._unambiguous_columns is None:
+                 self._unambiguous_columns = self._get_unambiguous_columns(
+@@ -357,9 +349,7 @@ class Resolver:
+ 
+         return None
+ 
+-    def _get_available_source_columns(
+-        self, join_ancestor: exp.Join, join_group: bool = False
+-    ) -> dict[str, Sequence[str]]:
++    def _get_available_source_columns(self, join_ancestor: exp.Join) -> dict[str, Sequence[str]]:
+         """
+         Get the source columns that are available at the point where a column is referenced.
+ 
+@@ -376,43 +366,17 @@ class Resolver:
+         The unqualified column `c` is not ambiguous if no other sources up until that
+         join i.e t_1, ..., t_n, contain a column named `c`.
+ 
+-        With join_group=True, use the enclosing join group and treat comma joins as boundaries.
+-
+         """
+-        expression = join_ancestor.parent if join_group else self.scope.expression
+-        assert expression is not None
+-        args = expression.args
++        args = self.scope.expression.args
+ 
+-        # Collect the sources visible up to the current join.
+-        from_ = args.get("from_")
+-        sources = [from_.this if from_ else expression]
++        # Collect tables in order: FROM clause tables + joined tables up to current join
++        from_name = args["from_"].alias_or_name
++        available_sources = {from_name: self.get_source_columns(from_name)}
+ 
+         for join in args["joins"][: t.cast(int, join_ancestor.index) + 1]:
+-            if join_group and not (
+-                join.args.get("on")
+-                or join.args.get("using")
+-                or join.method
+-                or join.side
+-                or join.kind
+-            ):
+-                sources.clear()
+-
+             # An earlier SEMI/ANTI join's table is only visible within its own ON clause
+             if join is join_ancestor or not join.is_semi_or_anti_join:
+-                sources.append(join.this)
+-
+-        available_sources = {}
+-        while sources:
+-            source = sources.pop()
+-            if name := source.alias_or_name:
+-                available_sources[name] = self.get_source_columns(name)
+-            elif isinstance(source, exp.Subquery):
+-                sources.append(source.this)
+-                sources.extend(
+-                    join.this
+-                    for join in source.this.args.get("joins") or []
+-                    if not join.is_semi_or_anti_join
+-                )
++                available_sources[join.alias_or_name] = self.get_source_columns(join.alias_or_name)
+ 
+         return available_sources
+ 

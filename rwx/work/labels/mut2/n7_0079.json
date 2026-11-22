@@ -1,0 +1,1 @@
+{"failed": ["tests/test_expressions.py::TestExprs::test_replace_tables", "tests/test_expressions.py::TestExprs::test_replace_tables_function_copy", "tests/test_expressions.py::TestExprs::test_replace_tables_keeps_function_arguments"], "collerr": [], "exit": 1}

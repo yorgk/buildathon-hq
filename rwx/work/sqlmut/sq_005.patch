@@ -1,0 +1,22 @@
+diff --git a/sqlglot/generators/spark2.py b/sqlglot/generators/spark2.py
+index 1871ca77..8b2f62cd 100644
+--- a/sqlglot/generators/spark2.py
++++ b/sqlglot/generators/spark2.py
+@@ -245,17 +245,6 @@ class Spark2Generator(HiveGenerator):
+ 
+         return self.func("FORMAT_STRING", expression.this, *expression.expressions)
+ 
+-    def dateadd_sql(self, expression: exp.DateAdd | exp.DateSub) -> str:
+-        if expression.text("unit").upper() in (
+-            "HOUR",
+-            "MINUTE",
+-            "SECOND",
+-            "MILLISECOND",
+-            "MICROSECOND",
+-        ) and not (expression.expression.is_number or expression.expression.is_string):
+-            self.unsupported("Spark 2 does not support non-literal sub-day date arithmetic")
+-
+-        return super().dateadd_sql(expression)
+ 
+     def struct_sql(self, expression: exp.Struct) -> str:
+         from sqlglot.generator import Generator

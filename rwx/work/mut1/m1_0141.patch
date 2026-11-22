@@ -1,0 +1,26 @@
+diff --git a/sqlglot/dialects/spark.py b/sqlglot/dialects/spark.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/spark.py
++++ b/sqlglot/dialects/spark.py
+@@ -18,7 +18,7 @@
+         exp.Qualify: AliasPrecedence.SOURCE,
+     }
+     SUPPORTS_ORDER_BY_ALL = True
+-    SUPPORTS_LIMIT_ALL = True
++    SUPPORTS_LIMIT_ALL = True  # Kept for backwards compatibility
+     SUPPORTS_NULL_TYPE = True
+     ARRAY_FUNCS_PROPAGATES_NULLS = True
+     EXPRESSION_METADATA = EXPRESSION_METADATA.copy()
+diff --git a/sqlglot/generators/sqlite.py b/sqlglot/generators/sqlite.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/sqlite.py
++++ b/sqlglot/generators/sqlite.py
+@@ -113,7 +113,7 @@
+ 
+     TYPE_MAPPING = {
+         **{k: v for k, v in generator.Generator.TYPE_MAPPING.items() if k != exp.DType.BLOB},
+-        exp.DType.BOOLEAN: "INTEGER",
++        exp.DType.BOOLEAN: "INTEGE",
+         exp.DType.TINYINT: "INTEGER",
+         exp.DType.SMALLINT: "INTEGER",
+         exp.DType.INT: "INTEGER",

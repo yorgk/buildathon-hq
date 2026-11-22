@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4324,7 +4324,7 @@
+         sql = self.seg(self.indent(self.sql(expression, "this")), sep="")
+         return f"({sql}{self.seg(')', sep='')}"
+ 
+-    def pos_sql(self, expression: exp.Pos) -> str:
++    def pos_sql_old(self, expression: exp.Pos) -> str:
+         return f"+{self.sql(expression, 'this')}"
+ 
+     def neg_sql(self, expression: exp.Neg) -> str:

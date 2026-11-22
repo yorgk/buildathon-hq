@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_redshift.py::TestRedshift::test_date_delta_unit_expressions", "tests/dialects/test_teradata.py::TestTeradata::test_hex_character_trunc"], "collerr": [], "exit": 1, "ntests": -1}

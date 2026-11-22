@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/math.py b/sqlglot/expressions/math.py
+index 0c60cfcf..b4b822f5 100644
+--- a/sqlglot/expressions/math.py
++++ b/sqlglot/expressions/math.py
+@@ -198,7 +198,7 @@ class Sqrt(Expression, Func):
+     pass
+ 
+ 
+-class Trunc(Expression, Func):
++class TruncRenamed(Expression, Func):
+     arg_types = {"this": True, "decimals": False, "fractions_supported": False}
+     _sql_names = ["TRUNC", "TRUNCATE"]
+ 

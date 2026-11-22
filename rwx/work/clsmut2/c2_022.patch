@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/functions.py b/sqlglot/expressions/functions.py
+index 8607ab2e..40c1f8c5 100644
+--- a/sqlglot/expressions/functions.py
++++ b/sqlglot/expressions/functions.py
+@@ -486,7 +486,7 @@ class Columns(Expression, Func):
+     arg_types = {"this": True, "unpack": False}
+ 
+ 
+-class Normal(Expression, Func):
++class NormalV2(Expression, Func):
+     arg_types = {"this": True, "stddev": True, "gen": True}
+ 
+ 

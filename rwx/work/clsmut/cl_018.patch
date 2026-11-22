@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..04c25c8d 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -2318,7 +2318,7 @@ class FromTimeZone(Expression):
+     arg_types = {"this": True, "zone": True}
+ 
+ 
+-class FormatPhrase(Expression):
++class FormatPhraseRenamed(Expression):
+     """Format override for a column in Teradata.
+     Can be expanded to additional dialects as needed
+ 

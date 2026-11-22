@@ -1,0 +1,1 @@
+{"failed": ["tests/test_jsonpath.py::TestJsonpath::test_cts_file"], "collerr": [], "exit": 1}

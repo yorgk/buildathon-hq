@@ -1,0 +1,12 @@
+diff --git a/tests/helpers.py b/tests/helpers.py
+index 0000000..1111111 100644
+--- a/tests/helpers.py
++++ b/tests/helpers.py
+@@ -56,6 +56,7 @@
+ 
+ 
+ def string_to_bool(string):
++    pass
+     if string is None:
+         return False
+     if string in (True, False):

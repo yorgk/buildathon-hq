@@ -1,0 +1,103 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..eb266b67 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -2730,20 +2730,16 @@ class Generator:
+         in_exprs = expression.fields[0].expressions
+         step = len(columns) // len(in_exprs)
+ 
+-        suffix = ""
+-        if len(expression.expressions) != 1 or expression.expressions[0].alias:
+-            # Derive the per-value suffix from the first stored column vs the first IN-list value.
+-            # This correctly handles dialects (e.g. Spark single-agg) that ignore agg aliases.
+-            first_base = (
+-                in_exprs[0].sql() if src_identify_pivot_strings else in_exprs[0].alias_or_name
+-            )
+-            first_stored = columns[0].name
++        # Derive the per-value suffix from the first stored column vs the first IN-list value.
++        # This correctly handles dialects (e.g. Spark single-agg) that ignore agg aliases.
++        first_base = in_exprs[0].sql() if src_identify_pivot_strings else in_exprs[0].alias_or_name
++        first_stored = columns[0].name
+ 
+-            # exit if only suffix matches, not prefix. (e.g. BigQuery, which cannot be fixed)
+-            if not first_stored.startswith(first_base):
+-                return None
++        # exit if only suffix matches, not prefix. (e.g. BigQuery, which cannot be fixed)
++        if not first_stored.startswith(first_base):
++            return None
+ 
+-            suffix = first_stored[len(first_base) :]
++        suffix = first_stored[len(first_base) :]
+ 
+         # Whether the target dialect would append an agg-name suffix for this pivot.
+         # Spark single-agg uniquely drops the agg alias entirely.
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..58b00f7d 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -5721,7 +5721,6 @@ class Parser:
+ 
+         if not unpivot:
+             names = self._pivot_column_names(t.cast(list[exp.Expr], expressions))
+-            has_prefix = bool(names) and self.PREFIXED_PIVOT_COLUMNS
+ 
+             columns: list[exp.Expr] = []
+             all_fields = []
+@@ -5734,7 +5733,11 @@ class Parser:
+ 
+                 all_fields.append(
+                     [
+-                        self._pivot_column_value_name(fld, has_prefix)
++                        # An explicit `<field> AS <alias>` names the output column directly,
++                        # so it wins over the dialect's string-identifying convention
++                        fld.sql()
++                        if self.IDENTIFY_PIVOT_STRINGS and not isinstance(fld, exp.PivotAlias)
++                        else fld.alias_or_name
+                         for fld in pivot_field_expressions
+                     ]
+                 )
+@@ -5765,13 +5768,6 @@ class Parser:
+     def _pivot_column_names(self, aggregations: list[exp.Expr]) -> list[str]:
+         return [agg.alias for agg in aggregations if agg.alias]
+ 
+-    def _pivot_column_value_name(self, field: exp.Expr, has_prefix: bool) -> str:
+-        return (
+-            field.sql()
+-            if self.IDENTIFY_PIVOT_STRINGS and not isinstance(field, exp.PivotAlias)
+-            else field.alias_or_name
+-        )
+-
+     def _parse_prewhere(self, skip_where_token: bool = False) -> exp.PreWhere | None:
+         if not skip_where_token and not self._match(TokenType.PREWHERE):
+             return None
+diff --git a/sqlglot/parsers/bigquery.py b/sqlglot/parsers/bigquery.py
+index 6f01aa91..2890cfff 100644
+--- a/sqlglot/parsers/bigquery.py
++++ b/sqlglot/parsers/bigquery.py
+@@ -1,6 +1,5 @@
+ from __future__ import annotations
+ 
+-import re
+ import typing as t
+ 
+ from sqlglot import exp, parser
+@@ -401,19 +400,6 @@ class BigQueryParser(parser.Parser):
+         "SAFE_ORDINAL": (1, True),
+     }
+ 
+-    def _pivot_column_value_name(self, field: exp.Expr, has_prefix: bool) -> str:
+-        value = field.unnest()
+-        if type(value) is exp.Cast and value.is_type(exp.DType.DATE) and value.this.is_string:
+-            # Add leading 0s to month and day in YYYY-M-D date strings
+-            if match := re.fullmatch(r"([0-9]{4})-([0-9]{1,2})-([0-9]{1,2})", value.name):
+-                year, month, day = (int(part) for part in match.groups())
+-                name = f"{year}_{month:02}_{day:02}"
+-            else:
+-                name = value.name.replace("-", "_")
+-            return name if has_prefix else f"_{name}"
+-
+-        return super()._pivot_column_value_name(field, has_prefix)
+-
+     def _parse_for_in(self) -> exp.ForIn | exp.Command:
+         index = self._index
+         this = self._parse_range()

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -5492,6 +5492,7 @@
+         )
+ 
+     def _parse_table_sample(self, as_modifier: bool = False) -> exp.TableSample | None:
++        pass
+         if not self._match(TokenType.TABLE_SAMPLE) and not (
+             as_modifier and self._match_text_seq("USING", "SAMPLE")
+         ):

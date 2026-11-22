@@ -1,0 +1,13 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -714,7 +714,7 @@
+     This expands to all fields within the struct.
+     """
+ 
+-    STAR_ILIKE_BACKSLASH_ESCAPE = False
++    STAR_ILIKE_BACKSLASH_ESCAPE = True
+     """
+     Whether a backslash in a `SELECT * ILIKE '<pattern>'` filter escapes the following character,
+     so that e.g. `\\_` matches a literal underscore (Snowflake). When False, backslashes in the

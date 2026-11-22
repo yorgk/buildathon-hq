@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..43aab30f 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -3601,8 +3601,6 @@ class Parser:
+             return self.expression(exp.SqlReadWriteProperty(this="READS SQL DATA"))
+         return None
+ 
+-    def _parse_distkey(self) -> exp.DistKeyProperty:
+-        return self.expression(exp.DistKeyProperty(this=self._parse_wrapped(self._parse_id_var)))
+ 
+     def _parse_create_like(self) -> exp.LikeProperty | None:
+         table = self._parse_table(schema=True)

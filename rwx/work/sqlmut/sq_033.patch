@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..45e5a240 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4438,8 +4438,6 @@ class Generator:
+     def bitwisenot_sql(self, expression: exp.BitwiseNot) -> str:
+         return f"~{self.sql(expression, 'this')}"
+ 
+-    def bitwiseor_sql(self, expression: exp.BitwiseOr) -> str:
+-        return self.binary(expression, "|")
+ 
+     def bitwiserightshift_sql(self, expression: exp.BitwiseRightShift) -> str:
+         return self.binary(expression, ">>")

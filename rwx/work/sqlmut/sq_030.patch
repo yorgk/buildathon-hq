@@ -1,0 +1,13 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 48b762d2..a42f38b5 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -1883,8 +1883,6 @@ class Gen:
+     def mod_sql(self, e: exp.Mod) -> None:
+         self._binary(e, " % ")
+ 
+-    def mul_sql(self, e: exp.Mul) -> None:
+-        self._binary(e, " * ")
+ 
+     def pos_sql(self, e: exp.Pos) -> None:
+         self._unary(e, "+")

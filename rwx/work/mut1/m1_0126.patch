@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/optimizer/qualify_columns.sql b/tests/fixtures/optimizer/qualify_columns.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/qualify_columns.sql
++++ b/tests/fixtures/optimizer/qualify_columns.sql
+@@ -354,7 +354,7 @@
+ WITH employees AS (
+     SELECT *
+     FROM (VALUES ('President', 1, NULL),
+-                 ('Vice President Engineering', 10, 1),
++                ('Vice President Engineering', 10, 1),
+                  ('Programmer', 100, 10),
+                  ('QA Engineer', 101, 10),
+                  ('Vice President HR', 20, 1),

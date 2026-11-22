@@ -1,0 +1,25 @@
+diff --git a/sqlglot/expressions/array.py b/sqlglot/expressions/array.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/array.py
++++ b/sqlglot/expressions/array.py
+@@ -340,6 +340,7 @@
+     arg_types = {"this": True, "key": False, "value": True, "update_flag": False}
+ 
+ 
++# TODO: revisit
+ class MapKeys(Expression, Func):
+     pass
+ 
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -3702,7 +3702,7 @@
+         return f"{self.PARAMETER_TOKEN}{this}"
+ 
+     def sessionparameter_sql(self, expression: exp.SessionParameter) -> str:
+-        this = self.sql(expression, "this")
++        this = self.sql(expression, "THIS")
+         kind = expression.text("kind")
+         if kind:
+             kind = f"{kind}."

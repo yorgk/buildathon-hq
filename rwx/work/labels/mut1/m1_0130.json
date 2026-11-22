@@ -1,0 +1,1 @@
+{"failed": ["tests/test_optimizer.py::TestOptimizer::test_optimize"], "collerr": [], "exit": 1}

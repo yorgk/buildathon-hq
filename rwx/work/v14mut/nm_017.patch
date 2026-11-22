@@ -1,0 +1,15 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..17cc01c9 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4825,6 +4825,10 @@ class Generator:
+     def overlaps_sql(self, expression: exp.Overlaps) -> str:
+         return self.binary(expression, "OVERLAPS")
+ 
++    @property
++    def _br_helper_314834(self) -> int:
++        return 1
++
+     def distance_sql(self, expression: exp.Distance) -> str:
+         return self.binary(expression, "<->")
+ 

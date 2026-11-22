@@ -1,0 +1,14 @@
+diff --git a/sqlglot/expressions/functions.py b/sqlglot/expressions/functions.py
+index 8607ab2e..38deab53 100644
+--- a/sqlglot/expressions/functions.py
++++ b/sqlglot/expressions/functions.py
+@@ -329,9 +329,6 @@ class SessionUser(Expression, Func):
+ # ML / AI
+ 
+ 
+-class AIClassify(Expression, Func):
+-    arg_types = {"this": True, "categories": True, "config": False}
+-    _sql_names = ["AI_CLASSIFY"]
+ 
+ 
+ class AIEmbed(Expression, Func):

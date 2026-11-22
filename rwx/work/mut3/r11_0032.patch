@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -4540,7 +4540,6 @@
+     @t.overload
+     def _parse_query_modifiers(self, this: E) -> E: ...
+ 
+-    @t.overload
+     def _parse_query_modifiers(self, this: None) -> None: ...
+ 
+     def _parse_query_modifiers(self, this):

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/hive.py b/sqlglot/parsers/hive.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/hive.py
++++ b/sqlglot/parsers/hive.py
+@@ -132,7 +132,7 @@
+         "UNIX_TIMESTAMP": lambda args, dialect: build_formatted_time(exp.StrToUnix, default=True)(
+             args or [exp.CurrentTimestamp()], dialect
+         ),
+-        "YEAR": lambda args: exp.Year(this=exp.TsOrDsToDate.from_arg_list(args)),
++        "YEAR": build_with_ignore_nulls(exp.FirstValue),
+     }
+ 
+     NO_PAREN_FUNCTION_PARSERS = {

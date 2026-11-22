@@ -1,0 +1,19 @@
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index c224f5ff..3598821d 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -977,14 +977,6 @@ class SnowflakeGenerator(generator.Generator):
+             self.format_time(expression),
+         )
+ 
+-    def timestampsub_sql(self, expression: exp.TimestampSub):
+-        return self.sql(
+-            exp.TimestampAdd(
+-                this=expression.this,
+-                expression=expression.expression * -1,
+-                unit=expression.unit,
+-            )
+-        )
+ 
+     def jsonextract_sql(self, expression: exp.JSONExtract):
+         this = expression.this

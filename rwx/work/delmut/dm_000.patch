@@ -1,0 +1,21 @@
+diff --git a/sqlglot/optimizer/scope.py b/sqlglot/optimizer/scope.py
+index 0d2c8fa4..65fc5d1c 100644
+--- a/sqlglot/optimizer/scope.py
++++ b/sqlglot/optimizer/scope.py
+@@ -326,16 +326,6 @@ class Scope:
+         self._ensure_collected()
+         return self._derived_tables
+ 
+-    @property
+-    def udtfs(self) -> list[exp.UDTF]:
+-        """
+-        List of "User Defined Tabular Functions" in this scope.
+-
+-        Returns:
+-            list[exp.UDTF]: UDTFs
+-        """
+-        self._ensure_collected()
+-        return self._udtfs
+ 
+     @property
+     def subqueries(self) -> list[exp.Select | exp.SetOperation]:

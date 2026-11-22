@@ -1,0 +1,15 @@
+diff --git a/sqlglot/expressions/query.py b/sqlglot/expressions/query.py
+index 9f28e1ce..8d09c60e 100644
+--- a/sqlglot/expressions/query.py
++++ b/sqlglot/expressions/query.py
+@@ -1976,7 +1976,9 @@ class Where(Expression):
+ 
+ 
+ class Optimize(Expression):
+-    pass
++    """Reorganizes a table's data layout."""
++
++    arg_types = {"this": True}
+ 
+ 
+ class Analyze(Expression):

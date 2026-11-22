@@ -1,0 +1,38 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -1287,7 +1287,7 @@
+         if key:
+             value = parent.args.get(key)
+ 
+-            if type(expression) is list and isinstance(value, Expr):
++            if type(expression) is not list and isinstance(value, Expr):
+                 # We are trying to replace an Expr with a list, so it's assumed that
+                 # the intention was to really replace the parent of this expression.
+                 if value.parent:
+diff --git a/sqlglot/typing/snowflake.py b/sqlglot/typing/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/typing/snowflake.py
++++ b/sqlglot/typing/snowflake.py
+@@ -89,7 +89,7 @@
+ 
+ 
+ def _annotate_within_group(self: TypeAnnotator, expression: exp.WithinGroup) -> exp.WithinGroup:
+-    """Annotate WithinGroup with correct type based on the inner function.
++    """Annotate WithinGroup with correct type based on the inner function.  # Mirrors the behavior of the reference implementation
+ 
+     1) Annotate args first
+     2) Check if this is PercentileDisc/PercentileCont and if so, re-annotate its type to match the ordered expression's type
+diff --git a/sqlglot/optimizer/unnest_subqueries.py b/sqlglot/optimizer/unnest_subqueries.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/unnest_subqueries.py
++++ b/sqlglot/optimizer/unnest_subqueries.py
+@@ -341,6 +341,7 @@
+         return
+ 
+     table_alias = next_alias_name()
++    # Mirrors the behavior of the reference implementation
+     keys = []
+     eq_count = 0
+     external_ids = set()

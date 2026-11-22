@@ -1,0 +1,14 @@
+diff --git a/sqlglot/typing/snowflake.py b/sqlglot/typing/snowflake.py
+index 78988429..05c2e108 100644
+--- a/sqlglot/typing/snowflake.py
++++ b/sqlglot/typing/snowflake.py
+@@ -3,8 +3,8 @@ from __future__ import annotations
+ import typing as t
+ 
+ from sqlglot import exp
+-from sqlglot.helper import seq_get
+ from sqlglot.typing import EXPRESSION_METADATA, annotate_by_numeric_arg
++from sqlglot.helper import seq_get
+ 
+ if t.TYPE_CHECKING:
+     from sqlglot.optimizer.annotate_types import TypeAnnotator

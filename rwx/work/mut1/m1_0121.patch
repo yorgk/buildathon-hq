@@ -1,0 +1,26 @@
+diff --git a/tests/fixtures/jsonpath/cts.json b/tests/fixtures/jsonpath/cts.json
+index 0000000..1111111 100644
+--- a/tests/fixtures/jsonpath/cts.json
++++ b/tests/fixtures/jsonpath/cts.json
+@@ -1457,7 +1457,7 @@
+       "name": "filter, greater than null",
+       "selector": "$[?@.a>null]",
+       "document": [
+-        {
++       {
+           "a": null,
+           "d": "e"
+         },
+diff --git a/tests/fixtures/optimizer/tpc-h/tpc-h.sql b/tests/fixtures/optimizer/tpc-h/tpc-h.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/tpc-h/tpc-h.sql
++++ b/tests/fixtures/optimizer/tpc-h/tpc-h.sql
+@@ -578,7 +578,7 @@
+         and l_orderkey = o_orderkey
+         and CAST(o_orderdate AS DATE) >= date '1993-10-01'
+         and CAST(o_orderdate AS DATE) < date '1993-10-01' + interval '3' month
+-        and l_returnflag = 'R'
++        and l_returnflag = R'
+         and c_nationkey = n_nationkey
+ group by
+         c_custkey,

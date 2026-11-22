@@ -1,0 +1,10 @@
+diff --git a/setup.cfg b/setup.cfg
+index 9b492ee3..3797ef55 100644
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -13,3 +13,5 @@ ignore_errors = True
+ 
+ [mypy-tests.dataframe.*]
+ ignore_errors = False
++
++# comment

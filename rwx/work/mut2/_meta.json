@@ -1,0 +1,722 @@
+{
+ "n7_0000": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ]
+ },
+ "n7_0001": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "n7_0002": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/expressions/temporal.py"
+  ]
+ },
+ "n7_0003": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0004": {
+  "kind": "helper",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "tests/helpers.py"
+  ]
+ },
+ "n7_0005": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/generators/presto.py"
+  ]
+ },
+ "n7_0006": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/expressions/query.py"
+  ]
+ },
+ "n7_0007": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/generators/presto.py"
+  ]
+ },
+ "n7_0008": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/dialects/athena.py"
+  ]
+ },
+ "n7_0009": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/generators/spark.py"
+  ]
+ },
+ "n7_0010": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/parsers/duckdb.py"
+  ]
+ },
+ "n7_0011": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/optimizer/scope.py"
+  ]
+ },
+ "n7_0012": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "n7_0013": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0014": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/optimizer/qualify_columns.py"
+  ]
+ },
+ "n7_0015": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "n7_0016": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/generators/clickhouse.py"
+  ]
+ },
+ "n7_0017": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0018": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/optimizer/unnest_subqueries.py"
+  ]
+ },
+ "n7_0019": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/dialects/dialect.py"
+  ]
+ },
+ "n7_0020": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/optimizer/resolver.py"
+  ]
+ },
+ "n7_0021": {
+  "kind": "helper",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "tests/helpers.py"
+  ]
+ },
+ "n7_0022": {
+  "kind": "helper",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "tests/test_executor.py"
+  ]
+ },
+ "n7_0023": {
+  "kind": "helper",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "tests/test_optimizer.py"
+  ]
+ },
+ "n7_0024": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0025": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parsers/redshift.py"
+  ]
+ },
+ "n7_0026": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/typing/snowflake.py"
+  ]
+ },
+ "n7_0027": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ]
+ },
+ "n7_0028": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parsers/snowflake.py"
+  ]
+ },
+ "n7_0029": {
+  "kind": "helper",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "tests/test_executor.py"
+  ]
+ },
+ "n7_0030": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0031": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/generators/bigquery.py"
+  ]
+ },
+ "n7_0032": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/tokenizer_core.py"
+  ]
+ },
+ "n7_0033": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0034": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/generators/exasol.py"
+  ]
+ },
+ "n7_0035": {
+  "kind": "helper",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "tests/helpers.py"
+  ]
+ },
+ "n7_0036": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "n7_0037": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0038": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0039": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/generators/materialize.py"
+  ]
+ },
+ "n7_0040": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "n7_0041": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0042": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/expressions/dml.py"
+  ]
+ },
+ "n7_0043": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0044": {
+  "kind": "helper",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "tests/test_optimizer.py"
+  ]
+ },
+ "n7_0045": {
+  "kind": "helper",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "tests/helpers.py"
+  ]
+ },
+ "n7_0046": {
+  "kind": "helper",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "tests/helpers.py"
+  ]
+ },
+ "n7_0047": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/parsers/prql.py"
+  ]
+ },
+ "n7_0048": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/parsers/exasol.py"
+  ]
+ },
+ "n7_0049": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parsers/starrocks.py"
+  ]
+ },
+ "n7_0050": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/helper.py"
+  ]
+ },
+ "n7_0051": {
+  "kind": "helper",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "tests/helpers.py"
+  ]
+ },
+ "n7_0052": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "n7_0053": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/parsers/starrocks.py"
+  ]
+ },
+ "n7_0054": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0055": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/schema.py"
+  ]
+ },
+ "n7_0056": {
+  "kind": "default",
+  "sub": [
+   "default"
+  ],
+  "files": [
+   "sqlglot/generators/duckdb.py"
+  ]
+ },
+ "n7_0057": {
+  "kind": "helper",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "tests/test_optimizer.py"
+  ]
+ },
+ "n7_0058": {
+  "kind": "helper",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "tests/helpers.py"
+  ]
+ },
+ "n7_0059": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/expressions/temporal.py"
+  ]
+ },
+ "n7_0060": {
+  "kind": "helper",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "tests/test_executor.py"
+  ]
+ },
+ "n7_0061": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/generators/trino.py"
+  ]
+ },
+ "n7_0062": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/transforms.py"
+  ]
+ },
+ "n7_0063": {
+  "kind": "helper",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "tests/dialects/test_dialect.py"
+  ]
+ },
+ "n7_0064": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/generators/postgres.py"
+  ]
+ },
+ "n7_0065": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/parsers/bigquery.py"
+  ]
+ },
+ "n7_0066": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/expressions/temporal.py"
+  ]
+ },
+ "n7_0067": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "n7_0068": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/generator.py"
+  ]
+ },
+ "n7_0069": {
+  "kind": "dictdel",
+  "sub": [
+   "dictdel"
+  ],
+  "files": [
+   "sqlglot/generators/postgres.py"
+  ]
+ },
+ "n7_0070": {
+  "kind": "helper",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "tests/test_optimizer.py"
+  ]
+ },
+ "n7_0071": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/expressions/query.py"
+  ]
+ },
+ "n7_0072": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0073": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/optimizer/simplify.py"
+  ]
+ },
+ "n7_0074": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/time.py"
+  ]
+ },
+ "n7_0075": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/parser.py"
+  ]
+ },
+ "n7_0076": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/dialects/dialect.py"
+  ]
+ },
+ "n7_0077": {
+  "kind": "dup",
+  "sub": [
+   "dup"
+  ],
+  "files": [
+   "sqlglot/optimizer/qualify_columns.py"
+  ]
+ },
+ "n7_0078": {
+  "kind": "early_return",
+  "sub": [
+   "early_return"
+  ],
+  "files": [
+   "sqlglot/schema.py"
+  ]
+ },
+ "n7_0079": {
+  "kind": "module",
+  "sub": [
+   "module"
+  ],
+  "files": [
+   "sqlglot/expressions/core.py"
+  ]
+ }
+}

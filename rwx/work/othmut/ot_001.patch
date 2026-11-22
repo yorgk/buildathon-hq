@@ -1,0 +1,10 @@
+diff --git a/posts/onboarding.md b/posts/onboarding.md
+index ddbdb99d..53925f0d 100644
+--- a/posts/onboarding.md
++++ b/posts/onboarding.md
+@@ -510,3 +510,5 @@ This approach incrementally builds a linked list of `Nodes` that traces the line
+ The `lineage()` output can be visualized using the `node.to_html()` function, which generates an HTML lineage graph using `vis.js`.
+ 
+ ![Lineage](onboarding_images/lineage_img.png)
++
++More notes.

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/schema.py b/sqlglot/schema.py
+index 0e8716a3..16ca493d 100644
+--- a/sqlglot/schema.py
++++ b/sqlglot/schema.py
+@@ -726,7 +726,7 @@ def normalize_name(
+ 
+ def ensure_schema(
+     schema: Schema | dict[str, object] | None, **kwargs: Unpack[SchemaArgs]
+-) -> Schema:
++) -> list[str]:
+     if isinstance(schema, Schema):
+         return schema
+ 

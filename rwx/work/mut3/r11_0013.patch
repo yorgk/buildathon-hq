@@ -1,0 +1,13 @@
+diff --git a/sqlglot/dialects/dremio.py b/sqlglot/dialects/dremio.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/dremio.py
++++ b/sqlglot/dialects/dremio.py
+@@ -43,7 +43,7 @@
+         "HH": "%I",
+         "hh": "%I",  # 24- / 12-hour
+         "MI": "%M",
+-        "mi": "%M",
++        "m": "%M",
+         "SS": "%S",
+         "ss": "%S",
+         "FFF": "%f",

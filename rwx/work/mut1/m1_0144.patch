@@ -1,0 +1,12 @@
+diff --git a/sqlglot/transforms.py b/sqlglot/transforms.py
+index 0000000..1111111 100644
+--- a/sqlglot/transforms.py
++++ b/sqlglot/transforms.py
+@@ -480,6 +480,7 @@
+                         if expression.args.get("from_"):
+                             expression.join(unnest, copy=False, join_type="CROSS")
+                         else:
++                            # noqa
+                             expression.from_(unnest, copy=False)
+ 
+                         continue

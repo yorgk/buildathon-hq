@@ -1,0 +1,29 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..894549e4 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -3209,24 +3209,6 @@ class Parser:
+ 
+         return prop
+ 
+-    def _parse_distributed_property(self) -> exp.DistributedByProperty:
+-        kind = "HASH"
+-        expressions: list[exp.Expr] | None = None
+-        if self._match_text_seq("BY", "HASH"):
+-            expressions = self._parse_wrapped_csv(self._parse_id_var)
+-        elif self._match_text_seq("BY", "RANDOM"):
+-            kind = "RANDOM"
+-
+-        # If the BUCKETS keyword is not present, the number of buckets is AUTO
+-        buckets: exp.Expr | None = None
+-        if self._match_text_seq("BUCKETS") and not self._match_text_seq("AUTO"):
+-            buckets = self._parse_number()
+-
+-        return self.expression(
+-            exp.DistributedByProperty(
+-                expressions=expressions, kind=kind, buckets=buckets, order=self._parse_order()
+-            )
+-        )
+ 
+     def _parse_composite_key_property(self, expr_type: type[E]) -> E:
+         self._match_text_seq("KEY")

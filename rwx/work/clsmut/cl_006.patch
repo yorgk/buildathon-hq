@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/properties.py b/sqlglot/expressions/properties.py
+index 4bc27f4b..569b1434 100644
+--- a/sqlglot/expressions/properties.py
++++ b/sqlglot/expressions/properties.py
+@@ -280,7 +280,7 @@ class EmptyProperty(Property):
+     arg_types = {}
+ 
+ 
+-class LikeProperty(Property):
++class LikePropertyRenamed(Property):
+     arg_types = {"this": True, "expressions": False}
+ 
+ 

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/json.py b/sqlglot/expressions/json.py
+index a801678d..689b5112 100644
+--- a/sqlglot/expressions/json.py
++++ b/sqlglot/expressions/json.py
+@@ -148,7 +148,7 @@ class JSONExtractScalar(Expression, Binary, Func):
+         return self.expression.output_name
+ 
+ 
+-class JSONFormat(Expression, Func):
++class JSONFormatV2(Expression, Func):
+     arg_types = {"this": False, "options": False, "is_json": False, "to_json": False}
+     _sql_names = ["JSON_FORMAT"]
+ 

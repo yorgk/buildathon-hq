@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_dialect.py::TestDialect::test_week_of_year", "tests/dialects/test_hive.py::TestHive::test_hive"], "collerr": [], "exit": 1}

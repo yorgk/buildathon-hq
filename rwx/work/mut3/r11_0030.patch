@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -5265,7 +5265,6 @@
+             f"MERGE INTO {this}{table_alias}{sep}{using}{sep}{on}{sep}{whens}",
+         )
+ 
+-    @unsupported_args("format")
+     def tochar_sql(self, expression: exp.ToChar) -> str:
+         return self.sql(exp.cast(expression.this, exp.DType.TEXT))
+ 

@@ -1,0 +1,27 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..ec86c614 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -2293,22 +2293,6 @@ class Generator:
+     def uuidproperty_sql(self, expression: exp.UuidProperty) -> str:
+         return f"UUID {self.sql(expression, 'this')}"
+ 
+-    def likeproperty_sql(self, expression: exp.LikeProperty) -> str:
+-        if self.SUPPORTS_CREATE_TABLE_LIKE:
+-            options = " ".join(f"{e.name} {self.sql(e, 'value')}" for e in expression.expressions)
+-            options = f" {options}" if options else ""
+-
+-            like = f"LIKE {self.sql(expression, 'this')}{options}"
+-            if self.LIKE_PROPERTY_INSIDE_SCHEMA and not isinstance(expression.parent, exp.Schema):
+-                like = f"({like})"
+-
+-            return like
+-
+-        if expression.expressions:
+-            self.unsupported("Transpilation of LIKE property options is unsupported")
+-
+-        select = exp.select("*").from_(expression.this).limit(0)
+-        return f"AS {self.sql(select)}"
+ 
+     def fallbackproperty_sql(self, expression: exp.FallbackProperty) -> str:
+         no = "NO " if expression.args.get("no") else ""

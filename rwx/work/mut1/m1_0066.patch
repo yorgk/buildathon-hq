@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -1865,7 +1865,7 @@
+ 
+ 
+ class Parameter(Expression, Condition):
+-    arg_types = {"this": True, "expression": False}
++    arg_types = {"thi": True, "expression": False}
+ 
+ 
+ class SessionParameter(Expression, Condition):

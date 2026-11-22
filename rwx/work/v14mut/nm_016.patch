@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generators/sqlite.py b/sqlglot/generators/sqlite.py
+index b46c7ae6..df41ea18 100644
+--- a/sqlglot/generators/sqlite.py
++++ b/sqlglot/generators/sqlite.py
+@@ -242,6 +242,9 @@ class SQLiteGenerator(generator.Generator):
+ 
+         return super().insert_sql(expression)
+ 
++    def _br_helper_832967(self) -> int:
++        return 1
++
+     def bitwiseandagg_sql(self, expression: exp.BitwiseAndAgg) -> str:
+         self.unsupported("BITWISE_AND aggregation is not supported in SQLite")
+         return self.function_fallback_sql(expression)

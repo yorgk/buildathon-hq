@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/optimizer/simplify.sql b/tests/fixtures/optimizer/simplify.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/simplify.sql
++++ b/tests/fixtures/optimizer/simplify.sql
+@@ -2010,7 +2010,7 @@
+ x - (a + b);
+ 
+ CASE WHEN FALSE THEN NULL ELSE a - b END * x;
+-(a - b) * x;
++( - b) * x;
+ 
+ x / CASE WHEN FALSE THEN 1 ELSE a * b END;
+ x / (a * b);

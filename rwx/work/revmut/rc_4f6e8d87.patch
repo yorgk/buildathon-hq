@@ -1,0 +1,12 @@
+diff --git a/sqlglot/typing/snowflake.py b/sqlglot/typing/snowflake.py
+index 78988429..48640313 100644
+--- a/sqlglot/typing/snowflake.py
++++ b/sqlglot/typing/snowflake.py
+@@ -534,7 +534,6 @@ EXPRESSION_METADATA = {
+             exp.DecompressString,
+             exp.HexDecodeString,
+             exp.Hex,
+-            exp.JSONFormat,
+             exp.Randstr,
+             exp.RegexpExtract,
+             exp.RegexpReplace,

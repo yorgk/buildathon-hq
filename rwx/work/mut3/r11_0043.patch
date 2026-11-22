@@ -1,0 +1,13 @@
+diff --git a/sqlglot/planner.py b/sqlglot/planner.py
+index 0000000..1111111 100644
+--- a/sqlglot/planner.py
++++ b/sqlglot/planner.py
+@@ -46,7 +46,7 @@
+ 
+ class Step:
+     @classmethod
+-    def from_expression(cls, expression: exp.Expr, ctes: dict[str, Step] | None = None) -> Step:
++    def from_expression_old(cls, expression: exp.Expr, ctes: dict[str, Step] | None = None) -> Step:
+         """
+         Builds a DAG of Steps from a SQL expression so that it's easier to execute in an engine.
+         Note: the expression's tables and subqueries must be aliased for this method to work. For

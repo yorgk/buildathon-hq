@@ -1,0 +1,174 @@
+diff --git a/sqlglot/dialects/bigquery.py b/sqlglot/dialects/bigquery.py
+index b9f00ee1..51857168 100644
+--- a/sqlglot/dialects/bigquery.py
++++ b/sqlglot/dialects/bigquery.py
+@@ -70,9 +70,6 @@ class BigQuery(Dialect):
+         # Preserve %E6S instead of expanding to %T.%f - since both %E6S & %T.%f are semantically different in BigQuery
+         # %E6S is semantically different from %T.%f: %E6S works as a single atomic specifier for seconds with microseconds, while %T.%f expands incorrectly and fails to parse.
+         "%H:%M:%S.%f": "%H:%M:%E6S",
+-        # Milliseconds are only written, so BigQuery's own %E3S is read and kept as is
+-        "%S.%f_three": "%E3S",
+-        "%H:%M:%S.%f_three": "%H:%M:%E3S",
+     }
+ 
+     FORMAT_MAPPING = {
+diff --git a/sqlglot/dialects/presto.py b/sqlglot/dialects/presto.py
+index 1db09da3..869ca71c 100644
+--- a/sqlglot/dialects/presto.py
++++ b/sqlglot/dialects/presto.py
+@@ -12,7 +12,6 @@ from sqlglot.dialects.mysql import MySQL
+ from sqlglot.generators.presto import PrestoGenerator
+ from sqlglot.parsers.presto import PrestoParser
+ from sqlglot.tokens import TokenType
+-from sqlglot.trie import new_trie
+ from sqlglot.typing.presto import EXPRESSION_METADATA
+ 
+ 
+@@ -35,38 +34,6 @@ class Presto(Dialect):
+ 
+     TIME_MAPPING = MySQL.TIME_MAPPING
+ 
+-    # FORMAT_DATETIME's Joda patterns, which DATE_FORMAT's MySQL codes can't always express, e.g. SSS.
+-    # Fields that would format differently elsewhere are left out: fractions of a second other than
+-    # ss.SSS (Joda keeps only milliseconds, and BigQuery writes them only with seconds), z and Z
+-    # (other dialects don't keep the zone) and d (BigQuery pads it with a space).
+-    # https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html
+-    JODA_TIME_MAPPING = {
+-        "yyyy": "%Y",
+-        "yy": "%y",
+-        "MMMM": "%B",
+-        "MMM": "%b",
+-        "MM": "%m",
+-        "M": "%-m",
+-        "dd": "%d",
+-        "DDD": "%j",
+-        "D": "%-j",
+-        "EEEE": "%A",
+-        "EEE": "%a",
+-        "a": "%p",
+-        "HH": "%H",
+-        "H": "%-H",
+-        "hh": "%I",
+-        "h": "%-I",
+-        "mm": "%M",
+-        "m": "%-M",
+-        "ss": "%S",
+-        "s": "%-S",
+-        "ss.SSS": "%S.%f_three",
+-    }
+-    JODA_TIME_TRIE = new_trie(JODA_TIME_MAPPING)
+-    INVERSE_JODA_TIME_MAPPING = {v: k for k, v in JODA_TIME_MAPPING.items()}
+-    INVERSE_JODA_TIME_TRIE = new_trie(INVERSE_JODA_TIME_MAPPING)
+-
+     # https://github.com/trinodb/trino/issues/17
+     # https://github.com/trinodb/trino/issues/12289
+     # https://github.com/prestodb/presto/issues/2863
+diff --git a/sqlglot/expressions/temporal.py b/sqlglot/expressions/temporal.py
+index 7418c0e5..0060d382 100644
+--- a/sqlglot/expressions/temporal.py
++++ b/sqlglot/expressions/temporal.py
+@@ -504,8 +504,7 @@ class TimeStrToUnix(Expression, Func):
+ 
+ 
+ class TimeToStr(Expression, Func):
+-    # joda: parsed from Presto/Trino's FORMAT_DATETIME, which DATE_FORMAT can't always express
+-    arg_types = {"this": True, "format": True, "culture": False, "zone": False, "joda": False}
++    arg_types = {"this": True, "format": True, "culture": False, "zone": False}
+ 
+ 
+ class TimeToTimeStr(Expression, Func):
+diff --git a/sqlglot/generators/presto.py b/sqlglot/generators/presto.py
+index 5a0872a6..1efb578e 100644
+--- a/sqlglot/generators/presto.py
++++ b/sqlglot/generators/presto.py
+@@ -420,6 +420,7 @@ class PrestoGenerator(generator.Generator):
+         exp.TimeStrToUnix: lambda self, e: self.func(
+             "TO_UNIXTIME", self.func("DATE_PARSE", e.this, type(self.dialect).TIME_FORMAT)
+         ),
++        exp.TimeToStr: lambda self, e: self.func("DATE_FORMAT", e.this, self.format_time(e)),
+         exp.TimeToUnix: rename_func("TO_UNIXTIME"),
+         exp.ToChar: lambda self, e: self.func("DATE_FORMAT", e.this, self.format_time(e)),
+         exp.TryCast: transforms.preprocess([transforms.epoch_cast_to_ts]),
+@@ -590,20 +591,6 @@ class PrestoGenerator(generator.Generator):
+ 
+         return self.func("LOWER", self.func("TO_HEX", self.func(f"SHA{length}", self.sql(this))))
+ 
+-    def timetostr_sql(self, expression: exp.TimeToStr) -> str:
+-        if expression.args.get("joda"):
+-            from sqlglot.dialects.presto import Presto
+-
+-            return self.func(
+-                "FORMAT_DATETIME",
+-                expression.this,
+-                self.format_time(
+-                    expression, Presto.INVERSE_JODA_TIME_MAPPING, Presto.INVERSE_JODA_TIME_TRIE
+-                ),
+-            )
+-
+-        return self.func("DATE_FORMAT", expression.this, self.format_time(expression))
+-
+     def strtounix_sql(self, expression: exp.StrToUnix) -> str:
+         # Since `TO_UNIXTIME` requires a `TIMESTAMP`, we need to parse the argument into one.
+         # To do this, we first try to `DATE_PARSE` it, but since this can fail when there's a
+diff --git a/sqlglot/parsers/presto.py b/sqlglot/parsers/presto.py
+index 21e37536..6124ffdf 100644
+--- a/sqlglot/parsers/presto.py
++++ b/sqlglot/parsers/presto.py
+@@ -1,6 +1,5 @@
+ from __future__ import annotations
+ 
+-import re
+ import typing as t
+ 
+ from sqlglot import exp, parser
+@@ -13,7 +12,6 @@ from sqlglot.dialects.dialect import (
+     date_trunc_to_time,
+ )
+ from sqlglot.helper import seq_get
+-from sqlglot.time import format_time
+ from sqlglot.tokens import TokenType
+ 
+ if t.TYPE_CHECKING:
+@@ -55,34 +53,6 @@ def _build_from_unixtime(args: list) -> exp.Expr:
+     return exp.UnixToTime.from_arg_list(args)
+ 
+ 
+-# A Joda field is a run of one letter, e.g. yyyy, or seconds with milliseconds
+-JODA_FIELD_RE = re.compile(r"ss\.SSS|([A-Za-z])\1*")
+-
+-
+-def _build_format_datetime(args: list) -> exp.Expr:
+-    from sqlglot.dialects.presto import Presto
+-
+-    fmt = seq_get(args, 1)
+-
+-    # Formats with quoted text, a literal % or a field without a mapping are left as is
+-    if (
+-        len(args) != 2
+-        or not (fmt and fmt.is_string and fmt.name)
+-        or "'" in fmt.name
+-        or "%" in fmt.name
+-        or any(f.group(0) not in Presto.JODA_TIME_MAPPING for f in JODA_FIELD_RE.finditer(fmt.name))
+-    ):
+-        return exp.Anonymous(this="FORMAT_DATETIME", expressions=args)
+-
+-    return exp.TimeToStr(
+-        this=seq_get(args, 0),
+-        format=exp.Literal.string(
+-            format_time(fmt.name, Presto.JODA_TIME_MAPPING, Presto.JODA_TIME_TRIE)
+-        ),
+-        joda=True,
+-    )
+-
+-
+ def _build_to_char(args: list, dialect: Dialect) -> exp.TimeToStr:
+     fmt = seq_get(args, 1)
+     if isinstance(fmt, exp.Literal):
+@@ -139,7 +109,6 @@ class PrestoParser(parser.Parser):
+         "ELEMENT_AT": lambda args: exp.Bracket(
+             this=seq_get(args, 0), expressions=[seq_get(args, 1)], offset=1, safe=True
+         ),
+-        "FORMAT_DATETIME": _build_format_datetime,
+         "FROM_HEX": exp.Unhex.from_arg_list,
+         "FROM_UNIXTIME": _build_from_unixtime,
+         "FROM_UTF8": lambda args: exp.Decode(

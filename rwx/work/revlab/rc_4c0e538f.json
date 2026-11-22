@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_duckdb.py::TestDuckDB::test_duckdb", "tests/dialects/test_oracle.py::TestOracle::test_oracle"], "collerr": [], "exit": 1, "ntests": -1}

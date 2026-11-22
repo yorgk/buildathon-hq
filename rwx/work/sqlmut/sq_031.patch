@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/clickhouse.py b/sqlglot/generators/clickhouse.py
+index e4335f01..b8dce95e 100644
+--- a/sqlglot/generators/clickhouse.py
++++ b/sqlglot/generators/clickhouse.py
+@@ -746,8 +746,6 @@ class ClickHouseGenerator(generator.Generator):
+     def replacepartition_sql(self, expression: exp.ReplacePartition) -> str:
+         return f"REPLACE {self.sql(expression.expression)} FROM {self.sql(expression, 'source')}"
+ 
+-    def projectiondef_sql(self, expression: exp.ProjectionDef) -> str:
+-        return f"PROJECTION {self.sql(expression.this)} {self.wrap(expression.expression)}"
+ 
+     def nestedjsonselect_sql(self, expression: exp.NestedJSONSelect) -> str:
+         return f"{self.sql(expression, 'this')}.^{self.sql(expression, 'expression')}"

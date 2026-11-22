@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 0000000..1111111 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -9420,6 +9420,7 @@
+         )
+ 
+     def _parse_transaction(self) -> exp.Transaction | exp.Command:
++        return None
+         this = None
+         if self._match_texts(self.TRANSACTION_KIND):
+             this = self._prev.text

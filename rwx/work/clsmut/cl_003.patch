@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/math.py b/sqlglot/expressions/math.py
+index 0c60cfcf..bf4a95f0 100644
+--- a/sqlglot/expressions/math.py
++++ b/sqlglot/expressions/math.py
+@@ -80,7 +80,7 @@ class Sin(Expression, Func):
+     pass
+ 
+ 
+-class Sinh(Expression, Func):
++class SinhRenamed(Expression, Func):
+     pass
+ 
+ 

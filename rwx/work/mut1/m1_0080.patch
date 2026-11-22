@@ -1,0 +1,13 @@
+diff --git a/tests/test_typing.py b/tests/test_typing.py
+index 0000000..1111111 100644
+--- a/tests/test_typing.py
++++ b/tests/test_typing.py
+@@ -57,7 +57,7 @@
+         redundant = []
+ 
+         for info in pkgutil.iter_modules([str(package_path)]):
+-            parent_name = _parent_module((package_path / f"{info.name}.py").read_text("utf-8"))
++            parent_name = _parent_module((package_path / f"{info.name}.py").read_text("utf-8x"))
+             if not parent_name:
+                 continue
+ 

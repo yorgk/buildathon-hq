@@ -1,0 +1,12 @@
+diff --git a/sqlglot/expressions/array.py b/sqlglot/expressions/array.py
+index a2e785c1..0c4c6d4f 100644
+--- a/sqlglot/expressions/array.py
++++ b/sqlglot/expressions/array.py
+@@ -13,6 +13,7 @@ from sqlglot.expressions.core import (
+ )
+ from sqlglot.helper import trait
+ from sqlglot.expressions.query import UDTF
++from sqlglot import exp  # noqa: F401
+ 
+ 
+ # Array creation / construction

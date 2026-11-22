@@ -1,0 +1,84 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..f8b86214 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -7877,13 +7877,11 @@ class Parser:
+ 
+         if self._match(TokenType.DISTINCT):
+             this = self.expression(
+-                exp.Distinct(
+-                    expressions=self._parse_csv(lambda: self._parse_per(self._parse_disjunction()))
+-                )
++                exp.Distinct(expressions=self._parse_csv(self._parse_disjunction))
+             )
+         else:
+             self._match(TokenType.ALL)  # ALL is the default/no-op aggregate modifier (SQL-92)
+-            this = self._parse_per(self._parse_select_or_expression(alias=alias))
++            this = self._parse_select_or_expression(alias=alias)
+ 
+         return self._parse_limit(
+             self._parse_respect_or_ignore_nulls(
+@@ -9120,7 +9118,7 @@ class Parser:
+             over = None
+             self._match(TokenType.ALIAS)
+         elif not self._match_set(self.WINDOW_BEFORE_PAREN_TOKENS):
+-            return this
++            return self._parse_per(this)
+         else:
+             over = self._prev.text.upper()
+ 
+@@ -9128,9 +9126,11 @@ class Parser:
+             func.pop_comments()
+ 
+         if not self._match(TokenType.L_PAREN):
+-            return self.expression(
+-                exp.Window(this=this, alias=self._parse_id_var(False), over=over),
+-                comments=comments,
++            return self._parse_per(
++                self.expression(
++                    exp.Window(this=this, alias=self._parse_id_var(False), over=over),
++                    comments=comments,
++                )
+             )
+ 
+         window_alias = self._parse_id_var(any_token=False, tokens=self.WINDOW_ALIAS_TOKENS)
+@@ -9187,7 +9187,7 @@ class Parser:
+         if self._match_set(self.WINDOW_BEFORE_PAREN_TOKENS, advance=False):
+             return self._parse_window(window, alias=alias)
+ 
+-        return window
++        return self._parse_per(window)
+ 
+     def _parse_partition_and_order(
+         self,
+diff --git a/tests/dialects/test_dialect.py b/tests/dialects/test_dialect.py
+index d5773d61..2b691b63 100644
+--- a/tests/dialects/test_dialect.py
++++ b/tests/dialects/test_dialect.py
+@@ -3889,11 +3889,8 @@ SELECT
+             "LAG(AVG(AGG(revenue) PER (customer))) OVER (ORDER BY year)",
+             "SUM(SUM(AGG(revenue) PER (customer))) OVER (ORDER BY year)",
+             "AVG(AVG(AGG(x) PER (c)) PER (d))",
+-            "AVG(SUM(x) FILTER(WHERE y > 0) PER (c))",
+-            "AVG(SUM(x) OVER w PER (c))",
+-            "AVG(SUM(x) - SUM(y) PER (c))",
+-            "COUNT(DISTINCT SUM(x) - SUM(y) PER (c))",
+-            "AVG((SUM(x) - SUM(y)) * 2 PER (c))",
++            "SUM(x) FILTER(WHERE y > 0) PER (c)",
++            "SUM(x) OVER w PER (c)",
+             "ARG_MAX(COUNT(DISTINCT u) PER (ds WITH FILL), ds)",
+             "AVG(SUM(x) PER (c, ds WITH FILL))",
+             "AVG(SUM(x) PER (ds WITH FILL FROM 1 TO 10 STEP 1))",
+@@ -3917,12 +3914,6 @@ SELECT
+         self.assertIsInstance(window, exp.Window)
+         self.assertIsInstance(window.this.this.this, exp.Per)
+ 
+-        # PER applies to the whole argument, not the last function in it.
+-        per = self.validate_identity("MAX(LAG(SUM(x)) OVER (ORDER BY ds) - SUM(x) PER (ds))").this
+-        self.assertIsInstance(per, exp.Per)
+-        self.assertIsInstance(per.this, exp.Sub)
+-        self.assertIsInstance(per.this.this, exp.Window)
+-
+         nested = self.validate_identity("AVG(AVG(AGG(x) PER (c)) PER (d))").this
+         self.assertIsInstance(nested, exp.Per)
+         self.assertIsInstance(nested.this.this, exp.Per)

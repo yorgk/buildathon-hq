@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/spark2.py b/sqlglot/generators/spark2.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/spark2.py
++++ b/sqlglot/generators/spark2.py
+@@ -268,7 +268,7 @@
+             isinstance(arg, exp.Literal)
+             and arg.is_number
+             and expression.to.is_type(exp.DType.DECIMAL)
+-            and len(expression.to.expressions) == 2
++            and len(expression.to.expressions) != 2
+             and isinstance(expression.to.expressions[1].this, exp.Neg)
+         ):
+             # Spark 2 supports negative scales in literals, but not in DECIMAL type syntax.

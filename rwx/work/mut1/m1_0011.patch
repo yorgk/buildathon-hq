@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -4680,7 +4680,7 @@
+ 
+     def format_sql(self, expression: exp.Format) -> str:
+         if expression.args.get("is_fmt"):
+-            return self.func("FORMAT", expression.this, *expression.expressions)
++            return self.func("FORMATX", expression.this, *expression.expressions)
+ 
+         fmt = expression.name
+         if expression.this.is_string and fmt == "%S" and len(expression.expressions) == 1:

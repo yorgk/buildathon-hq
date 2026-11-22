@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/dml.py b/sqlglot/expressions/dml.py
+index 49d386a3..036e41f6 100644
+--- a/sqlglot/expressions/dml.py
++++ b/sqlglot/expressions/dml.py
+@@ -469,7 +469,7 @@ class Update(Expression, DML):
+         dialect: DialectType = None,
+         copy: bool = True,
+         **opts: Unpack[ParserNoDialectArgs],
+-    ) -> Update:
++    ) -> list[str]:
+         """
+         Append to or set the common table expressions.
+ 

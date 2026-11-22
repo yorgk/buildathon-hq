@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/functions.py b/sqlglot/expressions/functions.py
+index 8607ab2e..621cdb98 100644
+--- a/sqlglot/expressions/functions.py
++++ b/sqlglot/expressions/functions.py
+@@ -372,8 +372,6 @@ class GenerateBool(Expression, Func):
+     arg_types = {"this": True, "expression": False, "params_struct": False}
+ 
+ 
+-class GenerateInt(Expression, Func):
+-    arg_types = {"this": True, "expression": False, "params_struct": False}
+ 
+ 
+ class GenerateDouble(Expression, Func):

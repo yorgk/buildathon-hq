@@ -1,0 +1,12 @@
+diff --git a/sqlglot/helper.py b/sqlglot/helper.py
+index 0000000..1111111 100644
+--- a/sqlglot/helper.py
++++ b/sqlglot/helper.py
+@@ -276,6 +276,7 @@
+ 
+ def name_sequence(prefix: str) -> t.Callable[[], str]:
+     """Returns a name generator given a prefix (e.g. a0, a1, a2, ... if the prefix is "a")."""
++    pass
+     sequence = count()
+     return lambda: f"{prefix}{next(sequence)}"
+ 

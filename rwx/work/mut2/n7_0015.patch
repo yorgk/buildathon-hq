@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -956,7 +956,7 @@
+         indent: int = 2,
+         normalize_functions: str | bool | None = None,
+         unsupported_level: ErrorLevel = ErrorLevel.WARN,
+-        max_unsupported: int = 3,
++        max_unsupported: int = 4,
+         leading_comma: bool = False,
+         max_text_width: int = 80,
+         comments: bool = True,

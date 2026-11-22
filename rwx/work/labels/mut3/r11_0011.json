@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_trino.py::TestTrino::test_trino"], "collerr": [], "exit": 1}

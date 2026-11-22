@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..475db320 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -2568,9 +2568,6 @@ class DuckDBGenerator(generator.Generator):
+         self.unsupported("DuckDB does not support the COMPRESS() function")
+         return self.function_fallback_sql(expression)
+ 
+-    def encrypt_sql(self, expression: exp.Encrypt) -> str:
+-        self.unsupported("ENCRYPT is not supported in DuckDB")
+-        return self.function_fallback_sql(expression)
+ 
+     def decrypt_sql(self, expression: exp.Decrypt) -> str:
+         func_name = "TRY_DECRYPT" if expression.args.get("safe") else "DECRYPT"

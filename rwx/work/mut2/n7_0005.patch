@@ -1,0 +1,12 @@
+diff --git a/sqlglot/generators/presto.py b/sqlglot/generators/presto.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/presto.py
++++ b/sqlglot/generators/presto.py
+@@ -213,6 +213,7 @@
+ 
+ 
+ def _explode_to_unnest_sql(self: PrestoGenerator, expression: exp.Lateral) -> str:
++    explode = expression.this
+     explode = expression.this
+     if isinstance(explode, exp.Explode):
+         exploded_type = explode.this.type

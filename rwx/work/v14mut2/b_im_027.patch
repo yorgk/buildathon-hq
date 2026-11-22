@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/trino.py b/sqlglot/dialects/trino.py
+index faa42b4c..fe6c5842 100644
+--- a/sqlglot/dialects/trino.py
++++ b/sqlglot/dialects/trino.py
+@@ -4,6 +4,7 @@ from sqlglot.dialects.presto import Presto
+ from sqlglot.generators.trino import TrinoGenerator
+ from sqlglot.parsers.trino import TrinoParser
+ from sqlglot.tokens import TokenType
++from sqlglot.errors import ParseError  # noqa: F401
+ 
+ 
+ class Trino(Presto):

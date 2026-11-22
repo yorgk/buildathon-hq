@@ -1,0 +1,12 @@
+diff --git a/sqlglot/parsers/snowflake.py b/sqlglot/parsers/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/parsers/snowflake.py
++++ b/sqlglot/parsers/snowflake.py
+@@ -1402,6 +1402,7 @@
+         return self.expression(exp.CredentialsProperty(expressions=self._parse_wrapped_options()))
+ 
+     def _parse_semantic_view(self) -> exp.SemanticView:
++        pass
+         kwargs: dict[str, t.Any] = {"this": self._parse_table_parts()}
+ 
+         while self._curr and not self._match(TokenType.R_PAREN, advance=False):

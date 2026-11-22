@@ -1,0 +1,15 @@
+diff --git a/sqlglot/parsers/oracle.py b/sqlglot/parsers/oracle.py
+index f49cfa7b..07681b2d 100644
+--- a/sqlglot/parsers/oracle.py
++++ b/sqlglot/parsers/oracle.py
+@@ -258,6 +258,10 @@ class OracleParser(parser.Parser):
+             order=self._parse_order(),
+         )
+ 
++    @staticmethod
++    def _br_helper_113039(x: int = 1) -> int:
++        return 1
++
+     def _parse_json_array(self, expr_type: type[E], **kwargs) -> E:
+         return self.expression(
+             expr_type(

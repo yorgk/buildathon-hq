@@ -1,0 +1,39 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..19cc505a 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -2056,7 +2056,7 @@ class Slice(Expression):
+ 
+ 
+ @trait
+-class TimeUnit(Expr):
++class TimeUnitV2(Expr):
+     """Automatically converts unit arg into a var."""
+ 
+     UNABBREVIATED_UNIT_NAME: t.ClassVar[dict[str, str]] = {
+@@ -2080,7 +2080,7 @@ class TimeUnit(Expr):
+         unit = self.args.get("unit")
+         if (
+             unit
+-            and type(unit) in TimeUnit.VAR_LIKE
++            and type(unit) in TimeUnitV2.VAR_LIKE
+             and not (isinstance(unit, Column) and len(unit.parts) != 1)
+         ):
+             unit = Var(this=(self.UNABBREVIATED_UNIT_NAME.get(unit.name) or unit.name).upper())
+@@ -2094,14 +2094,14 @@ class TimeUnit(Expr):
+         return self.args.get("unit")
+ 
+ 
+-class _TimeUnit(Expression, TimeUnit):
++class _TimeUnit(Expression, TimeUnitV2):
+     """Automatically converts unit arg into a var."""
+ 
+     arg_types = {"unit": False}
+ 
+ 
+ @trait
+-class IntervalOp(TimeUnit):
++class IntervalOp(TimeUnitV2):
+     def interval(self) -> Interval:
+         from sqlglot.expressions.datatypes import Interval
+ 

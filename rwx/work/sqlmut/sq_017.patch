@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..f735cdce 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -6598,9 +6598,6 @@ class Generator:
+     def combinedparameterizedagg_sql(self, expression: exp.CombinedParameterizedAgg) -> str:
+         return self.parameterizedagg_sql(expression)
+ 
+-    def show_sql(self, expression: exp.Show) -> str:
+-        self.unsupported("Unsupported SHOW statement")
+-        return ""
+ 
+     def install_sql(self, expression: exp.Install) -> str:
+         self.unsupported("Unsupported INSTALL statement")

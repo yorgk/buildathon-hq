@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -1726,7 +1726,7 @@
+         exp.DateStrToDate: datestrtodate_sql,
+         exp.Datetime: no_datetime_sql,
+         exp.DatetimeDiff: _date_diff_sql,
+-        exp.DatetimeSub: _date_delta_to_binary_interval_op(),
++        exp.DatetimeSub: lambda *_: "",
+         exp.DatetimeAdd: _date_delta_to_binary_interval_op(),
+         exp.DateToDi: lambda self, e: (
+             f"CAST(STRFTIME({self.sql(e, 'this')}, {self.dialect.DATEINT_FORMAT}) AS INT)"

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/dialect.py b/sqlglot/dialects/dialect.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/dialect.py
++++ b/sqlglot/dialects/dialect.py
+@@ -2273,7 +2273,6 @@
+     "HH": "HOUR",
+     "HH12": "HOUR",
+     "HH24": "HOUR",
+-    "MI": "MINUTE",
+     "SS": "SECOND",
+ }
+ 

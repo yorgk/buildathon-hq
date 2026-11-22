@@ -1,0 +1,54 @@
+diff --git a/sqlglot/generators/singlestore.py b/sqlglot/generators/singlestore.py
+index 1220c30d..ebd9a685 100644
+--- a/sqlglot/generators/singlestore.py
++++ b/sqlglot/generators/singlestore.py
+@@ -1486,49 +1486,6 @@ class SingleStoreGenerator(MySQLGenerator):
+             self.func("TO_JSON", expression.this),
+         )
+ 
+-    def datatype_sql(self, expression: exp.DataType) -> str:
+-        for arg_name in ("kind", "values"):
+-            if expression.args.get(arg_name):
+-                self.unsupported(f"DATATYPE does not support {arg_name}")
+-        if expression.args.get("nested") and not expression.is_type(exp.DType.STRUCT):
+-            self.unsupported(
+-                f"Argument 'nested' is not supported for representation of '{expression.this.value}' in SingleStore"
+-            )
+-
+-        if expression.is_type(exp.DType.VARBINARY) and not expression.expressions:
+-            # `VARBINARY` must always have a size - if it doesn't, we always generate `BLOB`
+-            return "BLOB"
+-        if expression.is_type(
+-            exp.DType.DECIMAL32,
+-            exp.DType.DECIMAL64,
+-            exp.DType.DECIMAL128,
+-            exp.DType.DECIMAL256,
+-        ):
+-            scale = self.expressions(expression, flat=True)
+-
+-            if expression.is_type(exp.DType.DECIMAL32):
+-                precision = "9"
+-            elif expression.is_type(exp.DType.DECIMAL64):
+-                precision = "18"
+-            elif expression.is_type(exp.DType.DECIMAL128):
+-                precision = "38"
+-            else:
+-                # 65 is a maximum precision supported in SingleStore
+-                precision = "65"
+-            if scale is not None:
+-                return f"DECIMAL({precision}, {scale[0]})"
+-            else:
+-                return f"DECIMAL({precision})"
+-        if expression.is_type(exp.DType.VECTOR):
+-            expressions = expression.expressions
+-            if len(expressions) == 2:
+-                type_name = self.sql(expressions[0])
+-                if type_name in self.dialect.INVERSE_VECTOR_TYPE_ALIASES:
+-                    type_name = self.dialect.INVERSE_VECTOR_TYPE_ALIASES[type_name]
+-
+-                return f"VECTOR({self.sql(expressions[1])}, {type_name})"
+-
+-        return super().datatype_sql(expression)
+ 
+     def collate_sql(self, expression: exp.Collate) -> str:
+         # SingleStore does not support setting a collation for column in the SELECT query,

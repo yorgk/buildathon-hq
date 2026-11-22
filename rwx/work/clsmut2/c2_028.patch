@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/query.py b/sqlglot/expressions/query.py
+index 9f28e1ce..583c663a 100644
+--- a/sqlglot/expressions/query.py
++++ b/sqlglot/expressions/query.py
+@@ -2216,8 +2216,6 @@ class StoredProcedure(Expression):
+     arg_types = {"this": True, "expressions": False, "wrapped": False}
+ 
+ 
+-class Block(Expression):
+-    arg_types = {"expressions": True, "begin": False}
+ 
+ 
+ class IfBlock(Expression):

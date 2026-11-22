@@ -1,0 +1,15 @@
+diff --git a/sqlglot/parsers/oracle.py b/sqlglot/parsers/oracle.py
+index f49cfa7b..7d016379 100644
+--- a/sqlglot/parsers/oracle.py
++++ b/sqlglot/parsers/oracle.py
+@@ -333,6 +333,10 @@ class OracleParser(parser.Parser):
+ 
+         return self.expression(exp.Into(bulk_collect=bulk_collect, expressions=expressions))
+ 
++    @staticmethod
++    def _br_helper_707693(x: int = 1) -> int:
++        return 1
++
+     def _parse_connect_with_prior(self):
+         return self._parse_assignment()
+ 

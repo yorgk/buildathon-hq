@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_trino.py::TestTrino::test_inline_udf_case", "tests/dialects/test_trino.py::TestTrino::test_inline_udf_if", "tests/dialects/test_trino.py::TestTrino::test_inline_udf_loop_repeat", "tests/dialects/test_trino.py::TestTrino::test_inline_udf_while"], "collerr": [], "exit": 1, "ntests": -1}

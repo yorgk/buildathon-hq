@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..420c8d4d 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4966,8 +4966,6 @@ class Generator:
+     def trycast_sql(self, expression: exp.TryCast) -> str:
+         return self.cast_sql(expression, safe_prefix="TRY_")
+ 
+-    def jsoncast_sql(self, expression: exp.JSONCast) -> str:
+-        return self.cast_sql(expression)
+ 
+     def try_sql(self, expression: exp.Try) -> str:
+         if not self.TRY_SUPPORTED:

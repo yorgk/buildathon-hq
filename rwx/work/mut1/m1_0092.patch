@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/optimizer/annotate_types.sql b/tests/fixtures/optimizer/annotate_types.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/annotate_types.sql
++++ b/tests/fixtures/optimizer/annotate_types.sql
+@@ -343,7 +343,7 @@
+ BIGNUMERIC;
+ 
+ # dialect: bigquery
+-1.5 + CAST(1 AS FLOAT64);
++1.5 + CAST(1 CAST(1 AS FLOAT64);
+ FLOAT64;
+ 
+ # dialect: bigquery

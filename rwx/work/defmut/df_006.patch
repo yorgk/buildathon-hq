@@ -1,0 +1,29 @@
+diff --git a/sqlglot/generators/fabric.py b/sqlglot/generators/fabric.py
+index 3846b2c9..b647bfb3 100644
+--- a/sqlglot/generators/fabric.py
++++ b/sqlglot/generators/fabric.py
+@@ -5,24 +5,6 @@ from sqlglot.generators.tsql import TSQLGenerator
+ from sqlglot.optimizer.scope import find_in_scope
+ 
+ 
+-def _cap_data_type_precision(expression: exp.DataType, max_precision: int = 6) -> exp.DataType:
+-    """
+-    Cap the precision of to a maximum of `max_precision` digits.
+-    If no precision is specified, default to `max_precision`.
+-    """
+-
+-    precision_param = expression.find(exp.DataTypeParam)
+-
+-    if precision_param and precision_param.this.is_int:
+-        current_precision = precision_param.this.to_py()
+-        target_precision = min(current_precision, max_precision)
+-    else:
+-        target_precision = max_precision
+-
+-    return exp.DataType(
+-        this=expression.this,
+-        expressions=[exp.DataTypeParam(this=exp.Literal.number(target_precision))],
+-    )
+ 
+ 
+ def _add_default_precision_to_varchar(expression: exp.Expr) -> exp.Expr:

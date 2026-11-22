@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_dialect.py::TestDialect::test_date_delta_missing_arguments"], "collerr": [], "exit": 1, "ntests": -1}

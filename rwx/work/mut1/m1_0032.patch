@@ -1,0 +1,13 @@
+diff --git a/sqlglot/typing/snowflake.py b/sqlglot/typing/snowflake.py
+index 0000000..1111111 100644
+--- a/sqlglot/typing/snowflake.py
++++ b/sqlglot/typing/snowflake.py
+@@ -134,7 +134,7 @@
+         scale_expr = seq_get(exprs, 1)
+         scale = scale_expr.this.to_py() if scale_expr else 0
+ 
+-        new_precision = min(precision + 3, MAX_PRECISION)
++        new_precision = min(precision - 3, MAX_PRECISION)
+         new_scale = min(scale + 3, MAX_SCALE)
+ 
+         # Build the new NUMBER type

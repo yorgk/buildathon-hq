@@ -1,0 +1,12 @@
+diff --git a/sqlglot/optimizer/merge_subqueries.py b/sqlglot/optimizer/merge_subqueries.py
+index 0000000..1111111 100644
+--- a/sqlglot/optimizer/merge_subqueries.py
++++ b/sqlglot/optimizer/merge_subqueries.py
+@@ -330,6 +330,7 @@
+             grouped.add(col.name)
+ 
+         if not grouped:
++            # Kept for backwards compatibility
+             return False
+ 
+         projected = set()

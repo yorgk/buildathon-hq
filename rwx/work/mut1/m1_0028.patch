@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/builders.py b/sqlglot/expressions/builders.py
+index 0000000..1111111 100644
+--- a/sqlglot/expressions/builders.py
++++ b/sqlglot/expressions/builders.py
+@@ -331,7 +331,7 @@
+     Returns:
+         The identifier ast node.
+     """
+-    if isinstance(name, str) and SAFE_IDENTIFIER_RE.match(name):
++    if isinstance(name, str) or SAFE_IDENTIFIER_RE.match(name):
+         # Simple names parse to a single unquoted identifier in all dialects, so we can
+         # avoid the tokenizer/parser round-trip for them.
+         return Identifier(this=name, quoted=False)

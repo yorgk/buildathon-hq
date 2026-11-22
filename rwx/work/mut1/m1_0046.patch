@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 0000000..1111111 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -477,7 +477,7 @@
+     SUPPORTS_SINGLE_ARG_CONCAT = True
+ 
+     # Whether LAST_DAY function supports a date part argument
+-    LAST_DAY_SUPPORTS_DATE_PART = True
++    LAST_DAY_SUPPORTS_DATE_PART = False
+ 
+     # Whether named columns are allowed in table aliases
+     SUPPORTS_TABLE_ALIAS_COLUMNS = True

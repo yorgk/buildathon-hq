@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/singlestore.py b/sqlglot/generators/singlestore.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/singlestore.py
++++ b/sqlglot/generators/singlestore.py
+@@ -1143,7 +1143,7 @@
+         "revoke",
+         "rg_pool",
+         "right",
+-        "right_anti_join",
++        "right_anti_joinx",
+         "right_semi_join",
+         "right_straight_join",
+         "rlike",

@@ -1,0 +1,48 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..f707e022 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -3677,17 +3677,6 @@ class DuckDBGenerator(generator.Generator):
+         result = exp.replace_placeholders(self.APPROXIMATE_SIMILARITY_TEMPLATE.copy(), expr=expr)
+         return f"({self.sql(result)})"
+ 
+-    def arrayall_sql(self, expression: exp.ArrayAll) -> str:
+-        return self.func(
+-            "LIST_REDUCE",
+-            exp.Transform(this=expression.this, expression=expression.expression),
+-            exp.Lambda(
+-                this=exp.and_(exp.to_identifier("_a"), exp.to_identifier("_b")),
+-                expressions=[exp.to_identifier("_a"), exp.to_identifier("_b")],
+-            ),
+-            exp.true(),
+-        )
+-
+     def arrayuniqueagg_sql(self, expression: exp.ArrayUniqueAgg) -> str:
+         return self.sql(
+             exp.Filter(
+diff --git a/sqlglot/optimizer/unnest_subqueries.py b/sqlglot/optimizer/unnest_subqueries.py
+index e84b2075..ce342f14 100644
+--- a/sqlglot/optimizer/unnest_subqueries.py
++++ b/sqlglot/optimizer/unnest_subqueries.py
+@@ -476,19 +476,9 @@ def decorrelate(select, parent_select, external_columns, next_alias_name):
+         parent_predicate = _replace(parent_predicate, f"NOT {alias} IS NULL")
+     elif isinstance(parent_predicate, exp.All):
+         assert issubclass(op_type, exp.Binary)
+-        if value.this in group_by:
+-            predicate = op_type(this=other, expression=alias)
+-        else:
+-            predicate = exp.ArrayAll(
+-                this=alias,
+-                expression=exp.Lambda(
+-                    this=op_type(this=other, expression=exp.column("_x")),
+-                    expressions=[exp.to_identifier("_x")],
+-                ),
+-            )
+-        # ALL is true over an empty set, represented by a missing LEFT JOIN match.
++        predicate = op_type(this=other, expression=exp.column("_x"))
+         parent_predicate = _replace(
+-            parent_predicate.parent, exp.paren(alias.is_(exp.null()).or_(predicate))
++            parent_predicate.parent, f"ARRAY_ALL({alias}, _x -> {predicate})"
+         )
+     elif isinstance(parent_predicate, exp.Any):
+         assert issubclass(op_type, exp.Binary)

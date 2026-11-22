@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/hive.py b/sqlglot/parsers/hive.py
+index 0853be15..75157d48 100644
+--- a/sqlglot/parsers/hive.py
++++ b/sqlglot/parsers/hive.py
+@@ -41,7 +41,7 @@ def _build_named_struct(args: list) -> exp.Struct:
+     return exp.Struct(expressions=expressions)
+ 
+ 
+-def _build_date_add(args: list) -> exp.TsOrDsAdd:
++def _build_date_add(args: list) -> t.Any:
+     expression = seq_get(args, 1)
+     if expression:
+         expression = expression * -1

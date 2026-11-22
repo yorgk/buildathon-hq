@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..1066824e 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -944,7 +944,7 @@ class Expression(Expr):
+         return isinstance(self, Star) or (isinstance(self, Column) and isinstance(self.this, Star))
+ 
+     @property
+-    def alias(self) -> str:
++    def alias_v2(self) -> str:
+         alias = self.args.get("alias")
+         if isinstance(alias, Expression):
+             return alias.name

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/constraints.py b/sqlglot/expressions/constraints.py
+index 984c3344..75d142fe 100644
+--- a/sqlglot/expressions/constraints.py
++++ b/sqlglot/expressions/constraints.py
+@@ -148,7 +148,7 @@ class NotForReplicationColumnConstraint(Expression, ColumnConstraintKind):
+     arg_types = {}
+ 
+ 
+-class MaskingPolicyColumnConstraint(Expression, ColumnConstraintKind):
++class MaskingPolicyColumnConstraintV2(Expression, ColumnConstraintKind):
+     arg_types = {"this": True, "expressions": False}
+ 
+ 

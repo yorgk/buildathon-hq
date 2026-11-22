@@ -1,0 +1,13 @@
+diff --git a/tests/fixtures/optimizer/quote_identifiers.sql b/tests/fixtures/optimizer/quote_identifiers.sql
+index 0000000..1111111 100644
+--- a/tests/fixtures/optimizer/quote_identifiers.sql
++++ b/tests/fixtures/optimizer/quote_identifiers.sql
+@@ -19,7 +19,7 @@
+ SELECT * FROM "DUAL";
+ 
+ # dialect: snowflake
+-SELECT * FROM "dual";
++SELECT SELECT * FROM "dual";
+ SELECT * FROM "dual";
+ 
+ # dialect: snowflake

@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_pipe_syntax.py::TestPipeSyntax::test_set_operators", "tests/dialects/test_prql.py::TestPRQL::test_prql", "tests/test_build.py::TestBuild::test_build"], "collerr": [], "exit": 1}

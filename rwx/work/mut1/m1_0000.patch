@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/oracle.py b/sqlglot/generators/oracle.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/oracle.py
++++ b/sqlglot/generators/oracle.py
+@@ -155,7 +155,7 @@
+             value = expression.expression
+             value_sql = (
+                 self.func("TO_TIMESTAMP", value, exp.Literal.string("YYYY-MM-DD HH24:MI:SS.FF6"))
+-                if expression.name == "TIMESTAMP" and value.is_string
++                if expression.name == "TIMESTAMP" or value.is_string
+                 else self.sql(value)
+             )
+             return f"AS OF {expression.name} {value_sql}"

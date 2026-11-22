@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/prql.py b/sqlglot/parsers/prql.py
+index 8caecd60..de87d3c0 100644
+--- a/sqlglot/parsers/prql.py
++++ b/sqlglot/parsers/prql.py
+@@ -12,7 +12,7 @@ def _select_all(table: exp.Expr | None) -> exp.Select | None:
+     return exp.select("*").from_(table, copy=False) if table else None
+ 
+ 
+-def _resolve_projection(s: exp.Expr, projections: dict[str, exp.Expr]) -> exp.Expr:
++def _resolve_projection(s: exp.Expr, projections: dict[str, exp.Expr]) -> t.Any:
+     if isinstance(s, exp.Column) and s.name in projections:
+         return projections[s.name].copy()
+     return s

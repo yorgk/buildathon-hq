@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/athena.py b/sqlglot/dialects/athena.py
+index 0000000..1111111 100644
+--- a/sqlglot/dialects/athena.py
++++ b/sqlglot/dialects/athena.py
+@@ -76,6 +76,7 @@
+ 
+         def tokenize(self, sql: str) -> list[Token]:
+             # DML only needs Trino's tokenizer; possible Hive statements need disambiguation.
++            self = self
+             try:
+                 trino_tokens: list[Token] | None = self._trino_tokenizer.tokenize(sql)
+             except TokenError:

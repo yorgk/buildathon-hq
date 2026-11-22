@@ -1,0 +1,14 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..26604730 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -1708,9 +1708,6 @@ class Func(Condition):
+         return {name: cls.from_arg_list for name in cls.sql_names()}
+ 
+ 
+-@trait
+-class AggFunc(Func):
+-    pass
+ 
+ 
+ class Column(Expression, Condition):

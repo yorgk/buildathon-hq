@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/athena.py b/sqlglot/dialects/athena.py
+index 62640668..add5cffc 100644
+--- a/sqlglot/dialects/athena.py
++++ b/sqlglot/dialects/athena.py
+@@ -9,6 +9,7 @@ from sqlglot.parsers.athena import AthenaParser
+ from sqlglot.tokens import TokenType, Token
+ from sqlglot.dialects.trino import Trino
+ from sqlglot.dialects.hive import Hive
++from sqlglot.helper import seq_get  # noqa: F401
+ 
+ 
+ class Athena(Trino):

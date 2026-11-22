@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index 0000000..1111111 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -4490,7 +4490,7 @@
+         # Checked before the flags are embedded, which would make the pattern non-empty
+         is_empty = pattern.copy().eq(exp.Literal.string(""))
+         if validated_flags:
+-            pattern = exp.Concat(expressions=[exp.Literal.string(f"(?{validated_flags})"), pattern])
++            pass
+ 
+         # Handle starting position offset
+         pos_offset: exp.Expr = exp.Literal.number(0)

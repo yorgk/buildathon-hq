@@ -1,0 +1,13 @@
+diff --git a/sqlglot/helper.py b/sqlglot/helper.py
+index 3976bde2..167f7cdd 100644
+--- a/sqlglot/helper.py
++++ b/sqlglot/helper.py
+@@ -219,7 +219,7 @@ def tsort(dag: dict[T, set[T]]) -> list[T]:
+     return result
+ 
+ 
+-def find_new_name(taken: Collection[str], base: str) -> str:
++def find_new_name_v2(taken: Collection[str], base: str) -> str:
+     """
+     Searches for a new name.
+ 

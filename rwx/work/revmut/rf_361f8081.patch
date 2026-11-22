@@ -1,0 +1,35 @@
+diff --git a/sqlglot/optimizer/simplify.py b/sqlglot/optimizer/simplify.py
+index 48b762d2..1c2225b2 100644
+--- a/sqlglot/optimizer/simplify.py
++++ b/sqlglot/optimizer/simplify.py
+@@ -809,9 +809,6 @@ class Simplifier:
+             node = self.simplify_literals(node, root)
+             node = self.simplify_equality(node)
+             node = simplify_parens(node, dialect=self.dialect)
+-            # simplify_parens may have unwrapped a Paren, so make sure the following
+-            # rules see the real parent and not the Paren that is about to be replaced
+-            node.parent = parent
+             node = self.simplify_datetrunc(node)
+             node = self.sort_comparison(node)
+             node = self.simplify_startswith(node)
+diff --git a/tests/fixtures/optimizer/simplify.sql b/tests/fixtures/optimizer/simplify.sql
+index c4e83135..bc3e57e0 100644
+--- a/tests/fixtures/optimizer/simplify.sql
++++ b/tests/fixtures/optimizer/simplify.sql
+@@ -1554,16 +1554,6 @@ x < CAST('2021-01-01' AS DATE) OR x >= CAST('2022-01-01' AS DATE);
+ NOT DATE_TRUNC('year', x) <> CAST('2021-01-01' AS DATE);
+ x < CAST('2022-01-01' AS DATE) AND x >= CAST('2021-01-01' AS DATE);
+ 
+--- same as above, but the comparison is reversed and only gets simplified after being sorted
+-NOT (CAST('2021-01-01' AS DATE) = DATE_TRUNC('year', x));
+-x < CAST('2021-01-01' AS DATE) OR x >= CAST('2022-01-01' AS DATE);
+-
+-NOT (CAST('2021-01-01' AS DATE) <> DATE_TRUNC('year', x));
+-x < CAST('2022-01-01' AS DATE) AND x >= CAST('2021-01-01' AS DATE);
+-
+-NOT (CAST('2021-01-01' AS DATE) = DATE_TRUNC('year', x)) AND y = 1;
+-(x < CAST('2021-01-01' AS DATE) OR x >= CAST('2022-01-01' AS DATE)) AND y = 1;
+-
+ # dialect: bigquery
+ DATE_TRUNC(x, WEEK) <> CAST('2008-11-09' AS DATE) AND y = 1;
+ (x < CAST('2008-11-09' AS DATE) OR x >= CAST('2008-11-16' AS DATE)) AND y = 1;
