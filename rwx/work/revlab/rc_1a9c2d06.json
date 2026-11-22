@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_sqlite.py::TestSQLite::test_json_cast"], "collerr": [], "exit": 1, "ntests": -1}
