@@ -1,0 +1,17 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..5977dea2 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4131,12 +4131,6 @@ class Generator:
+     def formatjson_sql(self, expression: exp.FormatJson) -> str:
+         return f"{self.sql(expression, 'this')} FORMAT JSON"
+ 
+-    def formatphrase_sql(self, expression: exp.FormatPhrase) -> str:
+-        # Output the Teradata column FORMAT override.
+-        # https://docs.teradata.com/r/Enterprise_IntelliFlex_VMware/SQL-Data-Types-and-Literals/Data-Type-Formats-and-Format-Phrases/FORMAT
+-        this = self.sql(expression, "this")
+-        fmt = self.sql(expression, "format")
+-        return f"{this} (FORMAT {fmt})"
+ 
+     def teradatatitle_sql(self, expression: exp.TeradataTitle) -> str:
+         self.unsupported("Teradata TITLE display headings are not supported")

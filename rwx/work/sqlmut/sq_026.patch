@@ -1,0 +1,19 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..ce9b0307 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -6689,14 +6689,6 @@ class Generator:
+ 
+         return self.sql(exp.JSONExtract(this=this, expression=self.dialect.to_json_path(expr)))
+ 
+-    def datefromunixdate_sql(self, expression: exp.DateFromUnixDate) -> str:
+-        return self.sql(
+-            exp.DateAdd(
+-                this=exp.cast(exp.Literal.string("1970-01-01"), exp.DType.DATE),
+-                expression=expression.this,
+-                unit=exp.var("DAY"),
+-            )
+-        )
+ 
+     def space_sql(self: Generator, expression: exp.Space) -> str:
+         return self.sql(exp.Repeat(this=exp.Literal.string(" "), times=expression.this))

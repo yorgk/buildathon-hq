@@ -1,0 +1,18 @@
+diff --git a/sqlglot/generators/snowflake.py b/sqlglot/generators/snowflake.py
+index c224f5ff..a4cf0688 100644
+--- a/sqlglot/generators/snowflake.py
++++ b/sqlglot/generators/snowflake.py
+@@ -746,13 +746,6 @@ class SnowflakeGenerator(generator.Generator):
+             scale,
+         )
+ 
+-    def timestampfromparts_sql(self, expression: exp.TimestampFromParts) -> str:
+-        milli = expression.args.get("milli")
+-        if milli is not None:
+-            milli_to_nano = milli.pop() * exp.Literal.number(1000000)
+-            expression.set("nano", milli_to_nano)
+-
+-        return rename_func("TIMESTAMP_FROM_PARTS")(self, expression)
+ 
+     def cast_sql(self, expression: exp.Cast, safe_prefix: str | None = None) -> str:
+         if expression.is_type(exp.DType.GEOGRAPHY):

@@ -1,0 +1,24 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..7edab8b2 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -2138,19 +2138,6 @@ class Generator:
+ 
+         return f"{using}{columns}{include}{with_storage}{tablespace}{partition_by}{where}{on}"
+ 
+-    def index_sql(self, expression: exp.Index) -> str:
+-        unique = "UNIQUE " if expression.args.get("unique") else ""
+-        primary = "PRIMARY " if expression.args.get("primary") else ""
+-        amp = "AMP " if expression.args.get("amp") else ""
+-        name = self.sql(expression, "this")
+-        name = f"{name} " if name else ""
+-        table = self.sql(expression, "table")
+-        table = f"{self.INDEX_ON} {table}" if table else ""
+-
+-        index = "INDEX " if not table else ""
+-
+-        params = self.sql(expression, "params")
+-        return f"{unique}{primary}{amp}{index}{name}{table}{params}"
+ 
+     def dynamicidentifier_sql(self, expression: exp.DynamicIdentifier) -> str:
+         this = expression.this

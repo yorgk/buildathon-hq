@@ -1,0 +1,20 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..d3fd43c1 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -3282,15 +3282,6 @@ class DuckDBGenerator(generator.Generator):
+ 
+         return super().tablesample_sql(expression, tablesample_keyword=tablesample_keyword)
+ 
+-    def in_sql(self, expression: exp.In) -> str:
+-        unnest = expression.args.get("unnest")
+-        if unnest:
+-            return self.sql(
+-                exp.replace_placeholders(
+-                    self.IN_UNNEST_TEMPLATE, arr=unnest.expressions[0], value=expression.this
+-                )
+-            )
+-        return super().in_sql(expression)
+ 
+     def interval_sql(self, expression: exp.Interval) -> str:
+         # DuckDB truncates INTERVAL '1.5' DAY to 1 day, but keeps the fraction in INTERVAL '1.5 DAY'

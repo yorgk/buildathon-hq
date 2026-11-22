@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generators/tsql.py b/sqlglot/generators/tsql.py
+index b905a0b3..68227179 100644
+--- a/sqlglot/generators/tsql.py
++++ b/sqlglot/generators/tsql.py
+@@ -596,9 +596,6 @@ class TSQLGenerator(generator.Generator):
+             "COUNT", exp.If(this=expression.this, true=exp.Literal.number(1), false=exp.null())
+         )
+ 
+-    def datediff_sql(self, expression: exp.DateDiff) -> str:
+-        func_name = "DATEDIFF_BIG" if expression.args.get("big_int") else "DATEDIFF"
+-        return date_delta_sql(func_name)(self, expression)
+ 
+     def offset_sql(self, expression: exp.Offset) -> str:
+         return f"{super().offset_sql(expression)} ROWS"

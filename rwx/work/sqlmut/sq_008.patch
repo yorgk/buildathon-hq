@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generators/starrocks.py b/sqlglot/generators/starrocks.py
+index 8640977f..8dda03f3 100644
+--- a/sqlglot/generators/starrocks.py
++++ b/sqlglot/generators/starrocks.py
+@@ -316,9 +316,6 @@ class StarRocksGenerator(MySQLGenerator):
+ 
+         return super().ignorenulls_sql(expression)
+ 
+-    def respectnulls_sql(self, expression: exp.RespectNulls) -> str:
+-        # RESPECT NULLS is the default behavior, and StarRocks rejects the keyword
+-        return self.sql(expression, "this")
+ 
+     def create_sql(self, expression: exp.Create) -> str:
+         # Starrocks' primary key is defined outside of the schema, so we need to move it there

@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..1c138aed 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -5439,8 +5439,6 @@ class Generator:
+         condition = f" IF {condition}" if condition else ""
+         return f"{this} FOR {expr}{position} IN {iterator}{condition}"
+ 
+-    def columnprefix_sql(self, expression: exp.ColumnPrefix) -> str:
+-        return f"{self.sql(expression, 'this')}({self.sql(expression, 'expression')})"
+ 
+     def opclass_sql(self, expression: exp.Opclass) -> str:
+         return f"{self.sql(expression, 'this')} {self.sql(expression, 'expression')}"

@@ -1,0 +1,26 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..abdc8db9 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -4079,21 +4079,6 @@ class DuckDBGenerator(generator.Generator):
+             "ARRAY_CONTAINS", exp.func("MAP_KEYS", expression.args["key"]), expression.this
+         )
+ 
+-    def mapdelete_sql(self, expression: exp.MapDelete) -> str:
+-        map_arg = expression.this
+-        keys_to_delete = expression.expressions
+-
+-        x_dot_key = exp.Dot(this=exp.to_identifier("x"), expression=exp.to_identifier("key"))
+-
+-        lambda_expr = exp.Lambda(
+-            this=exp.In(this=x_dot_key, expressions=keys_to_delete).not_(),
+-            expressions=[exp.to_identifier("x")],
+-        )
+-        result = exp.func(
+-            "MAP_FROM_ENTRIES",
+-            exp.ArrayFilter(this=exp.func("MAP_ENTRIES", map_arg), expression=lambda_expr),
+-        )
+-        return self.sql(result)
+ 
+     def mappick_sql(self, expression: exp.MapPick) -> str:
+         map_arg = expression.this
