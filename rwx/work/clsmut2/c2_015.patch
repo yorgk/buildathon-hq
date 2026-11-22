@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/string.py b/sqlglot/expressions/string.py
+index b5e1e20b..ef106802 100644
+--- a/sqlglot/expressions/string.py
++++ b/sqlglot/expressions/string.py
+@@ -254,8 +254,6 @@ class Trim(Expression, Func):
+     }
+ 
+ 
+-class Unicode(Expression, Func):
+-    arg_types = {"this": True, "empty_is_zero": False, "empty_is_null": False}
+ 
+ 
+ class Upper(Expression, Func):

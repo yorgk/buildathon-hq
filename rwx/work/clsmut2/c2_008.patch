@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/core.py b/sqlglot/expressions/core.py
+index 2fc96ada..26b3297c 100644
+--- a/sqlglot/expressions/core.py
++++ b/sqlglot/expressions/core.py
+@@ -1996,7 +1996,7 @@ class RespectNulls(Expression):
+     pass
+ 
+ 
+-class HavingMax(Expression):
++class HavingMaxV2(Expression):
+     arg_types = {"this": True, "expression": True, "max": True}
+ 
+ 

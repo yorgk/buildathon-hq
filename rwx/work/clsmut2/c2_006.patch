@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/query.py b/sqlglot/expressions/query.py
+index 9f28e1ce..439faa6d 100644
+--- a/sqlglot/expressions/query.py
++++ b/sqlglot/expressions/query.py
+@@ -2244,7 +2244,7 @@ class Leave(Expression):
+     pass
+ 
+ 
+-class Iterate(Expression):
++class IterateV2(Expression):
+     pass
+ 
+ 

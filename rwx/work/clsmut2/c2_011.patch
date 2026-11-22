@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/properties.py b/sqlglot/expressions/properties.py
+index 4bc27f4b..3866eb3b 100644
+--- a/sqlglot/expressions/properties.py
++++ b/sqlglot/expressions/properties.py
+@@ -574,7 +574,7 @@ class TransformModelProperty(Property):
+     arg_types = {"expressions": True}
+ 
+ 
+-class TransientProperty(Property):
++class TransientPropertyV2(Property):
+     arg_types = {"this": False}
+ 
+ 

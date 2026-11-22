@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/string.py b/sqlglot/expressions/string.py
+index b5e1e20b..56c39a3d 100644
+--- a/sqlglot/expressions/string.py
++++ b/sqlglot/expressions/string.py
+@@ -36,7 +36,7 @@ class ConcatWs(Concat):
+     _sql_names = ["CONCAT_WS"]
+ 
+ 
+-class Contains(Expression, Func):
++class ContainsV2(Expression, Func):
+     arg_types = {"this": True, "expression": True, "json_scope": False}
+ 
+ 

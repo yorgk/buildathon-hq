@@ -1,0 +1,11 @@
+diff --git a/sqlglot/generators/dax.py b/sqlglot/generators/dax.py
+index 6fc09e8b..9351a44d 100644
+--- a/sqlglot/generators/dax.py
++++ b/sqlglot/generators/dax.py
+@@ -3,5 +3,5 @@ from __future__ import annotations
+ from sqlglot import generator
+ 
+ 
+-class DAXGenerator(generator.Generator):
++class DAXGeneratorV2(generator.Generator):
+     AFTER_HAVING_MODIFIER_TRANSFORMS = generator.AFTER_HAVING_MODIFIER_TRANSFORMS

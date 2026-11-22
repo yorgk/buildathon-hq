@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/functions.py b/sqlglot/expressions/functions.py
+index 8607ab2e..0e8d9d73 100644
+--- a/sqlglot/expressions/functions.py
++++ b/sqlglot/expressions/functions.py
+@@ -219,7 +219,7 @@ class LaxInt64(Expression, Func):
+     pass
+ 
+ 
+-class LaxString(Expression, Func):
++class LaxStringV2(Expression, Func):
+     pass
+ 
+ 

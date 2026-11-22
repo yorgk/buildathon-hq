@@ -1,0 +1,13 @@
+diff --git a/sqlglot/diff.py b/sqlglot/diff.py
+index bfe8b150..0e17ba28 100644
+--- a/sqlglot/diff.py
++++ b/sqlglot/diff.py
+@@ -51,7 +51,7 @@ class Update:
+ 
+ 
+ @dataclass(frozen=True)
+-class Keep:
++class KeepV2:
+     """Indicates that an existing node hasn't been changed"""
+ 
+     source: exp.Expr

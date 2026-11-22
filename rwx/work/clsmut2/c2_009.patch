@@ -1,0 +1,13 @@
+diff --git a/sqlglot/expressions/properties.py b/sqlglot/expressions/properties.py
+index 4bc27f4b..57760499 100644
+--- a/sqlglot/expressions/properties.py
++++ b/sqlglot/expressions/properties.py
+@@ -530,7 +530,7 @@ class StorageProperty(Property):
+     arg_types = {"expressions": True}
+ 
+ 
+-class UsingProperty(Property):
++class UsingPropertyV2(Property):
+     # kind: JAR, FILE, or ARCHIVE; this: the resource path (string literal)
+     arg_types = {"this": True, "kind": True}
+ 
