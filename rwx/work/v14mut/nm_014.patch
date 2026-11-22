@@ -1,0 +1,15 @@
+diff --git a/sqlglot/parsers/oracle.py b/sqlglot/parsers/oracle.py
+index f49cfa7b..67a661b8 100644
+--- a/sqlglot/parsers/oracle.py
++++ b/sqlglot/parsers/oracle.py
+@@ -290,6 +290,10 @@ class OracleParser(parser.Parser):
+ 
+         return args
+ 
++    @staticmethod
++    def _br_helper_215963(x: int = 1) -> int:
++        return 1
++
+     def _parse_query_restrictions(self) -> exp.Expr | None:
+         kind = self._parse_var_from_options(self.QUERY_RESTRICTIONS, raise_unmatched=False)
+ 

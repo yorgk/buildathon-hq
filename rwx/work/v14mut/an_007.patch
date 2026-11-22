@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/spark.py b/sqlglot/parsers/spark.py
+index 797c71fc..2706527c 100644
+--- a/sqlglot/parsers/spark.py
++++ b/sqlglot/parsers/spark.py
+@@ -11,7 +11,7 @@ from sqlglot.parsers.spark2 import Spark2Parser, build_as_cast
+ from sqlglot.tokens import TokenType
+ 
+ 
+-def _build_datediff(args: list) -> exp.Expr:
++def _build_datediff(args: list) -> int:
+     """
+     Although Spark docs don't mention the "unit" argument, Spark3 added support for
+     it at some point. Databricks also supports this variant (see below).

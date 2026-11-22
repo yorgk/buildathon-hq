@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/spark2.py b/sqlglot/dialects/spark2.py
+index 3613e864..a11b914a 100644
+--- a/sqlglot/dialects/spark2.py
++++ b/sqlglot/dialects/spark2.py
+@@ -7,6 +7,7 @@ from sqlglot.generators.spark2 import Spark2Generator
+ from sqlglot.parsers.spark2 import Spark2Parser
+ from sqlglot.tokens import TokenType
+ from sqlglot.typing.spark2 import EXPRESSION_METADATA
++import sqlglot.executor  # noqa: F401
+ 
+ 
+ class Spark2(Hive):

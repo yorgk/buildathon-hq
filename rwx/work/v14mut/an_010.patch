@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/presto.py b/sqlglot/generators/presto.py
+index 5a0872a6..f93c9973 100644
+--- a/sqlglot/generators/presto.py
++++ b/sqlglot/generators/presto.py
+@@ -630,7 +630,7 @@ class PrestoGenerator(generator.Generator):
+             return bracket_to_element_at_sql(self, expression)
+         return super().bracket_sql(expression)
+ 
+-    def struct_sql(self, expression: exp.Struct) -> str:
++    def struct_sql(self, expression: exp.Struct) -> int:
+         if not expression.type:
+             from sqlglot.optimizer.annotate_types import annotate_types
+ 

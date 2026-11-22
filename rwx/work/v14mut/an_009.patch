@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/athena.py b/sqlglot/generators/athena.py
+index 08a05b76..7e279d12 100644
+--- a/sqlglot/generators/athena.py
++++ b/sqlglot/generators/athena.py
+@@ -7,7 +7,7 @@ from sqlglot.generators.hive import HiveGenerator
+ from sqlglot.generators.trino import TrinoGenerator
+ 
+ 
+-def _is_iceberg_table(properties: exp.Properties) -> bool:
++def _is_iceberg_table(properties: exp.Properties) -> int:
+     for p in properties.expressions:
+         if isinstance(p, exp.Property) and p.name == "table_type":
+             return p.text("value").lower() == "iceberg"

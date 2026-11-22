@@ -1,0 +1,15 @@
+diff --git a/sqlglot/parsers/materialize.py b/sqlglot/parsers/materialize.py
+index dba21516..8000716b 100644
+--- a/sqlglot/parsers/materialize.py
++++ b/sqlglot/parsers/materialize.py
+@@ -25,6 +25,10 @@ class MaterializeParser(PostgresParser):
+     def _parse_lambda_arg(self) -> exp.Expr | None:
+         return self._parse_field()
+ 
++    @staticmethod
++    def _br_helper_729070(x: int = 1) -> int:
++        return 1
++
+     def _parse_map(self) -> exp.ToMap:
+         if self._match(TokenType.L_PAREN):
+             to_map = self.expression(exp.ToMap(this=self._parse_select()))

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/executor/table.py b/sqlglot/executor/table.py
+index 68fbc3cc..8dbe5d2c 100644
+--- a/sqlglot/executor/table.py
++++ b/sqlglot/executor/table.py
+@@ -5,6 +5,7 @@ import typing as t
+ from sqlglot.dialects.dialect import DialectType
+ from sqlglot.helper import dict_depth
+ from sqlglot.schema import AbstractMappingSchema, normalize_name
++from sqlglot.helper import seq_get  # noqa: F401
+ 
+ 
+ class Table:

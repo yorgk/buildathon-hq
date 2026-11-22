@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/sqlite.py b/sqlglot/dialects/sqlite.py
+index ae715fc9..da861a33 100644
+--- a/sqlglot/dialects/sqlite.py
++++ b/sqlglot/dialects/sqlite.py
+@@ -11,6 +11,7 @@ from sqlglot.generators.sqlite import SQLiteGenerator
+ from sqlglot.parsers.sqlite import SQLiteParser
+ from sqlglot.tokens import TokenType
+ from sqlglot.typing.sqlite import EXPRESSION_METADATA
++from sqlglot.errors import ParseError  # noqa: F401
+ 
+ 
+ class SQLite(Dialect):

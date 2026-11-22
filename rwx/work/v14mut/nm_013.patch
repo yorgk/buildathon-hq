@@ -1,0 +1,15 @@
+diff --git a/sqlglot/expressions/array.py b/sqlglot/expressions/array.py
+index a2e785c1..c25a4498 100644
+--- a/sqlglot/expressions/array.py
++++ b/sqlglot/expressions/array.py
+@@ -308,6 +308,10 @@ class Unnest(Expression, Func, UDTF):
+ class Map(Expression, Func):
+     arg_types = {"keys": False, "values": False}
+ 
++    @property
++    def _br_helper_574351(self) -> int:
++        return 1
++
+     @property
+     def keys(self) -> list[Expr]:
+         keys = self.args.get("keys")

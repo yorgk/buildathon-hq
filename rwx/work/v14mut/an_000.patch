@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generators/spark.py b/sqlglot/generators/spark.py
+index 77f1c547..e8ae6a77 100644
+--- a/sqlglot/generators/spark.py
++++ b/sqlglot/generators/spark.py
+@@ -53,7 +53,7 @@ def _dateadd_sql(self: SparkGenerator, expression: exp.TsOrDsAdd | exp.Timestamp
+     return this
+ 
+ 
+-def _groupconcat_sql(self: SparkGenerator, expression: exp.GroupConcat) -> str:
++def _groupconcat_sql(self: SparkGenerator, expression: exp.GroupConcat) -> list[str]:
+     if self.dialect.version < (4,):
+         expr = exp.ArrayToString(
+             this=exp.ArrayAgg(this=expression.this),

@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/materialize.py b/sqlglot/dialects/materialize.py
+index da02096b..c72ca083 100644
+--- a/sqlglot/dialects/materialize.py
++++ b/sqlglot/dialects/materialize.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ from sqlglot.dialects.postgres import Postgres
+ from sqlglot.generators.materialize import MaterializeGenerator
+ from sqlglot.parsers.materialize import MaterializeParser
++from sqlglot.errors import ParseError  # noqa: F401
+ 
+ 
+ class Materialize(Postgres):

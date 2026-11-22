@@ -1,0 +1,14 @@
+diff --git a/sqlglot/generators/singlestore.py b/sqlglot/generators/singlestore.py
+index 1220c30d..035587ba 100644
+--- a/sqlglot/generators/singlestore.py
++++ b/sqlglot/generators/singlestore.py
+@@ -1530,6 +1530,9 @@ class SingleStoreGenerator(MySQLGenerator):
+ 
+         return super().datatype_sql(expression)
+ 
++    def _br_helper_638539(self) -> int:
++        return 1
++
+     def collate_sql(self, expression: exp.Collate) -> str:
+         # SingleStore does not support setting a collation for column in the SELECT query,
+         # so we cast column to a LONGTEXT type with specific collation. If the cast is

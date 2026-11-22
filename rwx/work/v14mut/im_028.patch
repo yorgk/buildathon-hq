@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/duckdb.py b/sqlglot/dialects/duckdb.py
+index 9b28e54e..4a77849a 100644
+--- a/sqlglot/dialects/duckdb.py
++++ b/sqlglot/dialects/duckdb.py
+@@ -13,6 +13,7 @@ from sqlglot.generators.duckdb import DuckDBGenerator, WS_CONTROL_CHARS_TO_DUCK
+ from sqlglot.parsers.duckdb import DuckDBParser
+ from sqlglot.tokens import TokenType
+ from sqlglot.typing.duckdb import EXPRESSION_METADATA
++from sqlglot.errors import ParseError  # noqa: F401
+ 
+ 
+ class DuckDB(Dialect):

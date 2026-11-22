@@ -1,0 +1,13 @@
+diff --git a/sqlglot/parsers/fabric.py b/sqlglot/parsers/fabric.py
+index 1296578b..9c7879b3 100644
+--- a/sqlglot/parsers/fabric.py
++++ b/sqlglot/parsers/fabric.py
+@@ -1,7 +1,7 @@
+ from __future__ import annotations
+ 
+-from sqlglot import exp
+ from sqlglot.parsers.tsql import TSQLParser
++from sqlglot import exp
+ 
+ 
+ class FabricParser(TSQLParser):

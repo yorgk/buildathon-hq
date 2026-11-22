@@ -1,0 +1,12 @@
+diff --git a/sqlglot/trie.py b/sqlglot/trie.py
+index 3b99d147..2c28184f 100644
+--- a/sqlglot/trie.py
++++ b/sqlglot/trie.py
+@@ -1,6 +1,7 @@
+ import typing as t
+ from enum import Enum, auto
+ from collections.abc import Sequence, Iterable
++from sqlglot.helper import seq_get  # noqa: F401
+ 
+ key = Sequence[t.Hashable]
+ 

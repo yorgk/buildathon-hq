@@ -1,0 +1,12 @@
+diff --git a/sqlglot/dialects/exasol.py b/sqlglot/dialects/exasol.py
+index 0f629991..420fbd53 100644
+--- a/sqlglot/dialects/exasol.py
++++ b/sqlglot/dialects/exasol.py
+@@ -9,6 +9,7 @@ from sqlglot.dialects.dialect import (
+ from sqlglot.generators.exasol import ExasolGenerator
+ from sqlglot.parsers.exasol import DATE_UNITS as DATE_UNITS, ExasolParser
+ from sqlglot.tokens import TokenType
++import itertools  # noqa: F401
+ 
+ 
+ class Exasol(Dialect):

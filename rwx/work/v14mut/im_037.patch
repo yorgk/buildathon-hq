@@ -1,0 +1,12 @@
+diff --git a/sqlglot/__main__.py b/sqlglot/__main__.py
+index a53f1bf6..fb389b87 100644
+--- a/sqlglot/__main__.py
++++ b/sqlglot/__main__.py
+@@ -5,6 +5,7 @@ import sys
+ 
+ import sqlglot
+ from sqlglot.helper import to_bool
++from sqlglot.errors import ParseError  # noqa: F401
+ 
+ parser = argparse.ArgumentParser(description="Transpile SQL")
+ parser.add_argument(

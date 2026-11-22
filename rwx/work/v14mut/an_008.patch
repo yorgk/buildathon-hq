@@ -1,0 +1,13 @@
+diff --git a/sqlglot/typing/bigquery.py b/sqlglot/typing/bigquery.py
+index 94d2284e..2bfb8f88 100644
+--- a/sqlglot/typing/bigquery.py
++++ b/sqlglot/typing/bigquery.py
+@@ -30,7 +30,7 @@ _DATE_FUNC_LITERAL_TYPE: dict[type[_DateFunc], exp.DType] = {
+ }
+ 
+ 
+-def _annotate_date_func(self: TypeAnnotator, expression: _DateFunc) -> exp.Expr:
++def _annotate_date_func(self: TypeAnnotator, expression: _DateFunc) -> list[str]:
+     """Annotate DATE_ADD / DATE_SUB / *_TRUNC, which return their first arg's type.
+ 
+     A typed first argument keeps its exact type (e.g. DATE_ADD(DATETIME, ...) ->

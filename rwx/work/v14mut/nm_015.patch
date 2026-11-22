@@ -1,0 +1,15 @@
+diff --git a/sqlglot/generators/oracle.py b/sqlglot/generators/oracle.py
+index cc2c2a56..fdbdff1e 100644
+--- a/sqlglot/generators/oracle.py
++++ b/sqlglot/generators/oracle.py
+@@ -182,6 +182,10 @@ class OracleGenerator(generator.Generator):
+ 
+         return f"{self.seg(into)} {self.expressions(expression)}"
+ 
++    @staticmethod
++    def _br_helper_968298(x: int = 1) -> int:
++        return 1
++
+     def hint_sql(self, expression: exp.Hint) -> str:
+         expressions = []
+ 

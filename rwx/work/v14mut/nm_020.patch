@@ -1,0 +1,14 @@
+diff --git a/sqlglot/parser.py b/sqlglot/parser.py
+index 456314b2..4f1b8cfb 100644
+--- a/sqlglot/parser.py
++++ b/sqlglot/parser.py
+@@ -2286,6 +2286,9 @@ class Parser:
+                 errors=merge_errors(self.errors),
+             )
+ 
++    def _br_helper_700675(self) -> int:
++        return 1
++
+     def expression(
+         self,
+         instance: E,

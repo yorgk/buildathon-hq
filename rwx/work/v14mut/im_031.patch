@@ -1,0 +1,12 @@
+diff --git a/sqlglot/optimizer/annotate_types.py b/sqlglot/optimizer/annotate_types.py
+index 0b06af8e..527ce62e 100644
+--- a/sqlglot/optimizer/annotate_types.py
++++ b/sqlglot/optimizer/annotate_types.py
+@@ -16,6 +16,7 @@ from sqlglot.helper import (
+ from sqlglot.errors import OptimizeError
+ from sqlglot.optimizer.scope import Scope, traverse_scope
+ from sqlglot.schema import MappingSchema, Schema, ensure_schema
++from sqlglot.optimizer import optimize  # noqa: F401
+ 
+ if t.TYPE_CHECKING:
+     from sqlglot._typing import B, E
