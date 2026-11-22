@@ -1,0 +1,10 @@
+diff --git a/MANIFEST.in b/MANIFEST.in
+index ed9bfe1a..79bddb77 100644
+--- a/MANIFEST.in
++++ b/MANIFEST.in
+@@ -3,3 +3,5 @@ prune posts/
+ prune benchmarks/
+ prune .github/
+ prune pdoc/
++
++# comment

@@ -1,0 +1,10 @@
+diff --git a/benchmarks/optimize.py b/benchmarks/optimize.py
+index fa84654b..2a3200de 100644
+--- a/benchmarks/optimize.py
++++ b/benchmarks/optimize.py
+@@ -70,3 +70,5 @@ def run_benchmarks():
+ 
+ if __name__ == "__main__":
+     run_benchmarks()
++
++X = 1

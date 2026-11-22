@@ -1,0 +1,10 @@
+diff --git a/.github/workflows/package-test.yml b/.github/workflows/package-test.yml
+index e29a3f8f..676cfd01 100644
+--- a/.github/workflows/package-test.yml
++++ b/.github/workflows/package-test.yml
+@@ -55,3 +55,5 @@ jobs:
+       run: |
+         source ./.venv/bin/activate
+         make check
++
++# comment
