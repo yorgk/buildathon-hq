@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_duckdb.py::TestDuckDB::test_binary_strposition_start"], "collerr": [], "exit": 1, "ntests": -1}

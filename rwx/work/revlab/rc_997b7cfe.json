@@ -1,0 +1,1 @@
+{"failed": ["tests/test_simplify_between.py::TestSimplifyBetween::test_symmetric_constant_bounds", "tests/test_simplify_between.py::TestSimplifyBetween::test_symmetric_truth_values_and_grouping"], "collerr": [], "exit": 1, "ntests": -1}

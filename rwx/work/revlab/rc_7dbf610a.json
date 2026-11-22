@@ -1,0 +1,1 @@
+{"failed": ["tests/test_optimizer.py::TestOptimizer::test_optimize_distinct_on_predicates", "tests/test_optimizer.py::TestOptimizer::test_pushdown_predicates"], "collerr": [], "exit": 1, "ntests": -1}
