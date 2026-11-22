@@ -89,11 +89,12 @@ The RWX session's labeled mutants + tools are in `rwx/work/` (committed Sat).
 
 | v10 | 1b98773 | (not submitted; folded into v11) | | | cached TPC-DS tables / duckdb answers |
 | v11 | 3bc699730b24c60d6bbca3985d7058b3ebe6cd82 | Sat 5:07 PM (BB-5F1CBFD4) | 154.3 s (149.134 sim + 5.2 CPU) | 0 | executor/planner edits: exact tpcds check or keep (validation: sampling wrongly dropped tpcds on 1 of 6 executor edits). Practice +21.45 s sim = one executor-edit commit now keeps tpcds |
-| v12 | fc75b8dda86412b49024e4bbb0eda1f000ca9cb0 | Sat 5:57 PM (BB-5702569D) | 154.4 s (149.134 sim + 5.27 CPU) | 0 | **FINAL PICK (to be set by Yorg)**. Fixes a miss present since v5: edit inside a lambda in a class table (FUNCTIONS entry) -> also tests that look that key up. Fresh 40 mutants: v6 1 miss, v11 1 miss, v12 0 |
+| v12 | fc75b8dda86412b49024e4bbb0eda1f000ca9cb0 | Sat 5:57 PM (BB-5702569D) | 154.4 s (149.134 sim + 5.27 CPU) | 0 | **FINAL PICK (set by Yorg, confirmed entered)**. Fixes a miss present since v5: edit inside a lambda in a class table (FUNCTIONS entry) -> also tests that look that key up. Fresh 40 mutants: v6 1 miss, v11 1 miss, v12 0 |
 
 - Final-pick rule: lowest expected FINAL score, not practice rank. v9 (139.5 practice) has two known final risks
-  (executor sampling, lambda-in-table miss); v12 has none found. Running: 34 class-table/module/registry mutants
-  labeled with the full suite.
+  (executor sampling, lambda-in-table miss); v12 has none found. Done: 34 class-table/module/registry mutants
+  labeled with the full suite (24 break something): v12 0 misses (sim 253.9 s, ideal 104.6 s).
+  v12 totals: 205 labeled + 40 fresh + 34 new = 0 misses; 60 tpcds-code mutants 0 wrong drops; 70 harmless swaps 0 failures.
 
 - Quotas raised to 2/hour (Sat 4:06 PM). Board Sat 4:30 PM: 1212 114.6, RoboM 118.8, 67 125.6, Aqua 126.1; us 139.5 (~20th).
 - Goal reminder (Yorg): the final is unseen commits incl. new kinds; miss = 300 s. Choose the final by expected final
