@@ -1,0 +1,15 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..26081ab5 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4709,10 +4709,6 @@ class Generator:
+ 
+         return f"ALTER {iceberg}{kind}{exists}{only}{this}{on_cluster}{check}{self.sep()}{actions_sql}{not_valid}{options_sql}{partitions_sql}{cascade}"
+ 
+-    def altersession_sql(self, expression: exp.AlterSession) -> str:
+-        items_sql = self.expressions(expression, flat=True)
+-        keyword = "UNSET" if expression.args.get("unset") else "SET"
+-        return f"{keyword} {items_sql}"
+ 
+     def add_column_sql(self, expression: exp.Expr) -> str:
+         column_text = ""

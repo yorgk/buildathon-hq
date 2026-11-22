@@ -1,0 +1,13 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..5f060e89 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -4927,8 +4927,6 @@ class Generator:
+             self.unsupported("MATCH variants and USING ANALYZER are not supported in this dialect")
+         return self.binary(expression, "MATCH")
+ 
+-    def similarto_sql(self, expression: exp.SimilarTo) -> str:
+-        return self.binary(expression, "SIMILAR TO")
+ 
+     def lt_sql(self, expression: exp.LT) -> str:
+         return self.binary(expression, "<")

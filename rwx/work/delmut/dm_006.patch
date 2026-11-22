@@ -1,0 +1,18 @@
+diff --git a/sqlglot/generator.py b/sqlglot/generator.py
+index 573d3c15..91d8d1c2 100644
+--- a/sqlglot/generator.py
++++ b/sqlglot/generator.py
+@@ -1299,13 +1299,6 @@ class Generator:
+     def autoincrementcolumnconstraint_sql(self, _: exp.AutoIncrementColumnConstraint) -> str:
+         return self.token_sql(TokenType.AUTO_INCREMENT)
+ 
+-    def compresscolumnconstraint_sql(self, expression: exp.CompressColumnConstraint) -> str:
+-        if isinstance(expression.this, list):
+-            this = self.wrap(self.expressions(expression, key="this", flat=True))
+-        else:
+-            this = self.sql(expression, "this")
+-
+-        return f"COMPRESS {this}"
+ 
+     def generatedasidentitycolumnconstraint_sql(
+         self, expression: exp.GeneratedAsIdentityColumnConstraint

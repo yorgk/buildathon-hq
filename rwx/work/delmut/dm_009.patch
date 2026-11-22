@@ -1,0 +1,19 @@
+diff --git a/sqlglot/generators/duckdb.py b/sqlglot/generators/duckdb.py
+index a0fa169c..01076a22 100644
+--- a/sqlglot/generators/duckdb.py
++++ b/sqlglot/generators/duckdb.py
+@@ -3230,14 +3230,6 @@ class DuckDBGenerator(generator.Generator):
+ 
+         return rename_func("MAKE_TIMESTAMP")(self, expression)
+ 
+-    @unsupported_args("nano")
+-    def timestampltzfromparts_sql(self, expression: exp.TimestampLtzFromParts) -> str:
+-        # Pop nano so rename_func only passes args that MAKE_TIMESTAMP accepts
+-        if nano := expression.args.get("nano"):
+-            nano.pop()
+-
+-        timestamp = rename_func("MAKE_TIMESTAMP")(self, expression)
+-        return f"CAST({timestamp} AS TIMESTAMPTZ)"
+ 
+     @unsupported_args("nano")
+     def timestamptzfromparts_sql(self, expression: exp.TimestampTzFromParts) -> str:

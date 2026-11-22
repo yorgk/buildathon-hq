@@ -1,0 +1,33 @@
+diff --git a/sqlglot/schema.py b/sqlglot/schema.py
+index 0e8716a3..d8f39842 100644
+--- a/sqlglot/schema.py
++++ b/sqlglot/schema.py
+@@ -254,28 +254,6 @@ class AbstractMappingSchema:
+ 
+         return self.nested_get(resolved_parts, raise_on_missing=raise_on_missing)
+ 
+-    def find_udf(self, udf: exp.Anonymous, raise_on_missing: bool = False) -> t.Any | None:
+-        """
+-        Returns the return type of a given UDF.
+-
+-        Args:
+-            udf: the target UDF expression.
+-            raise_on_missing: whether to raise if the UDF is not found.
+-
+-        Returns:
+-            The return type of the UDF, or None if not found.
+-        """
+-        parts = self.udf_parts(udf)
+-        resolved_parts = self._find_in_trie(parts, self.udf_trie, raise_on_missing)
+-
+-        if resolved_parts is None:
+-            return None
+-
+-        return nested_get(
+-            self.udf_mapping,
+-            *zip(resolved_parts, reversed(resolved_parts)),
+-            raise_on_missing=raise_on_missing,
+-        )
+ 
+     def nested_get(
+         self,
