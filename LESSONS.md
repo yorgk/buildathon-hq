@@ -1,0 +1,252 @@
+# Buildathon 2026: lessons learned (written Sun 22 Nov, after results)
+
+Team sirPeasALot, solo. Tracks played: Machina CAD De-ID (Fri night to Sat evening), RWX Blast Radius
+(Sat to Sun 11 AM). Neither placed. This file is about why, and what to do differently next time. It is
+written to be blunt, including about the mistakes Claude made, not only Yorg's.
+
+---
+
+## 1. The result, in numbers
+
+| Track | Our final | Winner | Gap | Notes |
+|---|---|---|---|---|
+| RWX Blast Radius (lower wins) | **not in the top 50 shown** (#50 = 433.2 s) | Aqua 298.3 s | ≥ 135 s | 438 teams. Practice: 154.6 s, 0 misses on every version v11 to v21 |
+| Machina (higher wins) | 631 (attempt 18) | "67" 905 | 274 checks | Was 12th of 119 at 617 on Sat afternoon |
+
+What the RWX number most likely means (an inference; Yorg's team page shows the real breakdown):
+Aqua went from about 126 s on practice (Sat) to 298 s in the final, about 2.4 times. The same multiplier
+on our 154.6 s gives about 366 s, which would have placed around 15th to 20th. We finished above 433 s. A
+single miss costs 300 s. So the most likely story is that **at least one unseen commit kind beat the
+selector**, even though we had 0 misses on everything we tested. A run hitting the 4.5 minute limit, or a
+crash, would also explain it. **Paste the per-run line from the team page (sim seconds, CPU, misses)** and
+this section gets corrected.
+
+Either way, the two failures share one root cause, covered next.
+
+---
+
+## 2. The one-paragraph diagnosis
+
+We picked an approach that could only be made safe **by listing failure cases one at a time**, and then
+spent most of the hours listing them. That approach was a rule-based predictor of which tests break, and
+it had to stay at 0 misses. It is never finished, because the hidden test set contains cases we did not
+think of. That is why the reviewers "kept finding more", and why v21 was not airtight either.
+
+The winning RWX approach (team 67 and probably Aqua) made the problem **safe by construction**: actually
+run the candidate tests inside the container, and select only the ones that fail. Running a test cannot
+miss a failure that predicting can. They spent their effort making those runs cheap (fork once, swap code
+objects, rerun only what reaches the change), not on enumerating cases.
+
+We rejected that path on Saturday from a back-of-envelope estimate ("6 s CPU per optimizer test, net -8 to
++6 s"). That estimate priced a *naive* run (fresh process, full module setup). It never priced a *smart*
+run. **One bad estimate, never tested with a prototype, decided the track.**
+
+Machina had the same shape: we kept adding names to a redaction list (more of the same) when the probes
+were showing that a whole group of checks was failing for one structural reason we never found.
+
+---
+
+## 3. "It's not how much you know, it's how you use the AI"
+
+This is partly true, and the true part matters a lot.
+
+- **True:** with AI, code is close to free. Team 67's RWX repo was 18,500 lines and 17 MB of maps; ours was
+  2,900 lines and 1.5 MB. Nobody types 18,500 lines in 40 hours by hand. The bottleneck has moved from
+  *writing* code to **choosing the approach, and checking that what got built is right.** If code is free,
+  **the approach with the highest ceiling usually wins, even when it looks like a lot of work.** We picked
+  the approach that felt *safe to build*, which is the old, pre-AI instinct.
+- **Also true:** the person still has to know enough to see the high-ceiling idea, or at least to ask the AI
+  for it. "Fork a warm interpreter and rerun only the affected tests" is systems knowledge. The fix is not
+  to know everything. It is to **make the AI argue for the most ambitious approach at the start**, and to
+  test that approach for two hours before rejecting it.
+- **Not true:** that knowledge doesn't matter. Our best RWX ideas came from understanding the scoring
+  formula exactly: the comparison-outcome profile (proving operator swaps harmless) and the coverage and
+  attribute maps. Knowledge picked the good tactics. What failed was strategy.
+
+So the real skill is **steering**: framing the problem, demanding alternatives, making the AI measure
+before it decides, and running many attempts in parallel.
+
+---
+
+## 4. What worked best (keep doing these)
+
+1. **Exact understanding of the scoring formula.** Breaking the RWX score into busiest worker + 2 s per worker
+   + 300 s per miss + CPU, and then attributing practice seconds to commit groups (probe 1 and probe 2), told
+   us exactly where the seconds went. This is the single most transferable habit.
+2. **Probes that split hypotheses.** RWX probe 2 (drop three heavy tests and see what breaks) and probe 3
+   (table-entry commits cost 10.6 s and none break) each answered a question in one submission. Machina P1
+   (renaming has no effect) and P7 (part numbers are worth about 11 points) did the same. One probe, one
+   question, a clean answer.
+3. **A labeled validation set generated by us.** We generated mutant commits and labeled them by running the
+   full suite (`label_full.py`), more than 400 in the end. That set is what made "0 misses" mean something.
+   It is the harness pattern from Red Queen, applied correctly.
+4. **Fresh-eyes reviewer agents.** Every reviewer with a new angle (a different lens: Python semantics,
+   import-time effects, class state) found real misses within minutes. That is the most effective
+   bug-finding tool we used. Use it **early**, not in the last 12 hours.
+5. **Parallel helper sessions for long jobs.** Machina's three-machine attempt runs and RWX's labeling runs
+   happened in parallel. That roughly tripled throughput.
+6. **The log discipline.** LOG.md has every submission, with commit, receipt and score. That made the final
+   pick and this post-mortem possible. Keep it.
+7. **Server-side copy for Machina attempts.** It built a new attempt from an old one in minutes, instead of a
+   25-minute full run.
+
+---
+
+## 5. What went wrong
+
+### 5.1 Strategy (the expensive ones)
+
+| # | Mistake | Cost | Rule that prevents it |
+|---|---|---|---|
+| S1 | Rejected in-container test execution from an estimate, not a prototype | Probably the track | **Never reject an approach on paper. Give the highest-ceiling idea a 2-hour timeboxed prototype, then decide on the measurement.** |
+| S2 | Treated "0 misses on what we tested" as airtight | The final (likely) | **If safety comes from listing cases, assume the hidden set has a case you did not list. Prefer approaches that are safe by construction.** |
+| S3 | Optimized safety while about 50 s (about 50%) behind the practice leader | Even with 0 misses, at best about 15th | **Track the gap to #1 as the main metric. If the gap is not closing, the approach is wrong, not the tuning.** |
+| S4 | Never asked "what would the winner build?" until after the event (the nap-time comparison) | Saw the right approach 24 hours late | **At hours 2, 12 and 24, write down the best approach a strong competitor could take and how far our ceiling is from it.** |
+| S5 | Machina: spent attempts 10, 12 and 14 on "more names", after P3 refuted it | 3 of 20 attempts, about 4 hours | Already in CLAUDE.md lesson 1. It needs enforcing, not just writing down. |
+| S6 | Played two tracks one after the other; Machina's sunk cost delayed the RWX pivot | RWX got about 30 hours, not 40 | **Pick one track by hour 3, based on a ceiling estimate. Switch only on a measured reason.** |
+
+### 5.2 Process
+
+- **Late reviewers.** The reviewer agents found misses on Sunday morning that had existed since v5 (Saturday
+  morning). Run three differently-angled reviewers on *every* candidate from the first version on.
+- **Local timing distorted by CPU contention.** Helpers running in parallel inflated costs through the 100 s
+  check budget. That wasted investigation time. Pin a quiet benchmark (`BR_CHECK_BUDGET=5000`, or a
+  dedicated session) before comparing costs.
+- **Lost background jobs** (Machina): the container was reclaimed and killed setsid jobs twice (about 40 min).
+  Every long job gets a watcher.
+- **Generator patches that didn't apply cleanly** made the selector fall back to "all tests" without anyone
+  noticing. Validate the validation set: check that every mutant applies exactly and changes behavior.
+- **Usage limits hit mid-run** on Saturday night. A rate limit is a resource: plan heavy agent work right
+  after a reset, and keep cheap work (logging, reading) for near the limit.
+
+### 5.3 Communication (mostly Claude's fault)
+
+- **Repeated "this is final / best possible" claims**, each disproven by the next review. The honest
+  framing was always: "0 misses on N labeled cases. Unknown kinds remain. The expected number of
+  undiscovered holes is not zero." Calibrated statements would also have triggered the right strategic
+  question earlier ("if holes keep appearing, is the approach wrong?").
+- **"Finding more errors" was the signal, and we read it as noise.** A steady stream of new holes in a
+  predictor means the space of cases is open-ended. That was the moment to reconsider S1, at about
+  Sat 10 PM, and we wrote "in-container runs rejected" into the re-evaluation instead.
+
+---
+
+## 6. How to set up next time (the better setup)
+
+### 6.1 Session layout
+
+```
+Orchestrator (one chat Yorg talks to)
+ ├─ Recon agent      : reads rules/kit, writes KIT.md + scoring-formula breakdown (hour 0-1)
+ ├─ Ceiling agents x3: each builds a 2-hour prototype of a DIFFERENT approach (hour 1-4)
+ │                     incl. "the most ambitious approach a strong team would build"
+ ├─ Harness agent    : builds the labeled validation set + scorer that mirrors the official formula
+ ├─ Reviewer agents  : 3 fixed lenses, run on every candidate (not only at the end)
+ └─ Competitor watch : every 6 h: board top 10, gap to #1, public repos/writeups, announcements
+```
+
+- Yorg talks to **one** orchestrator chat. Helpers report to it, not to him. (This worked well in this event.)
+- Each helper gets a **written contract**: input, output file, success measure, deadline. No open-ended
+  "keep exploring".
+- The orchestrator keeps one status file (`STATUS.md`): current best, gap to #1, open hypotheses, the next
+  decision and when it is due.
+
+### 6.2 Time plan for a 42-hour event
+
+| Hours | What | Exit test |
+|---|---|---|
+| 0-1 | Read everything. Write the exact scoring formula. Submit a dumb baseline | Official score for the baseline |
+| 1-4 | **Three approach prototypes in parallel**, including the most ambitious one | Each prototype has a measured score on the local set |
+| 4 | **Commit to one approach on measurements.** Write down why the others lost, in numbers | The decision is logged with its numbers |
+| 4-24 | Build. Probe the board with hypothesis-splitting submissions. Reviewers on every version | Gap to #1 is shrinking |
+| 12, 24 | **Ceiling checkpoint:** is the gap to #1 closing? If not, go back to the losing prototypes | Written answer in STATUS.md |
+| 24-38 | Harden: reviewers, adversarial cases, unseen kinds, the timing limit | 0 misses plus a known margin under the time limit |
+| 38-41 | Freeze. Only fixes for verified failures | Final picked one hour before the deadline |
+
+### 6.3 Validation: test against what you haven't thought of
+
+- **Hold out by generator, not by case.** Have one agent write mutant generators A, B and C, and another agent,
+  who has not seen the selector, write generators D and E. Tune on A to C and measure on D and E. That is the
+  closest local stand-in for "new kinds in the final".
+- **Measure the final's shape.** RWX said the final has new kinds and about 1.5 times the commits. Build a local
+  "final-shaped" batch (new kinds, larger size) early, and track the score on it, not only on the practice set.
+- **Count holes found per review round.** If round N still finds holes at the rate of round 1, the approach
+  cannot reach airtight, and that is a strategy signal (see 5.3).
+
+### 6.4 Prompts to use (copy-paste)
+
+- *Start:* "Before any code: list 5 fundamentally different approaches, including the one a top competitive
+  programmer with unlimited code would build. For each: ceiling score, safety model (by construction or by
+  enumeration), 2-hour prototype plan. Do not reject any on estimates."
+- *Rejecting something:* "What would have to be true for this approach to win? Build the smallest prototype
+  that tests that, in under 2 hours."
+- *Hour 12/24:* "We are X behind #1. Assume #1's approach is fundamentally different from ours. What is it,
+  most likely? What evidence do we have?"
+- *Before saying 'final':* "Give the number of cases tested, the hole-discovery rate in the last round, and
+  the risk that remains. No 'airtight' or 'best possible'."
+- *Reviewer:* "You have not seen this code before. Your only goal is to find a commit kind that makes it miss.
+  Write the commit, run the full suite, prove it."
+
+---
+
+## 7. Changes to make in the starter repo (buildathon-2026) for next time
+
+Add these to `CLAUDE.md` under "How to work":
+
+```
+11. Approach selection is measured, never estimated: by hour 4, prototype >= 3 different
+    approaches (one must be the most ambitious a strong team would build), timeboxed 2 h each,
+    and pick on local scores. Log why the losers lost, in numbers.
+12. Prefer approaches that are correct by construction (verify/execute) over ones that are
+    correct by enumeration (rules for each case). If you must enumerate, assume the hidden set
+    has a case you did not list.
+13. Gap to #1 on the live board is the primary metric. Ceiling checkpoint at hours 12 and 24:
+    if the gap is not closing, revisit the approach, not the tuning.
+14. Fresh-eyes reviewer agents (3 lenses) run on every candidate from v1, not only near the end.
+15. Never call a version "final", "airtight" or "best possible". Report: cases tested, misses,
+    hole-discovery rate in the latest review, and the remaining risk.
+16. Validation holds out by generator: mutants written by an agent that has not seen the solution
+    are the stand-in for "new kinds" in the hidden set.
+```
+
+---
+
+## 8. Track-specific notes, for reference
+
+**RWX Blast Radius.**
+- The scoring rewarded selection precision, not only safety. The leaders' work went into making
+  real execution cheap enough to use as the selector: a forked parent with everything imported,
+  code-object swapping, statement-level reruns, DuckDB answer replay, GC off, CPU pinning, a C fingerprint
+  extension, a standalone Python.
+- Our best original ideas, worth reusing:
+  - the comparison-outcome profile (weak-mutation analysis that proves operator swaps harmless)
+  - receiver-class attribute maps
+  - collect and runload maps for import failures
+  - an exact tpcds check for executor edits
+- What we never priced: the per-test cost of running a test inside an already-warm, forked interpreter.
+  That one measurement was the decision.
+
+**Machina CAD De-ID.**
+- The score moved in big steps when a *file type* was handled (OLE 4/4 → 21/25), never when the *name list*
+  grew.
+- Categories stuck at round fractions (200/300) pointed to one structural failure.
+- Spend attempts on "which sub-group fails, and why", not on "more of the same".
+- Team 67 won this track too (905 to our 631). The same person won Machina, was 5th in RWX and was 5th in
+  Shopping Sessions. That is the clearest evidence for section 3: one person running AI hard across three
+  tracks beat specialists.
+
+---
+
+## 9. Checklist for the next competition (print this)
+
+- [ ] Exact scoring formula written down within hour 1
+- [ ] Dumb baseline submitted within hour 1
+- [ ] 3 approaches prototyped and measured by hour 4, one of them the most ambitious
+- [ ] Approach chosen on numbers; reasons for the losers logged
+- [ ] Validation set held out by generator; "final-shaped" batch built
+- [ ] Reviewers (3 lenses) on every candidate
+- [ ] Gap to #1 tracked; ceiling checkpoints at hours 12 and 24
+- [ ] Every probe answers one yes/no question
+- [ ] Every long job has a watcher; heavy work scheduled after usage resets
+- [ ] No "final/airtight" language; risk stated in numbers
+- [ ] Final picked an hour early, from verified results only
