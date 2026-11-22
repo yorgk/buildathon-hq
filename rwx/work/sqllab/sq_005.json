@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_mysql.py::TestMySQL::test_subday_datesub", "tests/dialects/test_snowflake.py::TestSnowflake::test_subday_dateadd"], "collerr": [], "exit": 1, "ntests": -1}

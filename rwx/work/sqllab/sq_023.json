@@ -1,0 +1,1 @@
+{"failed": ["tests/dialects/test_bigquery.py::TestBigQuery::test_week", "tests/dialects/test_databricks.py::TestDatabricks::test_datediff", "tests/dialects/test_exasol.py::TestExasol::test_datetime_functions", "tests/dialects/test_tsql.py::TestTSQL::test_date_diff"], "collerr": [], "exit": 1, "ntests": -1}
