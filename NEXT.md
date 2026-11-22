@@ -34,7 +34,9 @@ OLE preview 25/25, OLE integrity 25/25.
 
 ## Sat 12:15 PM RESULT: P1 (attempt 7) = 125, PDF 69/39/0 (same as A6 → renaming irrelevant for PDFs). **P2 (attempt 8) = 337, PDF 200/92/25** → part numbers + project/org names were the missing identities. Full attempt 9 running (commit 7a0351e): here batches 0-4, helper A 5-9, helper B 10-13.
 
-## Sat 4:30 PM — CURRENT (Machina): best 617 (attempts 13 and 14), 12th/119; 12 of 20 used. READ CLAUDE.md "Lessons learned".
+## Sat 7:40 PM — CURRENT: best 631 (attempt 18), 13th/129; 16 of 20 used, 4 left. Winning direction: more ORGANISATION/INSTITUTION/PERSON names (title-block owners, authors), applied to all file types; paths stay as attempt 13 (renaming neutral, renaming part numbers harmful). Attempt 19 = 18 + ~400 PDFs with more names (copy-based).
+
+## Sat 4:30 PM — (history) (Machina): best 617 (attempts 13 and 14), 12th/119; 12 of 20 used. READ CLAUDE.md "Lessons learned".
 - Proven: P2 identities (+209: part numbers + project names, PDFs only); OLE zlib/odd-UTF-16 fix (+36).
 - Proven NOT to help: more persons (A4), in-place PDF text (A6), no path renaming for PDFs (P1), companies/domains/part
   families/hidden surfaces (P3), OCR (P4), path-derived codes + drafter initials (A14). Do not retry these.

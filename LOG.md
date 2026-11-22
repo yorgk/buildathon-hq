@@ -1,7 +1,7 @@
 # Submission log (every submission, exact inputs, results)
 
 Team: **sirPeasALot**. Machina team folder: `gs://builders-machina-submissions-1120/teams/32d5aa54-840a-4823-b563-a617a24228a3/`.
-Machina attempts used: 4 of 20 (1, 3, 4, 6). Attempts 2 and 5 were uploaded partially and **never submitted** (abandoned).
+Machina attempts used (Sat 7:30 PM): **16 of 20** (folders 2 and 5 never submitted) (1, 3, 4, 6). Attempts 2 and 5 were uploaded partially and **never submitted** (abandoned).
 
 ## Machina CAD De-ID
 
@@ -15,6 +15,9 @@ Machina attempts used: 4 of 20 (1, 3, 4, 6). Attempts 2 and 5 were uploaded part
 | 6 | Fri 11:06 PM | BB-75468087 | 51b8178; batches 3-4 on the main machine also had the zip-streaming fix (included in the attempt's code/) | attempt4 ids | **in-place PDF text**, Inventor Designer/Checked-By, OLE all sections + file-local residue, native-CAD rename protection | 372 |
 | 7 (probe P1) | Sat 11:41 AM | BB-C1407B82 | c400c31 (A6 PDF code) | attempt4 ids | PDF-only: the 10,342 PDFs processed exactly as A6, at ORIGINAL paths (no renaming). Tests: does path renaming hide files from the grader? | **125**: PDF 69/39/0 = identical to A6 → paths do NOT matter for PDF checks |
 | 9 | Sat 1:24 PM | BB-D8A08332 | 7a0351e | PDFs: `identities_attempt9_pdf.json` (= P2 − 19 false positives); other files + paths: `identities_attempt9.json` (A4 − 19 false positives) | FULL: A6 pipeline + P2 PDF identities + outline-crash fix. 3 machines: here 0-4, A 5-9, B 10-13 | **581** (rank 14/101): PDF 200/92/25 (1 nc), correspondence 165, OLE 4/4/25/25, leakage 4, consistency 4, distinct 3, relationships 11 (2 nc), engineering 10, OLE hidden 4, packaging 5 (2 nc) |
+| 18 | Sat 7:14 PM | BB-6549FEF9 | 29a221e | identities_attempt18 (+ _pdf, path=attempt9) | FULL: org/project/person names applied to ALL file types (>=5 chars, no part numbers), + institutions/authors (Geometer, HHMI full name, universities); paths unchanged; OCR off | **631** (13th/129): leakage 7, consistency 5, distinct 5, removal 207, triplets 26, rest = A14 |
+| 16 | Sat 5:41 PM | BB-5EA00BDA | copy of 14 | — | every file at its ORIGINAL path (no renaming) | **617** = 14 exactly: path renaming has no effect anywhere |
+| 17 (probe P7) | Sat 5:11 PM | BB-F871FD43 | copy of 12 + 3,232 PDFs | attempt9_pdf minus parts | PDF-only ablation: no part numbers | **326**: removal 191 (−9), cons 91, triplets 24 → part numbers worth ~11; P2's gain was the org/project/person names |
 | 15 (probe P6) | Sat 4:41 PM | BB-580E68EE | copy of 12 | attempt9_pdf | attempt 12 PDFs with identities (incl. part numbers, project names) replaced in folder + file names | **316**: removal 192, consistency 86, triplets 20 (all DOWN vs 12) → grader locates files by part numbers in paths; NEVER rename those |
 | 14 | Sat 4:06 PM | BB-F6E0108A | copy of 13 + 1,764 PDFs | identities_p5 | path-derived project codes + drafter initials | **617** = 13 exactly: no effect |
 | 13 | Sat 3:40 PM | BB-9692C51D | | 32aa1f4 | identities_attempt9 + _pdf | FULL: A9 + OLE zlib/odd-UTF-16 fix + pdfdeep + OCR. Here 0-2, A 3-9, B 10-13 | **617** (12th/119): OLE 21/21/25/25, hidden 6, rest = A9 |
