@@ -237,6 +237,36 @@ Add these to `CLAUDE.md` under "How to work":
 
 ---
 
+## 8b. Added Dec 2026: lessons from another team's win (Castle Challenge)
+
+Source: a first-place team's video on the Sequoia/OpenAI/Citadel "Castle Challenge". Players split 100
+soldiers over castles worth 1-5 points and are scored against every other player. They won by modelling
+the field (chatbot answers clump on the same "textbook" splits) and placing just above those clumps. Most
+of it is game theory against other entries. RWX and Machina were absolute scores, so the main trick does
+not apply. These ideas do:
+
+1. **The AI's first suggestion is everyone's first suggestion.** LLMs predict the likeliest answer, so
+   hundreds of teams asking the same AI converge on the same approach. Our coverage plus static-analysis
+   selector was that default; the RWX winners did the off-default thing (run the tests in a warm process).
+   For first place, assume the field builds the AI's obvious answer and look for what it is not doing.
+2. **Our generated test cases had the same bias.** AI-written mutants cluster on the AI's favourite edit
+   kinds, which is likely part of why reviewers kept finding new holes and the final's new kinds beat us.
+   Generate cases mechanically as well (operators over every construct, random sampling) and check
+   which kinds are missing.
+3. **Pick what holds up across many guesses at the hidden set.** They distrusted any single optimizer's
+   answer and kept only gaps present in every simulated field. For us: keep a decision only if it wins
+   on every validation generator.
+4. **Value per unit of resource, including your own hours.** We priced commit groups in seconds (probes 2
+   and 3) but never priced our hours: the last 12 h went to miss-hunting while speed was the bigger lever.
+5. **Classify each track at kickoff as absolute or relative.** For relative tracks (Mech Royale was one),
+   model the field first and optimize against it.
+6. Caveat: that was one 5-number submission, decided by analysis rather than engineering, and possibly
+   partly luck. Use it as a thinking tool, not a recipe.
+
+These are now rules 17-20 in the starter CLAUDE.md (yorgk/buildathon-2026).
+
+---
+
 ## 9. Checklist for the next competition (print this)
 
 - [ ] Exact scoring formula written down within hour 1
@@ -249,4 +279,7 @@ Add these to `CLAUDE.md` under "How to work":
 - [ ] Every probe answers one yes/no question
 - [ ] Every long job has a watcher; heavy work scheduled after usage resets
 - [ ] No "final/airtight" language; risk stated in numbers
+- [ ] Track classified as absolute or relative scoring; field modelled if relative
+- [ ] Asked "what is the AI's default approach, and what is the field not doing?"
+- [ ] Validation cases generated mechanically too, not only by AI; missing kinds checked
 - [ ] Final picked an hour early, from verified results only
